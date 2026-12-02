@@ -23,6 +23,12 @@
   .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 
   header{padding:72px 0 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .lang button{font:inherit;font-size:14px;font-weight:700;min-width:44px;min-height:38px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--muted);cursor:pointer;
+    transition:background-color .15s ease,color .15s ease}
+  .lang button:hover{color:var(--text)}
+  .lang button[aria-pressed="true"]{background:var(--red);color:#fff}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px;color:var(--muted)}
   .brand i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
   h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 14px}
@@ -74,15 +80,21 @@
 </head>
 <body>
 <header class="wrap">
-  <div class="brand"><i aria-hidden="true"></i>Grayekk</div>
-  <h1>Moje <span>projekty</span></h1>
-  <p class="lead">Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo zgłosić pomysł.</p>
+  <div class="top">
+    <div class="brand"><i aria-hidden="true"></i>Grayekk</div>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+  <h1 data-i18n="h1">Moje <span>projekty</span></h1>
+  <p class="lead" data-i18n="lead">Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo zgłosić pomysł.</p>
 </header>
 
 <main class="wrap">
-  <div class="section-title"><h2>Projekty</h2><span class="count" id="count"></span></div>
+  <div class="section-title"><h2 data-i18n="section">Projekty</h2><span class="count" id="count"></span></div>
   <ul class="grid" id="projects"></ul>
-  <noscript><p>Lista projektów wymaga JavaScriptu. Wszystkie znajdziesz na <a href="https://github.com/Grayekk">github.com/Grayekk</a>.</p></noscript>
+  <noscript><p>Lista projektów wymaga JavaScriptu / The project list needs JavaScript: <a href="https://github.com/Grayekk">github.com/Grayekk</a>.</p></noscript>
 </main>
 
 <footer>
@@ -102,26 +114,62 @@
   const dl = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  const UI = {
+    pl: {
+      title: 'Grayekk – projekty',
+      description: 'Darmowe i otwarte projekty Grayekk: TubeControl, WattWatch i kolejne.',
+      h1: 'Moje <span>projekty</span>',
+      lead: 'Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo zgłosić pomysł.',
+      section: 'Projekty', tags: 'Etykiety', download: 'Pobierz', code: 'Kod na GitHubie',
+      count: n => n + ' ' + (n === 1 ? 'projekt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'projekty' : 'projektów')
+    },
+    en: {
+      title: 'Grayekk – projects',
+      description: 'Free and open-source projects by Grayekk: TubeControl, WattWatch and more.',
+      h1: 'My <span>projects</span>',
+      lead: 'Free tools I build in my spare time. Everything is open on GitHub: download it, read the code or suggest an idea.',
+      section: 'Projects', tags: 'Tags', download: 'Download', code: 'Code on GitHub',
+      count: n => n + (n === 1 ? ' project' : ' projects')
+    }
+  };
   const list = window.PROJECTS || [];
-  document.getElementById('projects').innerHTML = list.map(p => `
+
+  function render(lang) {
+    const T = UI[lang];
+    const tr = v => (v && typeof v === 'object') ? (v[lang] ?? v.pl ?? v.en ?? '') : v;
+    document.documentElement.lang = lang;
+    document.title = T.title;
+    document.querySelector('meta[name=description]').content = T.description;
+    document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = T[el.dataset.i18n]);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+
+    document.getElementById('projects').innerHTML = list.map(p => `
     <li class="card">
       <div class="head">
         <div class="icon">${p.icon
           ? `<img src="${esc(p.icon)}" alt="" width="40" height="40" loading="lazy" data-f="${esc(String(p.name).charAt(0))}" onerror="this.parentNode.textContent=this.dataset.f">`
-          : esc(p.name).charAt(0)}</div>
-        <div><h3>${esc(p.name)}</h3><p class="kind">${esc(p.kind)}</p></div>
+          : esc(String(p.name).charAt(0))}</div>
+        <div><h3>${esc(p.name)}</h3><p class="kind">${esc(tr(p.kind))}</p></div>
       </div>
-      <p class="summary">${esc(p.summary)}</p>
-      ${p.features?.length ? `<ul class="features">${p.features.map(f => `<li>${check}<span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
-      ${p.tags?.length ? `<ul class="tags" aria-label="Etykiety">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      <p class="summary">${esc(tr(p.summary))}</p>
+      ${p.features?.length ? `<ul class="features">${p.features.map(f => `<li>${check}<span>${esc(tr(f))}</span></li>`).join('')}</ul>` : ''}
+      ${p.tags?.length ? `<ul class="tags" aria-label="${T.tags}">${p.tags.map(t => `<li>${esc(tr(t))}</li>`).join('')}</ul>` : ''}
       <div class="actions">
-        ${p.download ? `<a class="btn btn-primary" href="${esc(p.download)}">${dl}Pobierz<span class="sr"> ${esc(p.name)}</span></a>` : ''}
-        ${p.repo ? `<a class="btn btn-ghost" href="${esc(p.repo)}">${gh}Kod na GitHubie</a>` : ''}
+        ${p.download ? `<a class="btn btn-primary" href="${esc(p.download)}">${dl}${T.download}<span class="sr"> ${esc(p.name)}</span></a>` : ''}
+        ${p.repo ? `<a class="btn btn-ghost" href="${esc(p.repo)}">${gh}${T.code}<span class="sr"> – ${esc(p.name)}</span></a>` : ''}
       </div>
     </li>`).join('');
+    document.getElementById('count').textContent = T.count(list.length);
+  }
 
-  const n = list.length;
-  document.getElementById('count').textContent = n + ' ' + (n === 1 ? 'projekt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'projekty' : 'projektów');
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const start = UI[saved] ? saved : ((navigator.languages || [navigator.language || '']).some(l => /^pl\b/i.test(l)) ? 'pl' : 'en');
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+    render(b.dataset.lang);
+  }));
+  render(start);
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>

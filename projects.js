@@ -1,8 +1,11 @@
 /*
-  LISTA PROJEKTÓW
-  ---------------
+  LISTA PROJEKTÓW / PROJECT LIST
+  ------------------------------
   Żeby dodać nowy projekt, skopiuj jeden blok { ... } poniżej, wklej go na końcu listy
   (pamiętaj o przecinku między blokami) i podmień teksty. Strona sama zrobi z niego kartę.
+
+  Teksty piszesz w dwóch językach: { pl: "po polsku", en: "in English" }.
+  Jeśli coś jest takie samo w obu językach (np. "Chrome"), wystarczy zwykły tekst "Chrome".
 
   name      – nazwa projektu
   kind      – krótko, czym jest (np. „Wtyczka do przeglądarki”)
@@ -16,29 +19,35 @@
 window.PROJECTS = [
   {
     name: "TubeControl",
-    kind: "Wtyczka do przeglądarki",
+    kind: { pl: "Wtyczka do przeglądarki", en: "Browser extension" },
     icon: "https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png",
-    summary: "Pełna kontrola nad YouTube w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.",
+    summary: {
+      pl: "Pełna kontrola nad YouTube w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.",
+      en: "Full control over YouTube in one lightweight extension. Set it once and every video behaves the way you want."
+    },
     features: [
-      "Domyślna prędkość i jakość, także osobno dla wybranych kanałów",
-      "Blokada autostartu, tryb kinowy i miniodtwarzacz w rogu ekranu",
-      "Łapki w dół, czarna lista kanałów i słów w tytułach",
-      "Własne kolory całego YouTube’a i ukrywanie zbędnych elementów"
+      { pl: "Domyślna prędkość i jakość, także osobno dla wybranych kanałów", en: "Default speed and quality, also per channel" },
+      { pl: "Blokada autostartu, tryb kinowy i miniodtwarzacz w rogu ekranu", en: "Autoplay blocking, theater mode and a corner mini player" },
+      { pl: "Łapki w dół, czarna lista kanałów i słów w tytułach", en: "Dislike counts, plus a blocklist for channels and title keywords" },
+      { pl: "Własne kolory całego YouTube’a i ukrywanie zbędnych elementów", en: "Custom colors for all of YouTube and hiding the clutter" }
     ],
-    tags: ["Brave", "Chrome", "Edge", "9 języków"],
+    tags: ["Brave", "Chrome", "Edge", { pl: "9 języków", en: "9 languages" }],
     repo: "https://github.com/Grayekk/tubecontrol",
     download: "https://github.com/Grayekk/tubecontrol/releases/latest"
   },
   {
     name: "WattWatch",
-    kind: "Aplikacja na Windows",
+    kind: { pl: "Aplikacja na Windows", en: "Windows app" },
     icon: "https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png",
-    summary: "Poziom baterii myszy, klawiatury, słuchawek i pada widoczny obok zegara w Windows oraz w małym widgecie na pulpicie.",
+    summary: {
+      pl: "Poziom baterii myszy, klawiatury, słuchawek i pada widoczny obok zegara w Windows oraz w małym widgecie na pulpicie.",
+      en: "Battery level of your mouse, keyboard, headset and controller, right next to the Windows clock and in a small desktop widget."
+    },
     features: [
-      "Logitech, Razer, HyperX, MCHOSE, pady Xbox i urządzenia Bluetooth",
-      "Urządzenia wykrywają się same, bez G HUB, Synapse i innych programów",
-      "Szacowany czas pracy i powiadomienia o niskiej baterii",
-      "Lekka: około 15 MB pamięci, instalacja jedną komendą"
+      { pl: "Logitech, Razer, HyperX, MCHOSE, pady Xbox i urządzenia Bluetooth", en: "Logitech, Razer, HyperX, MCHOSE, Xbox controllers and Bluetooth devices" },
+      { pl: "Urządzenia wykrywają się same, bez G HUB, Synapse i innych programów", en: "Devices are detected automatically, no G HUB, Synapse or other vendor apps" },
+      { pl: "Szacowany czas pracy i powiadomienia o niskiej baterii", en: "Estimated battery life and low-battery notifications" },
+      { pl: "Lekka: około 15 MB pamięci, instalacja jedną komendą", en: "Lightweight: about 15 MB of RAM, installs with one command" }
     ],
     tags: ["Windows 10", "Windows 11", "MIT"],
     repo: "https://github.com/Grayekk/wattwatch",
