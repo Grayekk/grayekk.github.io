@@ -15,6 +15,7 @@
   tags      – krótkie etykiety: platformy, wymagania itp.
   repo      – link do repozytorium na GitHubie
   download  – link do pobrania (możesz usunąć tę linijkę, jeśli nie ma)
+  open      – link do strony/aplikacji online, przycisk „Otwórz” (opcjonalnie)
 */
 window.PROJECTS = [
   {
@@ -52,5 +53,23 @@ window.PROJECTS = [
     tags: ["Windows 10", "Windows 11", "MIT"],
     repo: "https://github.com/Grayekk/wattwatch",
     download: "https://github.com/Grayekk/wattwatch/releases/latest"
+  },
+  {
+    name: "GTA VI Tracker",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/gta6-tracker/logo-192.png",
+    summary: {
+      pl: "Notes gracza z Vice City: odhaczaj misje, pilnuj rzeczy, które przepadają, i zbieraj warunki najlepszego zakończenia.",
+      en: "A player's notebook from Vice City: tick off missions, keep an eye on missable stuff and collect the conditions for the best ending."
+    },
+    features: [
+      { pl: "Misje fabularne w rozdziałach, z checkboxami i paskiem postępu", en: "Story missions grouped by chapter, with checkboxes and progress bars" },
+      { pl: "Warunki najlepszego zakończenia i lista wszystkiego na 100%", en: "Best ending conditions and a full 100% completion checklist" },
+      { pl: "Postęp zapisuje się sam w przeglądarce, bez konta i logowania", en: "Progress saves automatically in your browser, no account or login" },
+      { pl: "Na telefonie działa jak aplikacja, z jasnym i ciemnym motywem", en: "Works like an app on your phone, with light and dark themes" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN"],
+    open: "https://grayekk.github.io/gta6-tracker/",
+    repo: "https://github.com/Grayekk/gta6-tracker"
   }
 ];
