@@ -16,6 +16,15 @@
   repo      – link do repozytorium na GitHubie
   download  – link do pobrania (możesz usunąć tę linijkę, jeśli nie ma)
   open      – link do strony/aplikacji online, przycisk „Otwórz” (opcjonalnie)
+  site      – link do strony projektu, przycisk „Strona projektu” (opcjonalnie)
+  shot      – zrzut ekranu na górze karty (opcjonalnie):
+              { pl: "img/x-pl.png", en: "img/x-en.png", alt: { pl: "…", en: "…" }, fit: "cover" }
+              fit: "cover" – wypełnia całą ramkę (zrzuty stron), "top" – wąski panel przycięty od dołu,
+                   "contain" – mały obrazek/GIF w całości, na środku
+
+  PO ZMIANIE TEGO PLIKU uruchom:  node tools/build.js
+  Skrypt wpisuje karty na stałe do index.html (widać je bez JavaScriptu, w Google i w podglądach linków)
+  i pobiera z GitHuba aktualną wersję i datę ostatniej aktualizacji.
 */
 window.PROJECTS = [
   {
@@ -33,6 +42,10 @@ window.PROJECTS = [
       { pl: "Własne kolory całego YouTube’a i ukrywanie zbędnych elementów", en: "Custom colors for all of YouTube and hiding the clutter" }
     ],
     tags: ["Brave", "Chrome", "Edge", { pl: "9 języków", en: "9 languages" }],
+    shot: {
+      pl: "img/tubecontrol-pl.png", en: "img/tubecontrol-en.png", fit: "top",
+      alt: { pl: "Panel ustawień TubeControl: domyślna prędkość 1,5×, blokada autostartu i tryb kinowy", en: "TubeControl settings panel: default speed 1.5×, autoplay blocking and theater mode" }
+    },
     repo: "https://github.com/Grayekk/tubecontrol",
     download: "https://github.com/Grayekk/tubecontrol/releases/latest"
   },
@@ -45,14 +58,20 @@ window.PROJECTS = [
       en: "Battery level of your mouse, keyboard, headset and controller, right next to the Windows clock and in a small desktop widget."
     },
     features: [
-      { pl: "Logitech, Razer, HyperX, MCHOSE, pady Xbox i urządzenia Bluetooth", en: "Logitech, Razer, HyperX, MCHOSE, Xbox controllers and Bluetooth devices" },
+      { pl: "Myszy, klawiatury i słuchawki Logitech, Razer, SteelSeries, Corsair, HyperX i MCHOSE", en: "Logitech, Razer, SteelSeries, Corsair, HyperX and MCHOSE mice, keyboards and headsets" },
+      { pl: "Pady PlayStation, Xbox, 8BitDo i Switch oraz wszystko na Bluetooth", en: "PlayStation, Xbox, 8BitDo and Switch controllers, plus anything on Bluetooth" },
       { pl: "Urządzenia wykrywają się same, bez G HUB, Synapse i innych programów", en: "Devices are detected automatically, no G HUB, Synapse or other vendor apps" },
       { pl: "Szacowany czas pracy i powiadomienia o niskiej baterii", en: "Estimated battery life and low-battery notifications" },
       { pl: "Lekka: około 15 MB pamięci, instalacja jedną komendą", en: "Lightweight: about 15 MB of RAM, installs with one command" }
     ],
     tags: ["Windows 10", "Windows 11", "MIT"],
+    shot: {
+      pl: "img/wattwatch-pl.gif", en: "img/wattwatch-en.gif", fit: "contain",
+      alt: { pl: "Widget WattWatch na pulpicie: bateria myszy, słuchawek, pada i słuchawek dousznych", en: "WattWatch desktop widget: battery of a mouse, headset, controller and earbuds" }
+    },
     repo: "https://github.com/Grayekk/wattwatch",
-    download: "https://github.com/Grayekk/wattwatch/releases/latest"
+    download: "https://github.com/Grayekk/wattwatch/releases/latest",
+    site: "https://grayekk.github.io/wattwatch/"
   },
   {
     name: "GTA VI Tracker",
@@ -69,6 +88,10 @@ window.PROJECTS = [
       { pl: "Na telefonie działa jak aplikacja, z jasnym i ciemnym motywem", en: "Works like an app on your phone, with light and dark themes" }
     ],
     tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN"],
+    shot: {
+      pl: "img/gta6-tracker-pl.png", en: "img/gta6-tracker-en.png", fit: "cover",
+      alt: { pl: "Strona główna GTA VI Tracker: ogólny postęp i lista rozdziałów", en: "GTA VI Tracker home screen: overall progress and the chapter list" }
+    },
     open: "https://grayekk.github.io/gta6-tracker/",
     repo: "https://github.com/Grayekk/gta6-tracker"
   }

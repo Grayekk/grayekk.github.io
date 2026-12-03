@@ -4,11 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grayekk – projekty</title>
-<meta name="description" content="Darmowe i otwarte projekty Grayekk: TubeControl, WattWatch, GTA VI Tracker i kolejne.">
+<meta name="description" content="Darmowe i otwarte projekty Grayekk: TubeControl, WattWatch i GTA VI Tracker.">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://grayekk.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/">
+<meta property="og:title" content="Grayekk – projekty">
+<meta property="og:description" content="Darmowe i otwarte projekty: TubeControl, WattWatch i GTA VI Tracker.">
+<meta property="og:image" content="https://grayekk.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grayekk – darmowe i otwarte projekty">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>
+  // Język ustawiany przed narysowaniem strony, żeby nie mignęła w złym języku.
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
 <style>
   :root{
     --bg:#0b0b0c; --surface:#141416; --surface-2:#1c1c1f; --line:#2a2a2e;
@@ -18,6 +42,7 @@
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  html:not([lang="en"]) [data-l="en"], html[lang="en"] [data-l="pl"]{display:none!important}
   body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg) no-repeat;color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background-image:radial-gradient(60rem 30rem at 85% -10%,rgba(229,37,46,.18),transparent 60%)}
   a{color:inherit}
@@ -34,8 +59,10 @@
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px;color:var(--muted)}
   .brand i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
   h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 14px}
-  h1 span{color:var(--red-text)}
+  h1 em{font-style:normal;color:var(--red-text)}
   .lead{max-width:600px;color:var(--muted);font-size:18px;margin:0}
+  .lead a{color:var(--text);text-decoration-color:var(--red);text-underline-offset:3px}
+  .lead a:hover{color:var(--red-text)}
 
   main{padding-bottom:64px;flex:1}
   .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:24px}
@@ -45,15 +72,29 @@
 
   .card{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     transition:border-color .2s ease,transform .2s ease}
-  .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:var(--radius) var(--radius) 0 0;background:var(--red);opacity:0;transition:opacity .2s ease}
+  .card::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:3px;border-radius:var(--radius) var(--radius) 0 0;background:var(--red);opacity:0;transition:opacity .2s ease}
   .card:hover{border-color:#3a3a40;transform:translateY(-2px)}
   .card:hover::before{opacity:1}
+
+  .shot{margin:-24px -24px 4px;aspect-ratio:16/9;overflow:hidden;display:flex;justify-content:center;align-items:center;
+    border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;border-bottom:1px solid var(--line);
+    background:radial-gradient(70% 90% at 50% 0%,rgba(229,37,46,.16),transparent 70%),#0e0e10}
+  .shot img{display:block;max-width:100%}
+  .shot-cover img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .shot-contain img{width:auto;height:84%;object-fit:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .shot-top{align-items:flex-start}
+  .shot-top img{width:min(62%,300px);height:auto;margin-top:22px;border-radius:12px 12px 0 0;box-shadow:0 12px 40px rgba(0,0,0,.6);
+    -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+
   .head{display:flex;gap:16px;align-items:center}
   .icon{flex:none;width:56px;height:56px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
     font-weight:800;font-size:24px;color:var(--red-text)}
   .icon img{width:40px;height:40px;object-fit:contain}
   .card h3{margin:0;font-size:22px;letter-spacing:-.01em}
   .kind{margin:0;font-size:14px;color:var(--red-text);font-weight:600}
+  .meta{margin:-6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .meta .ver{font-weight:700;color:var(--text);padding:1px 8px;border-radius:6px;background:var(--red-soft);border:1px solid rgba(229,37,46,.35)}
+  .meta time:empty,.meta .dot:has(+ time:empty){display:none}
   .summary{margin:0;color:#d4d4d8}
   .features{margin:0;padding:0;list-style:none;display:grid;gap:8px}
   .features li{display:flex;gap:10px;color:var(--muted);font-size:15px}
@@ -61,12 +102,20 @@
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .tags li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
-  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:650;text-decoration:none;font-size:15px;
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:650;text-decoration:none;font-size:15px;white-space:nowrap;
     transition:background-color .15s ease,border-color .15s ease}
   .btn-primary{background:var(--red);color:#fff}
   .btn-primary:hover{background:#c81e26}
   .btn-ghost{border:1px solid var(--line);color:var(--text)}
   .btn-ghost:hover{border-color:var(--red);background:var(--red-soft)}
+  .btn svg{flex:none}
+
+  .ideas{margin-top:48px;padding:28px;border:1px solid var(--line);border-radius:var(--radius);
+    background:radial-gradient(40rem 14rem at 0% 0%,rgba(229,37,46,.12),transparent 70%),var(--surface)}
+  .ideas h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+  .ideas p{margin:0 0 18px;color:var(--muted);max-width:640px}
+  .ideas .actions{padding:0}
+  .ideas svg{color:var(--red-text)}
 
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -75,12 +124,13 @@
   footer a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
   footer a:hover{color:var(--text)}
 
-  @media (max-width:520px){header{padding:48px 0 28px}.card{padding:20px}.btn{flex:1 1 100%;justify-content:center}}
-  .btn{white-space:nowrap}
+  @media (max-width:520px){header{padding:48px 0 28px}.card{padding:20px}.shot{margin:-20px -20px 4px}.btn{flex:1 1 100%;justify-content:center}.ideas{padding:22px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
 <header class="wrap">
   <div class="top">
     <div class="brand"><i aria-hidden="true"></i>Grayekk</div>
@@ -89,92 +139,143 @@
       <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
     </div>
   </div>
-  <h1 data-i18n="h1">Moje <span>projekty</span></h1>
-  <p class="lead" data-i18n="lead">Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo zgłosić pomysł.</p>
+  <h1><span data-l="pl">Moje <em>projekty</em></span><span data-l="en">My <em>projects</em></span></h1>
+  <p class="lead">
+    <span data-l="pl">Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo <a href="#pomysly">zgłosić pomysł</a>.</span>
+    <span data-l="en">Free tools I build in my spare time. Everything is open on GitHub: download it, read the code or <a href="#pomysly">suggest an idea</a>.</span>
+  </p>
 </header>
 
 <main class="wrap">
-  <div class="section-title"><h2 data-i18n="section">Projekty</h2><span class="count" id="count"></span></div>
-  <ul class="grid" id="projects"></ul>
-  <noscript><p>Lista projektów wymaga JavaScriptu / The project list needs JavaScript: <a href="https://github.com/Grayekk">github.com/Grayekk</a>.</p></noscript>
+  <div class="section-title">
+    <h2><span data-l="pl">Projekty</span><span data-l="en">Projects</span></h2>
+    <span class="count"><!-- COUNT:START --><span data-l="pl">3 projekty</span><span data-l="en">3 projects</span>
+    <!-- COUNT:END --></span>
+  </div>
+  <!-- Karty poniżej generuje: node tools/build.js (z projects.js). Nie edytuj ich ręcznie. -->
+  <ul class="grid">
+    <!-- PROJECTS:START -->
+    <li class="card">
+      <div class="shot shot-top"><img data-l="pl" src="img/tubecontrol-pl.png" alt="Panel ustawień TubeControl: domyślna prędkość 1,5×, blokada autostartu i tryb kinowy" width="644" height="1200" loading="lazy" decoding="async"><img data-l="en" src="img/tubecontrol-en.png" alt="TubeControl settings panel: default speed 1.5×, autoplay blocking and theater mode" width="644" height="1200" loading="lazy" decoding="async"></div>
+      <div class="head">
+        <div class="icon"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="40" height="40" loading="lazy" data-f="T" onerror="this.parentNode.textContent=this.dataset.f"></div>
+        <div><h3>TubeControl</h3><p class="kind"><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></p></div>
+      </div>
+      <p class="meta" data-repo="Grayekk/tubecontrol"><span class="ver">v4.4</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-02"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
+      <p class="summary"><span data-l="pl">Pełna kontrola nad YouTube w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.</span><span data-l="en">Full control over YouTube in one lightweight extension. Set it once and every video behaves the way you want.</span></p>
+      <ul class="features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Domyślna prędkość i jakość, także osobno dla wybranych kanałów</span><span data-l="en">Default speed and quality, also per channel</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Blokada autostartu, tryb kinowy i miniodtwarzacz w rogu ekranu</span><span data-l="en">Autoplay blocking, theater mode and a corner mini player</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Łapki w dół, czarna lista kanałów i słów w tytułach</span><span data-l="en">Dislike counts, plus a blocklist for channels and title keywords</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Własne kolory całego YouTube’a i ukrywanie zbędnych elementów</span><span data-l="en">Custom colors for all of YouTube and hiding the clutter</span></span></li></ul>
+      <ul class="tags"><li>Brave</li><li>Chrome</li><li>Edge</li><li><span data-l="pl">9 języków</span><span data-l="en">9 languages</span></li></ul>
+      <div class="actions">
+        
+        <a class="btn btn-primary" href="https://github.com/Grayekk/tubecontrol/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz</span><span data-l="en">Download</span><span class="sr"> TubeControl</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span><span class="sr"> – TubeControl</span></a>
+        
+      </div>
+    </li>
+    <li class="card">
+      <div class="shot shot-contain"><img data-l="pl" src="img/wattwatch-pl.gif" alt="Widget WattWatch na pulpicie: bateria myszy, słuchawek, pada i słuchawek dousznych" width="358" height="312" loading="lazy" decoding="async"><img data-l="en" src="img/wattwatch-en.gif" alt="WattWatch desktop widget: battery of a mouse, headset, controller and earbuds" width="358" height="312" loading="lazy" decoding="async"></div>
+      <div class="head">
+        <div class="icon"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="40" height="40" loading="lazy" data-f="W" onerror="this.parentNode.textContent=this.dataset.f"></div>
+        <div><h3>WattWatch</h3><p class="kind"><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></p></div>
+      </div>
+      <p class="meta" data-repo="Grayekk/wattwatch"><span class="ver">v1.7.0</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-02"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
+      <p class="summary"><span data-l="pl">Poziom baterii myszy, klawiatury, słuchawek i pada widoczny obok zegara w Windows oraz w małym widgecie na pulpicie.</span><span data-l="en">Battery level of your mouse, keyboard, headset and controller, right next to the Windows clock and in a small desktop widget.</span></p>
+      <ul class="features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Myszy, klawiatury i słuchawki Logitech, Razer, SteelSeries, Corsair, HyperX i MCHOSE</span><span data-l="en">Logitech, Razer, SteelSeries, Corsair, HyperX and MCHOSE mice, keyboards and headsets</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Pady PlayStation, Xbox, 8BitDo i Switch oraz wszystko na Bluetooth</span><span data-l="en">PlayStation, Xbox, 8BitDo and Switch controllers, plus anything on Bluetooth</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Urządzenia wykrywają się same, bez G HUB, Synapse i innych programów</span><span data-l="en">Devices are detected automatically, no G HUB, Synapse or other vendor apps</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Szacowany czas pracy i powiadomienia o niskiej baterii</span><span data-l="en">Estimated battery life and low-battery notifications</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Lekka: około 15 MB pamięci, instalacja jedną komendą</span><span data-l="en">Lightweight: about 15 MB of RAM, installs with one command</span></span></li></ul>
+      <ul class="tags"><li>Windows 10</li><li>Windows 11</li><li>MIT</li></ul>
+      <div class="actions">
+        
+        <a class="btn btn-primary" href="https://github.com/Grayekk/wattwatch/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz</span><span data-l="en">Download</span><span class="sr"> WattWatch</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/wattwatch"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span><span class="sr"> – WattWatch</span></a>
+        <a class="btn btn-ghost" href="https://grayekk.github.io/wattwatch/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-l="pl">Strona projektu</span><span data-l="en">Website</span><span class="sr"> – WattWatch</span></a>
+      </div>
+    </li>
+    <li class="card">
+      <div class="shot shot-cover"><img data-l="pl" src="img/gta6-tracker-pl.png" alt="Strona główna GTA VI Tracker: ogólny postęp i lista rozdziałów" width="1280" height="800" loading="lazy" decoding="async"><img data-l="en" src="img/gta6-tracker-en.png" alt="GTA VI Tracker home screen: overall progress and the chapter list" width="1280" height="800" loading="lazy" decoding="async"></div>
+      <div class="head">
+        <div class="icon"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="40" height="40" loading="lazy" data-f="G" onerror="this.parentNode.textContent=this.dataset.f"></div>
+        <div><h3>GTA VI Tracker</h3><p class="kind"><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></p></div>
+      </div>
+      <p class="meta" data-repo="Grayekk/gta6-tracker"><span data-l="pl">Aktualizacja</span><span data-l="en">Updated</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
+      <p class="summary"><span data-l="pl">Notes gracza z Vice City: odhaczaj misje, pilnuj rzeczy, które przepadają, i zbieraj warunki najlepszego zakończenia.</span><span data-l="en">A player&#39;s notebook from Vice City: tick off missions, keep an eye on missable stuff and collect the conditions for the best ending.</span></p>
+      <ul class="features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Misje fabularne w rozdziałach, z checkboxami i paskiem postępu</span><span data-l="en">Story missions grouped by chapter, with checkboxes and progress bars</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Warunki najlepszego zakończenia i lista wszystkiego na 100%</span><span data-l="en">Best ending conditions and a full 100% completion checklist</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Postęp zapisuje się sam w przeglądarce, bez konta i logowania</span><span data-l="en">Progress saves automatically in your browser, no account or login</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Na telefonie działa jak aplikacja, z jasnym i ciemnym motywem</span><span data-l="en">Works like an app on your phone, with light and dark themes</span></span></li></ul>
+      <ul class="tags"><li><span data-l="pl">Przeglądarka</span><span data-l="en">Browser</span></li><li><span data-l="pl">Telefon</span><span data-l="en">Mobile</span></li><li>PL / EN</li></ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://grayekk.github.io/gta6-tracker/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz</span><span data-l="en">Open</span><span class="sr"> GTA VI Tracker</span></a>
+        
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/gta6-tracker"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span><span class="sr"> – GTA VI Tracker</span></a>
+        
+      </div>
+    </li>
+    <!-- PROJECTS:END -->
+  </ul>
+
+  <section class="ideas" id="pomysly" aria-labelledby="ideas-h">
+    <h2 id="ideas-h"><span data-l="pl">Masz pomysł albo coś nie działa?</span><span data-l="en">Got an idea or found a bug?</span></h2>
+    <p>
+      <span data-l="pl">Każdy projekt ma na GitHubie zakładkę Issues. Napisz tam, czego brakuje albo co się psuje. Wybierz projekt:</span>
+      <span data-l="en">Every project has an Issues tab on GitHub. Tell me what’s missing or what breaks. Pick a project:</span>
+    </p>
+    <div class="actions"><!-- IDEAS:START -->
+      <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg>TubeControl</a>
+      <a class="btn btn-ghost" href="https://github.com/Grayekk/wattwatch/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg>WattWatch</a>
+      <a class="btn btn-ghost" href="https://github.com/Grayekk/gta6-tracker/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg>GTA VI Tracker</a>
+    <!-- IDEAS:END --></div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> Grayekk</span>
+    <span>© <span id="year">2026</span> Grayekk</span>
     <a href="https://github.com/Grayekk">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>
       github.com/Grayekk
     </a>
   </div>
 </footer>
 
-<script src="projects.js"></script>
 <script>
-  const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-  const gh = '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>';
-  const ext = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
-  const dl = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>';
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Przełącznik języka + odświeżenie wersji i daty z GitHuba (karty są już w HTML, to tylko dodatki).
+  const TITLE = { pl: 'Grayekk – projekty', en: 'Grayekk – projects' };
+  const root = document.documentElement;
 
-  const UI = {
-    pl: {
-      title: 'Grayekk – projekty',
-      description: 'Darmowe i otwarte projekty Grayekk: TubeControl, WattWatch, GTA VI Tracker i kolejne.',
-      h1: 'Moje <span>projekty</span>',
-      lead: 'Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo zgłosić pomysł.',
-      section: 'Projekty', tags: 'Etykiety', download: 'Pobierz', open: 'Otwórz', code: 'Kod na GitHubie',
-      count: n => n + ' ' + (n === 1 ? 'projekt' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'projekty' : 'projektów')
-    },
-    en: {
-      title: 'Grayekk – projects',
-      description: 'Free and open-source projects by Grayekk: TubeControl, WattWatch, GTA VI Tracker and more.',
-      h1: 'My <span>projects</span>',
-      lead: 'Free tools I build in my spare time. Everything is open on GitHub: download it, read the code or suggest an idea.',
-      section: 'Projects', tags: 'Tags', download: 'Download', open: 'Open', code: 'Code on GitHub',
-      count: n => n + (n === 1 ? ' project' : ' projects')
-    }
-  };
-  const list = window.PROJECTS || [];
-
-  function render(lang) {
-    const T = UI[lang];
-    const tr = v => (v && typeof v === 'object') ? (v[lang] ?? v.pl ?? v.en ?? '') : v;
-    document.documentElement.lang = lang;
-    document.title = T.title;
-    document.querySelector('meta[name=description]').content = T.description;
-    document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = T[el.dataset.i18n]);
+  function setLang(lang) {
+    root.lang = lang;
+    document.title = TITLE[lang];
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-
-    document.getElementById('projects').innerHTML = list.map(p => `
-    <li class="card">
-      <div class="head">
-        <div class="icon">${p.icon
-          ? `<img src="${esc(p.icon)}" alt="" width="40" height="40" loading="lazy" data-f="${esc(String(p.name).charAt(0))}" onerror="this.parentNode.textContent=this.dataset.f">`
-          : esc(String(p.name).charAt(0))}</div>
-        <div><h3>${esc(p.name)}</h3><p class="kind">${esc(tr(p.kind))}</p></div>
-      </div>
-      <p class="summary">${esc(tr(p.summary))}</p>
-      ${p.features?.length ? `<ul class="features">${p.features.map(f => `<li>${check}<span>${esc(tr(f))}</span></li>`).join('')}</ul>` : ''}
-      ${p.tags?.length ? `<ul class="tags" aria-label="${T.tags}">${p.tags.map(t => `<li>${esc(tr(t))}</li>`).join('')}</ul>` : ''}
-      <div class="actions">
-        ${p.open ? `<a class="btn btn-primary" href="${esc(p.open)}">${ext}${T.open}<span class="sr"> ${esc(p.name)}</span></a>` : ''}
-        ${p.download ? `<a class="btn btn-primary" href="${esc(p.download)}">${dl}${T.download}<span class="sr"> ${esc(p.name)}</span></a>` : ''}
-        ${p.repo ? `<a class="btn btn-ghost" href="${esc(p.repo)}">${gh}${T.code}<span class="sr"> – ${esc(p.name)}</span></a>` : ''}
-      </div>
-    </li>`).join('');
-    document.getElementById('count').textContent = T.count(list.length);
   }
-
-  let saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
-  const start = UI[saved] ? saved : ((navigator.languages || [navigator.language || '']).some(l => /^pl\b/i.test(l)) ? 'pl' : 'en');
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
     try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
-    render(b.dataset.lang);
+    setLang(b.dataset.lang);
   }));
-  render(start);
+  setLang(root.lang === 'en' ? 'en' : 'pl');
+
+  const month = (iso, l) => new Intl.DateTimeFormat(l, { month: 'long', year: 'numeric' }).format(new Date(iso));
+  const span = (l, text) => { const s = document.createElement('span'); s.dataset.l = l; s.textContent = text; return s; };
+
+  async function fresh(slug) {
+    const key = 'gh:' + slug;
+    try { const c = JSON.parse(sessionStorage.getItem(key)); if (c) return c; } catch (e) {}
+    const get = u => fetch('https://api.github.com/repos/' + slug + u).then(r => r.ok ? r.json() : null);
+    const rel = await get('/releases/latest');
+    const repo = rel ? null : await get('');
+    const out = rel ? { version: rel.tag_name, date: rel.published_at } : repo ? { date: repo.pushed_at } : null;
+    try { if (out) sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+    return out;
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('.meta[data-repo]').forEach(async el => {
+    try {
+      const d = await fresh(el.dataset.repo);
+      if (!d || !d.date) return;
+      const ver = el.querySelector('.ver');
+      if (ver && d.version) ver.textContent = d.version;
+      const time = el.querySelector('time');
+      time.dateTime = d.date.slice(0, 10);
+      time.replaceChildren(span('pl', month(d.date, 'pl')), span('en', month(d.date, 'en')));
+    } catch (e) {}
+  });
 </script>
 </body>
 </html>
