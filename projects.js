@@ -446,5 +446,113 @@ window.PROJECTS = [
       },
       note: { pl: "ClearLink nie jest powiązany z żadnym z wymienionych serwisów.", en: "ClearLink is not affiliated with any of the services listed." }
     }
+  },
+  {
+    name: "PermaQR",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/permaqr/logo-192.png",
+    summary: {
+      pl: "Darmowy generator kodów QR, które nigdy nie wygasają. Treść jest zapisana w samym kodzie, bez serwera, konta i reklam.",
+      en: "A free generator of QR codes that never expire. The content lives in the code itself, with no server, account or ads."
+    },
+    features: [
+      { pl: "9 rodzajów kodów: link, tekst, Wi-Fi, wizytówka, e-mail, SMS, telefon, lokalizacja i wydarzenie", en: "9 code types: link, text, Wi-Fi, contact card, email, SMS, phone, location and event" },
+      { pl: "Własne kolory, zaokrąglone moduły i kropki, logo na środku i 5 gotowych stylów", en: "Custom colours, rounded modules and dots, a logo in the middle and 5 ready-made styles" },
+      { pl: "PNG do 4096 px, SVG do druku i arkusz A4 z 1–24 kodami", en: "PNG up to 4096 px, SVG for print and an A4 sheet with 1–24 codes" },
+      { pl: "Wszystko w przeglądarce, działa offline i na telefonie jak aplikacja", en: "Runs entirely in your browser, works offline and like an app on your phone" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
+    shot: {
+      pl: "img/permaqr/hero-pl.png", en: "img/permaqr/hero-en.png", fit: "cover",
+      alt: { pl: "PermaQR: fioletowy kod QR z linkiem obok formularza", en: "PermaQR: a violet QR code for a link next to the form" }
+    },
+    open: "https://grayekk.github.io/permaqr/",
+    repo: "https://github.com/Grayekk/permaqr",
+    slug: "permaqr",
+    // Kolory z logo: fioletowy gradient (#9b7dff → #7c5cff → #5233d9) i białe moduły kodu
+    theme: {
+      "--bg": "#100f16", "--bg2": "#15131d", "--card": "#1b1925", "--line": "#2c2939",
+      "--text": "#eeecf6", "--muted": "#a7a3b8",
+      "--accent": "#9b7dff", "--accent-rgb": "155,125,255", "--btn": "#7c5cff", "--btn-hover": "#8d70ff", "--on-btn": "#fff",
+      "--glow2": "rgba(82,51,217,.14)", "--code": "#dcd2ff", "--em": "linear-gradient(100deg,#c4b3ff,#9b7dff 50%,#7c5cff)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · bez rejestracji · działa offline", en: "Free · no sign-up · works offline" },
+      headline: { pl: "Kody QR, które *nigdy nie wygasają*", en: "QR codes that *never expire*" },
+      lead: { pl: "Treść jest zapisana w samym kodzie i nie przechodzi przez żaden serwer, więc wydrukowany kod działa zawsze. Bez konta, reklam i śledzenia: wszystko dzieje się w Twojej przeglądarce.", en: "The content is stored in the code itself and never goes through a server, so a printed code keeps working forever. No account, ads or tracking: everything happens in your browser." },
+      meta: { pl: "9 rodzajów kodów · PNG, SVG i druk A4 · nic nie wysyła", en: "9 code types · PNG, SVG and A4 print · uploads nothing" },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Wybierasz rodzaj, wpisujesz treść, a kod rysuje się na żywo obok. Pod spodem widać dokładnie, co jest w nim zapisane.", en: "Pick a type, type the content and the code draws itself live alongside. Below it you see exactly what’s encoded." },
+        items: [
+          { src: { pl: "img/permaqr/wifi-pl.png", en: "img/permaqr/wifi-en.png" }, alt: { pl: "Kod Wi-Fi: nazwa sieci, zabezpieczenie i hasło", en: "A Wi-Fi code: network name, security and password" }, t: "Wi-Fi", d: { pl: "goście łączą się bez przepisywania hasła", en: "guests connect without typing the password" } },
+          { src: { pl: "img/permaqr/vcard-pl.png", en: "img/permaqr/vcard-en.png" }, alt: { pl: "Wizytówka vCard w kodzie z kropek", en: "A vCard contact in a dotted code" }, t: { pl: "Wizytówka", en: "Contact card" }, d: { pl: "z polskimi znakami, dwoma telefonami i adresem", en: "with accents, two phone numbers and an address" } },
+          { src: { pl: "img/permaqr/style-pl.png", en: "img/permaqr/style-en.png" }, alt: { pl: "Ustawienia wyglądu kodu", en: "Code style settings" }, t: { pl: "Wygląd", en: "Style" }, d: { pl: "kolory, kształt modułów, narożniki i logo", en: "colours, module shape, corners and a logo" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Wszystko, czego potrzeba do kodu na wizytówkę, ulotkę, menu czy drzwi kawiarni.", en: "Everything you need for a code on a business card, flyer, menu or café door." },
+        items: [
+          { icon: "qr", t: { pl: "Kody statyczne", en: "Static codes" }, d: { pl: "Treść jest w samym wzorze kropek. Bez pośredników, bez limitu skanów i bez daty ważności.", en: "The content is in the pattern itself. No middleman, no scan limit and no expiry date." } },
+          { icon: "link", t: { pl: "Bezpieczne linki", en: "Safe links" }, d: { pl: "Sam dopisze https:// i ostrzeże przed skracaczami i kodami „dynamicznymi” (bit.ly, qrco.de…).", en: "Adds https:// for you and warns about shorteners and “dynamic” codes (bit.ly, qrco.de…)." } },
+          { icon: "phone", t: { pl: "Wi-Fi i wizytówka", en: "Wi-Fi and contacts" }, d: { pl: "Poprawnie zapisane znaki specjalne w haśle, vCard z polskimi znakami.", en: "Special characters in passwords handled properly, vCards with accents." } },
+          { icon: "map", t: { pl: "Lokalizacja", en: "Location" }, d: { pl: "Wklej link z Google Maps, a współrzędne wyciągniemy na Twoim urządzeniu.", en: "Paste a Google Maps link and the coordinates are extracted on your device." } },
+          { icon: "palette", t: { pl: "Wygląd", en: "Style" }, d: { pl: "Kolory z kontrolą kontrastu, przezroczyste tło, kropki, narożniki i logo na środku.", en: "Colours with a contrast check, transparent background, dots, corners and a centre logo." } },
+          { icon: "save", t: { pl: "PNG i SVG", en: "PNG and SVG" }, d: { pl: "PNG do 4096 px, SVG do druku, kopiowanie do schowka i udostępnianie z telefonu.", en: "PNG up to 4096 px, SVG for print, copy to clipboard and share from your phone." } },
+          { icon: "grid", t: { pl: "Druk A4", en: "A4 print" }, d: { pl: "1, 4, 12 albo 24 kody na stronie, z podpisem pod spodem.", en: "1, 4, 12 or 24 codes per page, with a caption underneath." } },
+          { icon: "check", t: { pl: "Czy się skanuje?", en: "Does it scan?" }, d: { pl: "Przeglądarka sama odczyta kod i porówna treść (Chrome na Androidzie i macOS).", en: "The browser reads the code back and compares the content (Chrome on Android and macOS)." } },
+          { icon: "clock", t: { pl: "Historia", en: "History" }, d: { pl: "Ostatnie kody na tym urządzeniu. Hasła Wi-Fi zapisuje tylko, gdy tak zaznaczysz.", en: "Recent codes on this device. Wi-Fi passwords are saved only if you opt in." } },
+          { icon: "lock", t: { pl: "Prywatny", en: "Private" }, d: { pl: "Treść, hasła i logo nigdzie nie są wysyłane. Bez konta, ciasteczek i analityki.", en: "Content, passwords and logos are never uploaded. No account, cookies or analytics." } },
+          { icon: "moon", t: { pl: "Offline i jak aplikacja", en: "Offline, like an app" }, d: { pl: "Dodaj do ekranu głównego: własna ikona, pełny ekran i działa bez internetu.", en: "Add it to your home screen: its own icon, full screen and works without internet." } },
+          { icon: "globe", t: { pl: "Polski i angielski", en: "Polish and English" }, d: { pl: "Przełącznik PL / EN, jasny i ciemny motyw według systemu.", en: "A PL / EN switch, light and dark themes following your system." } }
+        ]
+      },
+      cards: {
+        title: { pl: "9 rodzajów kodów", en: "9 code types" },
+        nav: { pl: "Rodzaje kodów", en: "Code types" },
+        sub: { pl: "Telefon od razu wie, co zrobić po zeskanowaniu: otworzyć stronę, połączyć się z siecią albo zapisać kontakt.", en: "After scanning, the phone knows what to do: open a page, join a network or save a contact." },
+        items: [
+          { t: "Link", d: { pl: "Strona, menu, formularz. Dopisuje `https://` i ostrzega przed skracaczami.", en: "A website, menu or form. Adds `https://` and warns about shorteners." } },
+          { t: { pl: "Tekst", en: "Text" }, d: { pl: "Dowolna treść, z licznikiem znaków i bajtów.", en: "Any text, with a character and byte counter." } },
+          { t: "Wi-Fi", d: { pl: "WPA/WEP albo otwarta, także sieć ukryta.", en: "WPA/WEP or open, hidden networks too." } },
+          { t: { pl: "Wizytówka", en: "Contact card" }, d: { pl: "vCard 3.0: imię, firma, dwa telefony, e-mail, strona i adres.", en: "vCard 3.0: name, company, two phones, email, website and address." } },
+          { t: "E-mail", d: { pl: "Adresat, temat i treść wiadomości gotowe do wysłania.", en: "Recipient, subject and body ready to send." } },
+          { t: "SMS", d: { pl: "Numer i treść SMS-a, np. do zgłoszeń czy konkursów.", en: "A number and message, e.g. for sign-ups or contests." } },
+          { t: { pl: "Telefon", en: "Phone" }, d: { pl: "Jedno dotknięcie i dzwoni.", en: "One tap and it calls." } },
+          { t: { pl: "Lokalizacja", en: "Location" }, d: { pl: "Współrzędne albo link z Google Maps, otwiera mapę w telefonie.", en: "Coordinates or a Google Maps link, opens the map on the phone." } },
+          { t: { pl: "Wydarzenie", en: "Event" }, d: { pl: "Termin w kalendarzu, także całodniowy, z miejscem i opisem.", en: "A calendar entry, all-day too, with a place and description." } }
+        ],
+        note: { pl: "**Uczciwie:** statycznego kodu nie da się zmienić po wydrukowaniu. Jeśli adres ma się zmieniać (menu, cennik), zakoduj link do własnej strony, którą możesz edytować.", en: "**Honestly:** a static code can’t be changed once printed. If the address will change (a menu, a price list), encode a link to your own page that you can edit." }
+      },
+      spotlight: {
+        title: { pl: "Pobierz, wydrukuj, udostępnij", en: "Download, print, share" },
+        sub: { pl: "Gotowy kod zabierasz w takiej formie, jakiej potrzebujesz.", en: "Take the finished code in whatever form you need." },
+        img: { src: { pl: "img/permaqr/export-pl.png", en: "img/permaqr/export-en.png" }, alt: { pl: "Panel „Pobierz i użyj”", en: "The “Download and use” panel" } },
+        points: [
+          { pl: "**PNG** od 512 do 4096 px i **SVG** do druku w dowolnym rozmiarze", en: "**PNG** from 512 to 4096 px and **SVG** for print at any size" },
+          { pl: "**Najmniejszy zalecany wydruk** podany w centymetrach", en: "**Smallest recommended print** size in centimetres" },
+          { pl: "**Arkusz A4** z 1, 4, 12 albo 24 kodami i podpisem", en: "**A4 sheet** with 1, 4, 12 or 24 codes and a caption" },
+          { pl: "**Kopiuj obraz** i **Udostępnij** prosto z telefonu", en: "**Copy image** and **Share** straight from your phone" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Nic nie instalujesz. PermaQR działa od razu w przeglądarce.", en: "Nothing to install. PermaQR runs right in your browser." },
+        steps: [
+          { pl: "Kliknij **Otwórz PermaQR**.", en: "Click **Open PermaQR**." },
+          { pl: "Wybierz rodzaj kodu i wpisz treść. Kod pojawi się od razu obok.", en: "Pick a code type and fill in the content. The code appears right alongside." },
+          { pl: "Dopasuj wygląd albo wybierz jeden z **gotowych stylów**.", en: "Adjust the style or pick one of the **ready-made styles**." },
+          { pl: "Pobierz PNG lub SVG albo wydrukuj arkusz A4. Przed dużym wydrukiem sprawdź kod aparatem.", en: "Download a PNG or SVG, or print an A4 sheet. Check the code with your camera before a big print run." },
+          { pl: "Na telefonie wybierz **Dodaj do ekranu głównego** (Safari: Udostępnij, Chrome: menu ⋮).", en: "On your phone, choose **Add to Home Screen** (Safari: Share, Chrome: the ⋮ menu)." }
+        ]
+      },
+      final: {
+        title: { pl: "Twój kod, na zawsze", en: "Your code, for good" },
+        sub: { pl: "Za darmo, bez konta i bez reklam.", en: "Free, no account, no ads." },
+        links: [{ href: "https://github.com/Grayekk/permaqr/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+      },
+      note: { pl: "„QR Code” jest zastrzeżonym znakiem towarowym DENSO WAVE INCORPORATED. Generator QR: qrcode.js, Kazuhiko Arase (MIT).", en: "“QR Code” is a registered trademark of DENSO WAVE INCORPORATED. QR generator: qrcode.js by Kazuhiko Arase (MIT)." }
+    }
   }
 ];

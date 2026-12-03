@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pl" data-title-pl="PermaQR – aplikacja w przeglądarce | Grayekk" data-title-en="PermaQR – web app | Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>PermaQR – aplikacja w przeglądarce | Grayekk</title>
+<meta name="description" content="Darmowy generator kodów QR, które nigdy nie wygasają. Treść jest zapisana w samym kodzie, bez serwera, konta i reklam.">
+<meta name="theme-color" content="#100f16">
+<link rel="canonical" href="https://grayekk.github.io/projekt/permaqr/">
+<link rel="icon" href="https://grayekk.github.io/permaqr/logo-192.png">
+<link rel="apple-touch-icon" href="https://grayekk.github.io/permaqr/logo-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/permaqr/">
+<meta property="og:title" content="PermaQR – aplikacja w przeglądarce | Grayekk">
+<meta property="og:description" content="Darmowy generator kodów QR, które nigdy nie wygasają. Treść jest zapisana w samym kodzie, bez serwera, konta i reklam.">
+<meta property="og:image" content="https://grayekk.github.io/img/permaqr/hero-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#100f16;--bg2:#15131d;--card:#1b1925;--line:#2c2939;--text:#eeecf6;--muted:#a7a3b8;--accent:#9b7dff;--accent-rgb:155,125,255;--btn:#7c5cff;--btn-hover:#8d70ff;--on-btn:#fff;--glow2:rgba(82,51,217,.14);--code:#dcd2ff;--em:linear-gradient(100deg,#c4b3ff,#9b7dff 50%,#7c5cff)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="28" height="28">PermaQR</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#devices"><span data-l="pl">Rodzaje kodów</span><span data-l="en">Code types</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/permaqr">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://grayekk.github.io/permaqr/logo-192.png" alt="PermaQR" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowy · bez rejestracji · działa offline</span><span data-l="en">Free · no sign-up · works offline</span></span>
+        <h1><span data-l="pl">Kody QR, które <em>nigdy nie wygasają</em></span><span data-l="en">QR codes that <em>never expire</em></span></h1>
+        <p class="lead"><span data-l="pl">Treść jest zapisana w samym kodzie i nie przechodzi przez żaden serwer, więc wydrukowany kod działa zawsze. Bez konta, reklam i śledzenia: wszystko dzieje się w Twojej przeglądarce.</span><span data-l="en">The content is stored in the code itself and never goes through a server, so a printed code keeps working forever. No account, ads or tracking: everything happens in your browser.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://grayekk.github.io/permaqr/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz PermaQR</span><span data-l="en">Open PermaQR</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/permaqr"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/permaqr"><span data-l="pl">Aktualizacja</span><span data-l="en">Updated</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">9 rodzajów kodów · PNG, SVG i druk A4 · nic nie wysyła</span><span data-l="en">9 code types · PNG, SVG and A4 print · uploads nothing</span></span></div>
+      </div>
+      <div class="shot wide"><img data-l="pl" src="../../img/permaqr/hero-pl.png" alt="PermaQR: fioletowy kod QR z linkiem obok formularza" width="1088" height="744" decoding="async"><img data-l="en" src="../../img/permaqr/hero-en.png" alt="PermaQR: a violet QR code for a link next to the form" width="1088" height="744" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="look" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Tak to wygląda</span><span data-l="en">How it looks</span></h2>
+      <p class="sub"><span data-l="pl">Wybierasz rodzaj, wpisujesz treść, a kod rysuje się na żywo obok. Pod spodem widać dokładnie, co jest w nim zapisane.</span><span data-l="en">Pick a type, type the content and the code draws itself live alongside. Below it you see exactly what’s encoded.</span></p>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="media" aria-label="Kod Wi-Fi: nazwa sieci, zabezpieczenie i hasło"><img data-l="pl" src="../../img/permaqr/wifi-pl.png" alt="Kod Wi-Fi: nazwa sieci, zabezpieczenie i hasło" width="1088" height="700" loading="lazy" decoding="async"><img data-l="en" src="../../img/permaqr/wifi-en.png" alt="A Wi-Fi code: network name, security and password" width="1088" height="700" loading="lazy" decoding="async"></button>
+          <figcaption><b>Wi-Fi</b><span data-l="pl">goście łączą się bez przepisywania hasła</span><span data-l="en">guests connect without typing the password</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Wizytówka vCard w kodzie z kropek"><img data-l="pl" src="../../img/permaqr/vcard-pl.png" alt="Wizytówka vCard w kodzie z kropek" width="1088" height="700" loading="lazy" decoding="async"><img data-l="en" src="../../img/permaqr/vcard-en.png" alt="A vCard contact in a dotted code" width="1088" height="700" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Wizytówka</span><span data-l="en">Contact card</span></b><span data-l="pl">z polskimi znakami, dwoma telefonami i adresem</span><span data-l="en">with accents, two phone numbers and an address</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Ustawienia wyglądu kodu"><img data-l="pl" src="../../img/permaqr/style-pl.png" alt="Ustawienia wyglądu kodu" width="1088" height="760" loading="lazy" decoding="async"><img data-l="en" src="../../img/permaqr/style-en.png" alt="Code style settings" width="1088" height="760" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Wygląd</span><span data-l="en">Style</span></b><span data-l="pl">kolory, kształt modułów, narożniki i logo</span><span data-l="en">colours, module shape, corners and a logo</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">Wszystko, czego potrzeba do kodu na wizytówkę, ulotkę, menu czy drzwi kawiarni.</span><span data-l="en">Everything you need for a code on a business card, flyer, menu or café door.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div>
+          <h3><span data-l="pl">Kody statyczne</span><span data-l="en">Static codes</span></h3>
+          <p><span data-l="pl">Treść jest w samym wzorze kropek. Bez pośredników, bez limitu skanów i bez daty ważności.</span><span data-l="en">The content is in the pattern itself. No middleman, no scan limit and no expiry date.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <h3><span data-l="pl">Bezpieczne linki</span><span data-l="en">Safe links</span></h3>
+          <p><span data-l="pl">Sam dopisze https:// i ostrzeże przed skracaczami i kodami „dynamicznymi” (bit.ly, qrco.de…).</span><span data-l="en">Adds https:// for you and warns about shorteners and “dynamic” codes (bit.ly, qrco.de…).</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3><span data-l="pl">Wi-Fi i wizytówka</span><span data-l="en">Wi-Fi and contacts</span></h3>
+          <p><span data-l="pl">Poprawnie zapisane znaki specjalne w haśle, vCard z polskimi znakami.</span><span data-l="en">Special characters in passwords handled properly, vCards with accents.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 3v13l6-3 6 3 6-3V4l-6 3z"/><path d="M9 4v13M15 7v13"/></svg></div>
+          <h3><span data-l="pl">Lokalizacja</span><span data-l="en">Location</span></h3>
+          <p><span data-l="pl">Wklej link z Google Maps, a współrzędne wyciągniemy na Twoim urządzeniu.</span><span data-l="en">Paste a Google Maps link and the coordinates are extracted on your device.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 3-4 3h-2a2 2 0 0 0-1 3.7c.6.5.5 3.3-3 3.3Z"/></svg></div>
+          <h3><span data-l="pl">Wygląd</span><span data-l="en">Style</span></h3>
+          <p><span data-l="pl">Kolory z kontrolą kontrastu, przezroczyste tło, kropki, narożniki i logo na środku.</span><span data-l="en">Colours with a contrast check, transparent background, dots, corners and a centre logo.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></div>
+          <h3><span data-l="pl">PNG i SVG</span><span data-l="en">PNG and SVG</span></h3>
+          <p><span data-l="pl">PNG do 4096 px, SVG do druku, kopiowanie do schowka i udostępnianie z telefonu.</span><span data-l="en">PNG up to 4096 px, SVG for print, copy to clipboard and share from your phone.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3><span data-l="pl">Druk A4</span><span data-l="en">A4 print</span></h3>
+          <p><span data-l="pl">1, 4, 12 albo 24 kody na stronie, z podpisem pod spodem.</span><span data-l="en">1, 4, 12 or 24 codes per page, with a caption underneath.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+          <h3><span data-l="pl">Czy się skanuje?</span><span data-l="en">Does it scan?</span></h3>
+          <p><span data-l="pl">Przeglądarka sama odczyta kod i porówna treść (Chrome na Androidzie i macOS).</span><span data-l="en">The browser reads the code back and compares the content (Chrome on Android and macOS).</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3><span data-l="pl">Historia</span><span data-l="en">History</span></h3>
+          <p><span data-l="pl">Ostatnie kody na tym urządzeniu. Hasła Wi-Fi zapisuje tylko, gdy tak zaznaczysz.</span><span data-l="en">Recent codes on this device. Wi-Fi passwords are saved only if you opt in.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Prywatny</span><span data-l="en">Private</span></h3>
+          <p><span data-l="pl">Treść, hasła i logo nigdzie nie są wysyłane. Bez konta, ciasteczek i analityki.</span><span data-l="en">Content, passwords and logos are never uploaded. No account, cookies or analytics.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/></svg></div>
+          <h3><span data-l="pl">Offline i jak aplikacja</span><span data-l="en">Offline, like an app</span></h3>
+          <p><span data-l="pl">Dodaj do ekranu głównego: własna ikona, pełny ekran i działa bez internetu.</span><span data-l="en">Add it to your home screen: its own icon, full screen and works without internet.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="pl">Polski i angielski</span><span data-l="en">Polish and English</span></h3>
+          <p><span data-l="pl">Przełącznik PL / EN, jasny i ciemny motyw według systemu.</span><span data-l="en">A PL / EN switch, light and dark themes following your system.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">9 rodzajów kodów</span><span data-l="en">9 code types</span></h2>
+      <p class="sub"><span data-l="pl">Telefon od razu wie, co zrobić po zeskanowaniu: otworzyć stronę, połączyć się z siecią albo zapisać kontakt.</span><span data-l="en">After scanning, the phone knows what to do: open a page, join a network or save a contact.</span></p>
+      <div class="brands">
+        <div class="brand-card"><h3>Link</h3>
+          <p><span data-l="pl">Strona, menu, formularz. Dopisuje <code>https://</code> i ostrzega przed skracaczami.</span><span data-l="en">A website, menu or form. Adds <code>https://</code> and warns about shorteners.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Tekst</span><span data-l="en">Text</span></h3>
+          <p><span data-l="pl">Dowolna treść, z licznikiem znaków i bajtów.</span><span data-l="en">Any text, with a character and byte counter.</span></p></div>
+        <div class="brand-card"><h3>Wi-Fi</h3>
+          <p><span data-l="pl">WPA/WEP albo otwarta, także sieć ukryta.</span><span data-l="en">WPA/WEP or open, hidden networks too.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Wizytówka</span><span data-l="en">Contact card</span></h3>
+          <p><span data-l="pl">vCard 3.0: imię, firma, dwa telefony, e-mail, strona i adres.</span><span data-l="en">vCard 3.0: name, company, two phones, email, website and address.</span></p></div>
+        <div class="brand-card"><h3>E-mail</h3>
+          <p><span data-l="pl">Adresat, temat i treść wiadomości gotowe do wysłania.</span><span data-l="en">Recipient, subject and body ready to send.</span></p></div>
+        <div class="brand-card"><h3>SMS</h3>
+          <p><span data-l="pl">Numer i treść SMS-a, np. do zgłoszeń czy konkursów.</span><span data-l="en">A number and message, e.g. for sign-ups or contests.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Telefon</span><span data-l="en">Phone</span></h3>
+          <p><span data-l="pl">Jedno dotknięcie i dzwoni.</span><span data-l="en">One tap and it calls.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Lokalizacja</span><span data-l="en">Location</span></h3>
+          <p><span data-l="pl">Współrzędne albo link z Google Maps, otwiera mapę w telefonie.</span><span data-l="en">Coordinates or a Google Maps link, opens the map on the phone.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Wydarzenie</span><span data-l="en">Event</span></h3>
+          <p><span data-l="pl">Termin w kalendarzu, także całodniowy, z miejscem i opisem.</span><span data-l="en">A calendar entry, all-day too, with a place and description.</span></p></div>
+      </div>
+      <p class="note"><span data-l="pl"><strong>Uczciwie:</strong> statycznego kodu nie da się zmienić po wydrukowaniu. Jeśli adres ma się zmieniać (menu, cennik), zakoduj link do własnej strony, którą możesz edytować.</span><span data-l="en"><strong>Honestly:</strong> a static code can’t be changed once printed. If the address will change (a menu, a price list), encode a link to your own page that you can edit.</span></p>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="spot">
+        <div class="pic"><img data-l="pl" src="../../img/permaqr/export-pl.png" alt="Panel „Pobierz i użyj”" width="432" height="640" loading="lazy" decoding="async"><img data-l="en" src="../../img/permaqr/export-en.png" alt="The “Download and use” panel" width="432" height="640" loading="lazy" decoding="async"></div>
+        <div>
+          <h2><span data-l="pl">Pobierz, wydrukuj, udostępnij</span><span data-l="en">Download, print, share</span></h2>
+      <p class="sub"><span data-l="pl">Gotowy kod zabierasz w takiej formie, jakiej potrzebujesz.</span><span data-l="en">Take the finished code in whatever form you need.</span></p>
+          <ul><li><span><span data-l="pl"><strong>PNG</strong> od 512 do 4096 px i <strong>SVG</strong> do druku w dowolnym rozmiarze</span><span data-l="en"><strong>PNG</strong> from 512 to 4096 px and <strong>SVG</strong> for print at any size</span></span></li><li><span><span data-l="pl"><strong>Najmniejszy zalecany wydruk</strong> podany w centymetrach</span><span data-l="en"><strong>Smallest recommended print</strong> size in centimetres</span></span></li><li><span><span data-l="pl"><strong>Arkusz A4</strong> z 1, 4, 12 albo 24 kodami i podpisem</span><span data-l="en"><strong>A4 sheet</strong> with 1, 4, 12 or 24 codes and a caption</span></span></li><li><span><span data-l="pl"><strong>Kopiuj obraz</strong> i <strong>Udostępnij</strong> prosto z telefonu</span><span data-l="en"><strong>Copy image</strong> and <strong>Share</strong> straight from your phone</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></h2>
+      <p class="sub"><span data-l="pl">Nic nie instalujesz. PermaQR działa od razu w przeglądarce.</span><span data-l="en">Nothing to install. PermaQR runs right in your browser.</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Kliknij <strong>Otwórz PermaQR</strong>.</span><span data-l="en">Click <strong>Open PermaQR</strong>.</span></span></li><li><span><span data-l="pl">Wybierz rodzaj kodu i wpisz treść. Kod pojawi się od razu obok.</span><span data-l="en">Pick a code type and fill in the content. The code appears right alongside.</span></span></li><li><span><span data-l="pl">Dopasuj wygląd albo wybierz jeden z <strong>gotowych stylów</strong>.</span><span data-l="en">Adjust the style or pick one of the <strong>ready-made styles</strong>.</span></span></li><li><span><span data-l="pl">Pobierz PNG lub SVG albo wydrukuj arkusz A4. Przed dużym wydrukiem sprawdź kod aparatem.</span><span data-l="en">Download a PNG or SVG, or print an A4 sheet. Check the code with your camera before a big print run.</span></span></li><li><span><span data-l="pl">Na telefonie wybierz <strong>Dodaj do ekranu głównego</strong> (Safari: Udostępnij, Chrome: menu ⋮).</span><span data-l="en">On your phone, choose <strong>Add to Home Screen</strong> (Safari: Share, Chrome: the ⋮ menu).</span></span></li></ol>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2><span data-l="pl">Twój kod, na zawsze</span><span data-l="en">Your code, for good</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez konta i bez reklam.</span><span data-l="en">Free, no account, no ads.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://grayekk.github.io/permaqr/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz PermaQR</span><span data-l="en">Open PermaQR</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/permaqr/blob/main/CHANGELOG.md"><span data-l="pl">Lista zmian</span><span data-l="en">Changelog</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/permaqr/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps" class="alt">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">„QR Code” jest zastrzeżonym znakiem towarowym DENSO WAVE INCORPORATED. Generator QR: qrcode.js, Kazuhiko Arase (MIT).</span><span data-l="en">“QR Code” is a registered trademark of DENSO WAVE INCORPORATED. QR generator: qrcode.js by Kazuhiko Arase (MIT).</span></span>
+  </div>
+</footer>
+</body>
+</html>
