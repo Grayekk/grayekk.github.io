@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pl" data-title-pl="ClearLink – wtyczka do przeglądarki | Grayekk" data-title-en="ClearLink – browser extension | Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>ClearLink – wtyczka do przeglądarki | Grayekk</title>
+<meta name="description" content="Kopiujesz link – do schowka trafia czysta wersja: bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona.">
+<meta name="theme-color" content="#0f0f11">
+<link rel="canonical" href="https://grayekk.github.io/projekt/clearlink/">
+<link rel="icon" href="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/clearlink/">
+<meta property="og:title" content="ClearLink – wtyczka do przeglądarki | Grayekk">
+<meta property="og:description" content="Kopiujesz link – do schowka trafia czysta wersja: bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona.">
+<meta property="og:image" content="https://grayekk.github.io/img/clearlink/popup-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#0f0f11;--bg2:#151518;--card:#1a1a1e;--line:#2c2c33;--text:#ececf1;--muted:#a1a1ad;--accent:#2ecc71;--accent-rgb:46,204,113;--btn:#1b7a43;--btn-hover:#208d4e;--on-btn:#fff;--glow2:rgba(23,145,75,.12);--code:#bff2d4;--em:linear-gradient(100deg,#7ee8a8,#2ecc71 55%,#17914b)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="28" height="28">ClearLink</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#devices"><span data-l="pl">Przed i po</span><span data-l="en">Before &amp; after</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Instalacja w minutę</span><span data-l="en">Installed in a minute</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/clearlink">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="ClearLink" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowa · open source · Brave / Chrome / Edge</span><span data-l="en">Free · open source · Brave / Chrome / Edge</span></span>
+        <h1><span data-l="pl">Kopiujesz link, <em>wklejasz czysty</em></span><span data-l="en">Copy a link, <em>paste it clean</em></span></h1>
+        <p class="lead"><span data-l="pl">Do schowka trafia link bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona. Przy Ctrl+C, z przycisków „Udostępnij”, z prawego przycisku i w pasku adresu.</span><span data-l="en">Links reach your clipboard without ?si=, utm_source, fbclid, referral codes or long Amazon tails. On Ctrl+C, Share buttons, right-click and in the address bar.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Grayekk/clearlink/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz ClearLink</span><span data-l="en">Download ClearLink</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/clearlink"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/clearlink"><span class="ver">v1.1</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">9 języków · Manifest V3 · czyści lokalnie</span><span data-l="en">9 languages · Manifest V3 · cleans locally</span></span></div>
+      </div>
+      <div class="shot wide"><img data-l="pl" src="../../img/clearlink/popup-pl.png" alt="Okienko ClearLink: wtyczka włączona, wyczyszczono 1284 linki" width="760" height="1400" decoding="async"><img data-l="en" src="../../img/clearlink/popup-en.png" alt="The ClearLink popup: extension on, 1,284 links cleaned" width="760" height="1400" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="look" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Tak to wygląda</span><span data-l="en">How it looks</span></h2>
+      <p class="sub"><span data-l="pl">Okienko z licznikiem i przełącznikiem dla bieżącej strony, test linku i pełny panel ustawień.</span><span data-l="en">A popup with a counter and a per-site switch, a link tester and a full settings panel.</span></p>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="media" aria-label="Okienko wtyczki"><img data-l="pl" src="../../img/clearlink/popup-pl.png" alt="Okienko wtyczki" width="760" height="1400" loading="lazy" decoding="async"><img data-l="en" src="../../img/clearlink/popup-en.png" alt="The extension popup" width="760" height="1400" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Okienko</span><span data-l="en">Popup</span></b><span data-l="pl">licznik i „Wyłącz na tej stronie”</span><span data-l="en">a counter and “Turn off on this site”</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Test linku: usunięte parametry są przekreślone"><img data-l="pl" src="../../img/clearlink/test-pl.png" alt="Test linku: usunięte parametry są przekreślone" width="1100" height="410" loading="lazy" decoding="async"><img data-l="en" src="../../img/clearlink/test-en.png" alt="Link tester: removed parameters are crossed out" width="1100" height="410" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Test linku</span><span data-l="en">Link tester</span></b><span data-l="pl">usunięte kawałki są przekreślone</span><span data-l="en">removed parts are crossed out</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Pełny panel ustawień"><img data-l="pl" src="../../img/clearlink/settings-pl.png" alt="Pełny panel ustawień" width="1280" height="800" loading="lazy" decoding="async"><img data-l="en" src="../../img/clearlink/settings-en.png" alt="The full settings panel" width="1280" height="800" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Pełne ustawienia</span><span data-l="en">Full settings</span></b><span data-l="pl">z wyszukiwarką i zwijanymi sekcjami</span><span data-l="en">with search and collapsible sections</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">Usuwa tylko to, co jest na liście znanych śmieci. Parametry potrzebne stronie zawsze zostają.</span><span data-l="en">It removes only known junk. Parameters a site needs always stay.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+          <h3>Ctrl+C</h3>
+          <p><span data-l="pl">Wszystkie linki w zaznaczeniu, także w wersji HTML przy wklejaniu do Worda czy maila.</span><span data-l="en">Every link in the selection, also as HTML when pasting into Word or an email.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+          <h3><span data-l="pl">Przyciski „Udostępnij”</span><span data-l="en">Share buttons</span></h3>
+          <p><span data-l="pl">„Kopiuj link” na YouTube, Spotify, Instagramie, TikToku i innych stronach.</span><span data-l="en">“Copy link” on YouTube, Spotify, Instagram, TikTok and other sites.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 7 17 2.5-7.5L21 11z"/></svg></div>
+          <h3><span data-l="pl">Prawy przycisk</span><span data-l="en">Right-click</span></h3>
+          <p><span data-l="pl">„Kopiuj adres linku” daje czysty adres, a w menu jest też „Kopiuj czysty link”.</span><span data-l="en">“Copy link address” gives a clean URL, and the menu also has “Copy clean link”.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></div>
+          <h3><span data-l="pl">Pasek adresu</span><span data-l="en">Address bar</span></h3>
+          <p><span data-l="pl">Otwierana strona od razu traci utm_source i podobne. Amazon skraca się do /dp/ASIN.</span><span data-l="en">Opened pages drop utm_source and friends right away. Amazon shrinks to /dp/ASIN.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+          <h3><span data-l="pl">Znane śmieci</span><span data-l="en">Known junk</span></h3>
+          <p><span data-l="pl">utm_*, fbclid, gclid, msclkid, igsh, si, mc_cid, srsltid i wiele innych.</span><span data-l="en">utm_*, fbclid, gclid, msclkid, igsh, si, mc_cid, srsltid and many more.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="pl">Reguły dla serwisów</span><span data-l="en">Per-site rules</span></h3>
+          <p>YouTube, Spotify, Instagram, TikTok, X, Facebook, Reddit, Amazon, AliExpress, Allegro, eBay, LinkedIn.</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M21 3l-9 9"/><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg></div>
+          <h3><span data-l="pl">Przekierowania</span><span data-l="en">Redirects</span></h3>
+          <p><span data-l="pl">Z l.facebook.com, google/url i youtube.com/redirect wyciąga prawdziwy adres.</span><span data-l="en">Pulls the real address out of l.facebook.com, google/url and youtube.com/redirect.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+          <h3><span data-l="pl">Reflinki</span><span data-l="en">Referral codes</span></h3>
+          <p><span data-l="pl">tag= na Amazonie, aff_* na AliExpress i kody eBaya. Osobny przełącznik.</span><span data-l="en">tag= on Amazon, aff_* on AliExpress and eBay codes. A separate switch.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.8-2.5L14 9V3"/><path d="M7 15h10"/></svg></div>
+          <h3><span data-l="pl">Test linku</span><span data-l="en">Link tester</span></h3>
+          <p><span data-l="pl">Wklej link i zobacz czystą wersję z przekreślonymi usuniętymi parametrami.</span><span data-l="en">Paste a link and see the clean version with removed parameters crossed out.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div>
+          <h3><span data-l="pl">Wyjątki</span><span data-l="en">Exceptions</span></h3>
+          <p><span data-l="pl">Lista domen, na których nic nie robi, i „Wyłącz na tej stronie”.</span><span data-l="en">A list of domains it leaves alone, and “Turn off on this site”.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
+          <h3><span data-l="pl">Sama się aktualizuje</span><span data-l="en">Updates itself</span></h3>
+          <p><span data-l="pl">NEW na ikonie, gdy wyjdzie nowa wersja, i samo-przeładowanie po wgraniu plików.</span><span data-l="en">NEW on the icon when a new version is out, and a self-reload after you drop in the files.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Prywatna</span><span data-l="en">Private</span></h3>
+          <p><span data-l="pl">Czyści lokalnie i niczego nie wysyła. Jedyne połączenie to sprawdzanie wersji.</span><span data-l="en">Cleans locally and sends nothing. The only network request is a version check.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Przed i po</span><span data-l="en">Before and after</span></h2>
+      <p class="sub"><span data-l="pl">Tak wyglądają linki, które kopiujesz, i to, co trafia do schowka.</span><span data-l="en">The links you copy, and what lands in your clipboard.</span></p>
+      <div class="brands">
+        <div class="brand-card"><h3>YouTube</h3>
+          <p><code>youtu.be/dQw4w9WgXcQ?si=Ab3xYz</code> → <code>youtu.be/dQw4w9WgXcQ</code></p></div>
+        <div class="brand-card"><h3>Spotify</h3>
+          <p><code>open.spotify.com/track/ID?si=abc</code> → <code>open.spotify.com/track/ID</code></p></div>
+        <div class="brand-card"><h3>Instagram</h3>
+          <p><code>instagram.com/reel/C1abc/?igsh=MWx0</code> → <code>instagram.com/reel/C1abc/</code></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Sklep z reklamy</span><span data-l="en">A shop from an ad</span></h3>
+          <p><code>sklep.pl/produkt?utm_source=fb&amp;utm_medium=cpc&amp;fbclid=IwAR</code> → <code>sklep.pl/produkt</code></p></div>
+        <div class="brand-card"><h3>Amazon</h3>
+          <p><code>amazon.pl/Nazwa-Produktu/dp/B0CB6Y5Q8W/ref=sr_1_3?crid=X&amp;keywords=Y&amp;qid=1&amp;tag=ktos-21</code> → <code>amazon.pl/dp/B0CB6Y5Q8W</code></p></div>
+        <div class="brand-card"><h3>Facebook</h3>
+          <p><code>l.facebook.com/l.php?u=https%3A%2F%2Fexample.com%2F%3Futm_source%3Dfb</code> → <code>example.com/</code></p></div>
+      </div>
+      <p class="note"><span data-l="pl">Parametry potrzebne do działania strony zawsze zostają: <code>v</code>, <code>t</code> i <code>list</code> na YouTube, <code>q</code>, <code>page</code> i <code>sort</code> w wyszukiwarkach, <code>token</code> i <code>code</code> przy logowaniu. Nieznany parametr też zostaje.</span><span data-l="en">Parameters sites need always stay: <code>v</code>, <code>t</code> and <code>list</code> on YouTube, <code>q</code>, <code>page</code> and <code>sort</code> in search, <code>token</code> and <code>code</code> for logins. Unknown parameters stay too.</span></p>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="spot no-img">
+        
+        <div>
+          <h2><span data-l="pl">Uczciwie: czego nie wyczyści</span><span data-l="en">Honestly: what it can’t clean</span></h2>
+      <p class="sub"><span data-l="pl">ClearLink nie łączy się z siecią i działa tylko w przeglądarce, więc ma kilka granic.</span><span data-l="en">ClearLink never goes online and only works in the browser, so it has a few limits.</span></p>
+          <ul><li><span><span data-l="pl"><strong>Strony przeglądarki i sklep z rozszerzeniami</strong>: tam żadna wtyczka nie może działać</span><span data-l="en"><strong>Browser pages and the extension store</strong>: no extension may run there</span></span></li><li><span><span data-l="pl"><strong>Linki skopiowane poza przeglądarką</strong> (Discord, Spotify, system): wklej je w „Test linku”</span><span data-l="en"><strong>Links copied outside the browser</strong> (Discord, Spotify, the system): paste them into “Test a link”</span></span></li><li><span><span data-l="pl"><strong>t.co i inne skracacze</strong>: prawdziwy adres zna tylko ich serwer</span><span data-l="en"><strong>t.co and other shorteners</strong>: only their server knows the real address</span></span></li><li><span><span data-l="pl"><strong>Dostęp do wszystkich stron</strong> jest potrzebny, bo linki kopiujesz wszędzie. Wtyczka zagląda tylko w to, co właśnie kopiujesz</span><span data-l="en"><strong>Access to all sites</strong> is needed because you copy links everywhere. It only looks at what you’re copying</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Instalacja w minutę</span><span data-l="en">Installed in a minute</span></h2>
+      <p class="sub"><span data-l="pl">Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. To pięć kroków:</span><span data-l="en">The extension isn’t in the Chrome Web Store, so you load it from a file. Five steps:</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Pobierz <strong>clearlink-vX.Y.zip</strong> i rozpakuj go do folderu.</span><span data-l="en">Download <strong>clearlink-vX.Y.zip</strong> and unzip it to a folder.</span></span></li><li><span><span data-l="pl">Otwórz <code>brave://extensions</code>, <code>chrome://extensions</code> albo <code>edge://extensions</code>.</span><span data-l="en">Open <code>brave://extensions</code>, <code>chrome://extensions</code> or <code>edge://extensions</code>.</span></span></li><li><span><span data-l="pl">Włącz <strong>Tryb programisty</strong> w prawym górnym rogu.</span><span data-l="en">Turn on <strong>Developer mode</strong> in the top-right corner.</span></span></li><li><span><span data-l="pl">Kliknij <strong>Załaduj rozpakowane</strong> i wskaż rozpakowany folder.</span><span data-l="en">Click <strong>Load unpacked</strong> and pick the unzipped folder.</span></span></li><li><span><span data-l="pl">Przypnij ikonę ClearLink i skopiuj dowolny link. Karty otwarte wcześniej odśwież raz (F5).</span><span data-l="en">Pin the ClearLink icon and copy any link. Refresh tabs that were already open (F5).</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Aktualizacja:</strong> gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną.</span><span data-l="en"><strong>Updating:</strong> when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2><span data-l="pl">Czyste linki od dziś</span><span data-l="en">Clean links from today</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez konta i bez reklam.</span><span data-l="en">Free, no account, no ads.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Grayekk/clearlink/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz ClearLink</span><span data-l="en">Download ClearLink</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/clearlink/blob/main/CHANGELOG.md"><span data-l="pl">Lista zmian</span><span data-l="en">Changelog</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/clearlink/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps" class="alt">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">ClearLink nie jest powiązany z żadnym z wymienionych serwisów.</span><span data-l="en">ClearLink is not affiliated with any of the services listed.</span></span>
+  </div>
+</footer>
+</body>
+</html>

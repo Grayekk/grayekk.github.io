@@ -341,5 +341,110 @@ window.PROJECTS = [
       },
       note: { pl: "Nieoficjalny projekt fanowski. Nie jest powiązany z Rockstar Games ani Take-Two Interactive.", en: "Unofficial fan project. Not affiliated with Rockstar Games or Take-Two Interactive." }
     }
+  },
+  {
+    name: "ClearLink",
+    kind: { pl: "Wtyczka do przeglądarki", en: "Browser extension" },
+    icon: "https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png",
+    summary: {
+      pl: "Kopiujesz link – do schowka trafia czysta wersja: bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona.",
+      en: "Copy a link and a clean version lands in your clipboard: no ?si=, utm_source, fbclid, referral codes or long Amazon tails."
+    },
+    features: [
+      { pl: "Czyści przy Ctrl+C, z przycisków „Udostępnij”, z prawego przycisku i w pasku adresu", en: "Cleans on Ctrl+C, Share buttons, right-click and in the address bar" },
+      { pl: "Reguły dla YouTube, Spotify, Instagrama, TikToka, Amazona, Allegro i innych", en: "Rules for YouTube, Spotify, Instagram, TikTok, Amazon, AliExpress and more" },
+      { pl: "Wyciąga prawdziwy adres z przekierowań Facebooka, Google i Reddita", en: "Unwraps Facebook, Google and Reddit redirects to the real address" },
+      { pl: "Test linku z przekreślonymi śmieciami, wyjątki i licznik wyczyszczonych linków", en: "A link tester with junk crossed out, exceptions and a cleaned-links counter" }
+    ],
+    tags: ["Brave", "Chrome", "Edge", { pl: "9 języków", en: "9 languages" }],
+    shot: {
+      pl: "img/clearlink/popup-pl.png", en: "img/clearlink/popup-en.png", fit: "top",
+      alt: { pl: "Okienko ClearLink: wtyczka włączona, wyczyszczono 1284 linki", en: "The ClearLink popup: extension on, 1,284 links cleaned" }
+    },
+    repo: "https://github.com/Grayekk/clearlink",
+    download: "https://github.com/Grayekk/clearlink/releases/latest",
+    slug: "clearlink",
+    // Kolory z logo i okienka wtyczki (zielone ogniwa łańcucha na grafitowym tle)
+    theme: {
+      "--bg": "#0f0f11", "--bg2": "#151518", "--card": "#1a1a1e", "--line": "#2c2c33",
+      "--text": "#ececf1", "--muted": "#a1a1ad",
+      "--accent": "#2ecc71", "--accent-rgb": "46,204,113", "--btn": "#1b7a43", "--btn-hover": "#208d4e", "--on-btn": "#fff",
+      "--glow2": "rgba(23,145,75,.12)", "--code": "#bff2d4", "--em": "linear-gradient(100deg,#7ee8a8,#2ecc71 55%,#17914b)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge", en: "Free · open source · Brave / Chrome / Edge" },
+      headline: { pl: "Kopiujesz link, *wklejasz czysty*", en: "Copy a link, *paste it clean*" },
+      lead: { pl: "Do schowka trafia link bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona. Przy Ctrl+C, z przycisków „Udostępnij”, z prawego przycisku i w pasku adresu.", en: "Links reach your clipboard without ?si=, utm_source, fbclid, referral codes or long Amazon tails. On Ctrl+C, Share buttons, right-click and in the address bar." },
+      meta: { pl: "9 języków · Manifest V3 · czyści lokalnie", en: "9 languages · Manifest V3 · cleans locally" },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Okienko z licznikiem i przełącznikiem dla bieżącej strony, test linku i pełny panel ustawień.", en: "A popup with a counter and a per-site switch, a link tester and a full settings panel." },
+        items: [
+          { src: { pl: "img/clearlink/popup-pl.png", en: "img/clearlink/popup-en.png" }, alt: { pl: "Okienko wtyczki", en: "The extension popup" }, t: { pl: "Okienko", en: "Popup" }, d: { pl: "licznik i „Wyłącz na tej stronie”", en: "a counter and “Turn off on this site”" } },
+          { src: { pl: "img/clearlink/test-pl.png", en: "img/clearlink/test-en.png" }, alt: { pl: "Test linku: usunięte parametry są przekreślone", en: "Link tester: removed parameters are crossed out" }, t: { pl: "Test linku", en: "Link tester" }, d: { pl: "usunięte kawałki są przekreślone", en: "removed parts are crossed out" } },
+          { src: { pl: "img/clearlink/settings-pl.png", en: "img/clearlink/settings-en.png" }, alt: { pl: "Pełny panel ustawień", en: "The full settings panel" }, t: { pl: "Pełne ustawienia", en: "Full settings" }, d: { pl: "z wyszukiwarką i zwijanymi sekcjami", en: "with search and collapsible sections" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Usuwa tylko to, co jest na liście znanych śmieci. Parametry potrzebne stronie zawsze zostają.", en: "It removes only known junk. Parameters a site needs always stay." },
+        items: [
+          { icon: "clipboard", t: { pl: "Ctrl+C", en: "Ctrl+C" }, d: { pl: "Wszystkie linki w zaznaczeniu, także w wersji HTML przy wklejaniu do Worda czy maila.", en: "Every link in the selection, also as HTML when pasting into Word or an email." } },
+          { icon: "share", t: { pl: "Przyciski „Udostępnij”", en: "Share buttons" }, d: { pl: "„Kopiuj link” na YouTube, Spotify, Instagramie, TikToku i innych stronach.", en: "“Copy link” on YouTube, Spotify, Instagram, TikTok and other sites." } },
+          { icon: "cursor", t: { pl: "Prawy przycisk", en: "Right-click" }, d: { pl: "„Kopiuj adres linku” daje czysty adres, a w menu jest też „Kopiuj czysty link”.", en: "“Copy link address” gives a clean URL, and the menu also has “Copy clean link”." } },
+          { icon: "bar", t: { pl: "Pasek adresu", en: "Address bar" }, d: { pl: "Otwierana strona od razu traci utm_source i podobne. Amazon skraca się do /dp/ASIN.", en: "Opened pages drop utm_source and friends right away. Amazon shrinks to /dp/ASIN." } },
+          { icon: "link", t: { pl: "Znane śmieci", en: "Known junk" }, d: { pl: "utm_*, fbclid, gclid, msclkid, igsh, si, mc_cid, srsltid i wiele innych.", en: "utm_*, fbclid, gclid, msclkid, igsh, si, mc_cid, srsltid and many more." } },
+          { icon: "globe", t: { pl: "Reguły dla serwisów", en: "Per-site rules" }, d: { pl: "YouTube, Spotify, Instagram, TikTok, X, Facebook, Reddit, Amazon, AliExpress, Allegro, eBay, LinkedIn.", en: "YouTube, Spotify, Instagram, TikTok, X, Facebook, Reddit, Amazon, AliExpress, Allegro, eBay, LinkedIn." } },
+          { icon: "unwrap", t: { pl: "Przekierowania", en: "Redirects" }, d: { pl: "Z l.facebook.com, google/url i youtube.com/redirect wyciąga prawdziwy adres.", en: "Pulls the real address out of l.facebook.com, google/url and youtube.com/redirect." } },
+          { icon: "tag", t: { pl: "Reflinki", en: "Referral codes" }, d: { pl: "tag= na Amazonie, aff_* na AliExpress i kody eBaya. Osobny przełącznik.", en: "tag= on Amazon, aff_* on AliExpress and eBay codes. A separate switch." } },
+          { icon: "flask", t: { pl: "Test linku", en: "Link tester" }, d: { pl: "Wklej link i zobacz czystą wersję z przekreślonymi usuniętymi parametrami.", en: "Paste a link and see the clean version with removed parameters crossed out." } },
+          { icon: "ban", t: { pl: "Wyjątki", en: "Exceptions" }, d: { pl: "Lista domen, na których nic nie robi, i „Wyłącz na tej stronie”.", en: "A list of domains it leaves alone, and “Turn off on this site”." } },
+          { icon: "refresh", t: { pl: "Sama się aktualizuje", en: "Updates itself" }, d: { pl: "NEW na ikonie, gdy wyjdzie nowa wersja, i samo-przeładowanie po wgraniu plików.", en: "NEW on the icon when a new version is out, and a self-reload after you drop in the files." } },
+          { icon: "lock", t: { pl: "Prywatna", en: "Private" }, d: { pl: "Czyści lokalnie i niczego nie wysyła. Jedyne połączenie to sprawdzanie wersji.", en: "Cleans locally and sends nothing. The only network request is a version check." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Przed i po", en: "Before and after" },
+        nav: { pl: "Przed i po", en: "Before & after" },
+        sub: { pl: "Tak wyglądają linki, które kopiujesz, i to, co trafia do schowka.", en: "The links you copy, and what lands in your clipboard." },
+        items: [
+          { t: "YouTube", d: "`youtu.be/dQw4w9WgXcQ?si=Ab3xYz` → `youtu.be/dQw4w9WgXcQ`" },
+          { t: "Spotify", d: "`open.spotify.com/track/ID?si=abc` → `open.spotify.com/track/ID`" },
+          { t: "Instagram", d: "`instagram.com/reel/C1abc/?igsh=MWx0` → `instagram.com/reel/C1abc/`" },
+          { t: { pl: "Sklep z reklamy", en: "A shop from an ad" }, d: "`sklep.pl/produkt?utm_source=fb&utm_medium=cpc&fbclid=IwAR` → `sklep.pl/produkt`" },
+          { t: "Amazon", d: "`amazon.pl/Nazwa-Produktu/dp/B0CB6Y5Q8W/ref=sr_1_3?crid=X&keywords=Y&qid=1&tag=ktos-21` → `amazon.pl/dp/B0CB6Y5Q8W`" },
+          { t: "Facebook", d: "`l.facebook.com/l.php?u=https%3A%2F%2Fexample.com%2F%3Futm_source%3Dfb` → `example.com/`" }
+        ],
+        note: { pl: "Parametry potrzebne do działania strony zawsze zostają: `v`, `t` i `list` na YouTube, `q`, `page` i `sort` w wyszukiwarkach, `token` i `code` przy logowaniu. Nieznany parametr też zostaje.", en: "Parameters sites need always stay: `v`, `t` and `list` on YouTube, `q`, `page` and `sort` in search, `token` and `code` for logins. Unknown parameters stay too." }
+      },
+      spotlight: {
+        title: { pl: "Uczciwie: czego nie wyczyści", en: "Honestly: what it can’t clean" },
+        sub: { pl: "ClearLink nie łączy się z siecią i działa tylko w przeglądarce, więc ma kilka granic.", en: "ClearLink never goes online and only works in the browser, so it has a few limits." },
+        points: [
+          { pl: "**Strony przeglądarki i sklep z rozszerzeniami**: tam żadna wtyczka nie może działać", en: "**Browser pages and the extension store**: no extension may run there" },
+          { pl: "**Linki skopiowane poza przeglądarką** (Discord, Spotify, system): wklej je w „Test linku”", en: "**Links copied outside the browser** (Discord, Spotify, the system): paste them into “Test a link”" },
+          { pl: "**t.co i inne skracacze**: prawdziwy adres zna tylko ich serwer", en: "**t.co and other shorteners**: only their server knows the real address" },
+          { pl: "**Dostęp do wszystkich stron** jest potrzebny, bo linki kopiujesz wszędzie. Wtyczka zagląda tylko w to, co właśnie kopiujesz", en: "**Access to all sites** is needed because you copy links everywhere. It only looks at what you’re copying" }
+        ]
+      },
+      install: {
+        title: { pl: "Instalacja w minutę", en: "Installed in a minute" },
+        sub: { pl: "Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. To pięć kroków:", en: "The extension isn’t in the Chrome Web Store, so you load it from a file. Five steps:" },
+        steps: [
+          { pl: "Pobierz **clearlink-vX.Y.zip** i rozpakuj go do folderu.", en: "Download **clearlink-vX.Y.zip** and unzip it to a folder." },
+          { pl: "Otwórz `brave://extensions`, `chrome://extensions` albo `edge://extensions`.", en: "Open `brave://extensions`, `chrome://extensions` or `edge://extensions`." },
+          { pl: "Włącz **Tryb programisty** w prawym górnym rogu.", en: "Turn on **Developer mode** in the top-right corner." },
+          { pl: "Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder.", en: "Click **Load unpacked** and pick the unzipped folder." },
+          { pl: "Przypnij ikonę ClearLink i skopiuj dowolny link. Karty otwarte wcześniej odśwież raz (F5).", en: "Pin the ClearLink icon and copy any link. Refresh tabs that were already open (F5)." }
+        ],
+        note: { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną.", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings." }
+      },
+      final: {
+        title: { pl: "Czyste linki od dziś", en: "Clean links from today" },
+        sub: { pl: "Za darmo, bez konta i bez reklam.", en: "Free, no account, no ads." },
+        links: [{ href: "https://github.com/Grayekk/clearlink/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+      },
+      note: { pl: "ClearLink nie jest powiązany z żadnym z wymienionych serwisów.", en: "ClearLink is not affiliated with any of the services listed." }
+    }
   }
 ];

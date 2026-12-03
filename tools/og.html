@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  Obrazek podglądu linku (og.png, 1200×630). Po dodaniu projektu dopisz go na liście niżej i wygeneruj og.png:
+  "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=og.png file:///<ścieżka bez spacji>/tools/og.html
+  (Chrome nie lubi spacji w ścieżce – najpierw skopiuj stronę do folderu bez spacji.)
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+  body{position:relative;background:#0b0b0c;color:#f4f4f5;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    background-image:radial-gradient(700px 420px at 95% -10%,rgba(229,37,46,.22),transparent 60%)}
+  .left{position:absolute;left:72px;top:70px;width:540px}
+  .brand{display:flex;align-items:center;gap:16px;font-weight:800;font-size:22px;letter-spacing:.08em;color:#a8a8b0}
+  .brand img{width:52px;height:52px;border-radius:14px}
+  h1{margin:26px 0 14px;font-size:86px;line-height:.98;letter-spacing:-.04em;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#ff5a61,#e5252e 55%,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{margin:0 0 22px;font-size:24px;line-height:1.4;color:#a8a8b0}
+  ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  li{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:700}
+  li img{width:30px;height:30px;border-radius:8px}
+  .shot{position:absolute;border-radius:16px;border:1px solid #2a2a2e;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+  .shot img{display:block;width:100%}
+  .tracker{left:640px;top:70px;width:600px;height:340px}
+  .widget{left:650px;top:380px;width:280px;border:0;background:none;box-shadow:none}
+  .widget img{border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .tube{left:905px;top:205px;width:200px;height:460px}
+  .clear{left:1075px;top:290px;width:190px;height:380px}
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand"><img src="../favicon.svg" alt="">GRAYEKK</div>
+    <h1>Moje<br><em>projekty</em></h1>
+    <p>Darmowe i otwarte narzędzia na Windows, do przeglądarki i na telefon.</p>
+    <ul>
+      <li><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="">TubeControl</li>
+      <li><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="">WattWatch</li>
+      <li><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="">GTA VI Tracker</li>
+      <li><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="">ClearLink</li>
+    </ul>
+  </div>
+  <div class="shot tracker"><img src="../img/gta6-tracker-pl.png" alt=""></div>
+  <div class="shot widget"><img src="../img/wattwatch-pl.gif" alt=""></div>
+  <div class="shot tube"><img src="../img/tubecontrol-pl.png" alt=""></div>
+  <div class="shot clear"><img src="../img/clearlink/popup-pl.png" alt=""></div>
+</body>
+</html>
