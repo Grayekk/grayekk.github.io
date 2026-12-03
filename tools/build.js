@@ -103,7 +103,7 @@ function card(p, i) {
         <div class="icon">${p.icon
           ? `<img src="${esc(p.icon)}" alt="" width="40" height="40" loading="lazy" data-f="${initial}" onerror="this.parentNode.textContent=this.dataset.f">`
           : initial}</div>
-        <div><h3>${p.slug ? `<a href="${esc(pageUrl(p))}">${name}</a>` : name}</h3><p class="kind">${t(p.kind)}</p></div>
+        <div><h3>${p.slug || p.site ? `<a href="${esc(p.slug ? pageUrl(p) : p.site)}">${name}</a>` : name}</h3><p class="kind">${t(p.kind)}</p></div>
       </div>
       ${meta(p, i)}
       <p class="summary">${t(p.summary)}</p>
@@ -130,71 +130,130 @@ function theme(th) {
 <style>:root{${vars}}${th.css || ''}</style>`;
 }
 
-// ---------- Podstrona projektu: projekt/<slug>/index.html ----------
+// ---------- Podstrona projektu: projekt/<slug>/index.html (układ jak strona WattWatch) ----------
+// Ikony kart funkcji (24×24, obrys)
+const FEAT = {
+  speed: '<path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/>',
+  pause: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+  theater: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/>',
+  mini: '<rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1"/>',
+  live: '<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
+  thumb: '<path d="M7 14V3M17 14.8 15.8 20a2 2 0 0 1-2 1.6 1.6 1.6 0 0 1-1.6-1.8L13 15H5.6a2 2 0 0 1-2-2.3l1.3-8A2 2 0 0 1 6.9 3H17a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/>',
+  ban: '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+  eyeoff: '<path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-2.2 3.4M6.6 6.6A17 17 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/>',
+  palette: '<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 3-4 3h-2a2 2 0 0 0-1 3.7c.6.5.5 3.3-3 3.3Z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/><circle cx="5" cy="18" r="1"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+  note: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  map: '<path d="m9 4-6 3v13l6-3 6 3 6-3V4l-6 3z"/><path d="M9 4v13M15 7v13"/>',
+  save: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/>'
+};
+const ficon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FEAT[name] || FEAT.check}</svg>`;
+const hl = v => (v && typeof v === 'object')
+  ? both(md(v.pl ?? v.en).replace(/\*(.+?)\*/g, '<em>$1</em>'), md(v.en ?? v.pl).replace(/\*(.+?)\*/g, '<em>$1</em>'))
+  : md(v).replace(/\*(.+?)\*/g, '<em>$1</em>');
+
 function page(p, i, all, ghSymbol) {
   const P = p.page || {};
   const B = '../../';
   const name = esc(p.name);
-  const initial = esc(String(p.name).charAt(0));
   const slug = repoSlug(p.repo);
   const url = SITE + pageUrl(p);
   const title = lang => `${p.name} – ${plain(p.kind, lang).toLowerCase()} | Grayekk`;
-  const desc = esc(plain(p.summary, 'pl'));
+  const desc = esc(plain(p.lead || p.summary, 'pl'));
   const ogImg = p.shot && /\.png$/i.test(p.shot.pl) ? SITE + p.shot.pl : SITE + 'og.png';
-  const btn = (cls, href, icon, pl, en) => `<a class="btn ${cls}" href="${esc(href)}">${icon}${both(pl, en)}</a>`;
-  const head = (id, pl, en) => `<div class="section-title"><h2 id="${id}-h">${both(pl, en)}</h2></div>`;
+  const gh = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>';
+  const appsIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  const primary = p.open
+    ? `<a class="btn btn-primary" href="${esc(p.open)}">${icons.ext}<span data-l="pl">Otwórz ${name}</span><span data-l="en">Open ${name}</span></a>`
+    : p.download ? `<a class="btn btn-primary" href="${esc(p.download)}">${icons.dl}<span data-l="pl">Pobierz ${name}</span><span data-l="en">Download ${name}</span></a>` : '';
+  const source = p.repo ? `<a class="btn btn-ghost" href="${esc(p.repo)}">${gh}<span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>` : '';
+  const head = (h, sub) => `<h2>${hl(h)}</h2>${sub ? `\n      <p class="sub">${tm(sub)}</p>` : ''}`;
+  const hero = P.hero || (p.shot && { src: { pl: p.shot.pl, en: p.shot.en }, alt: p.shot.alt });
+  const heroWide = hero && size(typeof hero.src === 'object' ? hero.src.pl : hero.src)[0] > 700;
 
-  // Sekcje i menu
-  const nav = [];
-  const sec = (id, pl, en, body) => { nav.push([id, pl, en]); return `\n  <section id="${id}" aria-labelledby="${id}-h">\n    ${head(id, pl, en)}\n    ${body}\n  </section>`; };
+  // Wersja i data (odświeża je page.js), potem stały dopisek
+  const when = i.date ? both(esc(month(i.date, 'pl')), esc(month(i.date, 'en'))) : '';
+  const metaLine = `<div class="meta"${slug ? ` data-repo="${esc(slug)}"` : ''}>${i.version ? `<span class="ver">${esc(i.version)}</span>` : both('Aktualizacja', 'Updated')}<span class="dot" aria-hidden="true">·</span><time datetime="${esc((i.date || '').slice(0, 10))}">${when}</time>${P.meta ? `<span aria-hidden="true">·</span><span>${tm(P.meta)}</span>` : ''}</div>`;
+
   let out = '';
-  if (P.intro?.length) out += sec('opis', 'Opis', 'About', `<div class="intro">${P.intro.map(x => `<p>${tm(x)}</p>`).join('')}</div>`);
-  if (P.groups?.length) out += sec('funkcje', 'Funkcje', 'Features', `<div class="groups">${P.groups.map((g, k) => `
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">${String(k + 1).padStart(2, '0')}</span>${tm(g.title)}</h3>
-        <ul>${g.items.map(x => `<li>${icons.check}<div><b>${tm(x.t)}</b>${x.d ? `<p>${tm(x.d)}</p>` : ''}</div></li>`).join('')}</ul>
-      </article>`).join('')}
-    </div>`);
-  if (P.gallery?.length) out += sec('zrzuty', 'Zrzuty ekranu', 'Screenshots', `<div class="gallery">${P.gallery.map(g => `
-      <figure${g.wide ? ' class="wide"' : ''}><button type="button" aria-label="${esc(plain(g.alt, 'pl'))}">${pics(g.src, g.alt, B)}</button>${g.cap ? `<figcaption>${tm(g.cap)}</figcaption>` : ''}</figure>`).join('')}
-    </div>`);
-  if (P.table) {
-    const T = P.table;
-    const cell = c => { const s = plain(c, 'pl'); return `<td${/^✓/.test(s) ? ' class="ok"' : ''}>${tm(c)}</td>`; };
-    out += sec('urzadzenia', plain(T.title, 'pl'), plain(T.title, 'en'), `${T.lead ? `<p class="lead-s">${tm(T.lead)}</p>` : ''}
-    <div class="table"><table>
-      <thead><tr>${T.head.map(h => `<th scope="col">${tm(h)}</th>`).join('')}</tr></thead>
-      <tbody>${T.rows.map(r => `\n        <tr>${r.map(cell).join('')}</tr>`).join('')}
-      </tbody>
-    </table></div>${T.note ? `\n    <p class="table-note">${tm(T.note)}</p>` : ''}`);
+  let alt = true; // sekcje na zmianę: ciemniejsze / jaśniejsze tło
+  const section = (id, body, cls = '') => { const c = [alt ? 'alt' : '', cls].filter(Boolean).join(' '); alt = !alt; return `\n  <section${id ? ` id="${id}"` : ''}${c ? ` class="${c}"` : ''}>\n    <div class="wrap">\n      ${body}\n    </div>\n  </section>\n`; };
+
+  if (P.look) out += section('look', `${head(P.look.title, P.look.sub)}
+      <div class="gallery">${P.look.items.map(x => `
+        <figure>
+          <button type="button" class="media" aria-label="${esc(plain(x.alt, 'pl'))}">${pics(x.src, x.alt, B)}</button>
+          <figcaption><b>${tm(x.t)}</b>${x.d ? tm(x.d) : ''}</figcaption>
+        </figure>`).join('')}
+      </div>`);
+  if (P.features) out += section('features', `${head(P.features.title, P.features.sub)}
+      <div class="grid">${P.features.items.map(x => `
+        <div class="feat"><div class="ic">${ficon(x.icon)}</div>
+          <h3>${tm(x.t)}</h3>
+          <p>${tm(x.d)}</p></div>`).join('')}
+      </div>`);
+  if (P.spotlight) {
+    const S = P.spotlight;
+    out += section('more', `<div class="spot${S.img ? '' : ' no-img'}">
+        ${S.img ? `<div class="pic">${pics(S.img.src, S.img.alt, B)}</div>` : ''}
+        <div>
+          ${head(S.title, S.sub)}
+          ${S.points?.length ? `<ul>${S.points.map(x => `<li><span>${tm(x)}</span></li>`).join('')}</ul>` : ''}
+        </div>
+      </div>${S.wide ? `
+      <button type="button" class="spot-wide" aria-label="${esc(plain(S.wide.alt, 'pl'))}">${pics(S.wide.src, S.wide.alt, B)}</button>` : ''}`);
   }
   if (P.install) {
     const I = P.install;
-    const it = I.title || { pl: 'Instalacja', en: 'Installation' };
-    out += sec('instalacja', plain(it, 'pl'), plain(it, 'en'), `<div class="install">
-      ${I.code ? `<div class="code"><pre>${esc(I.code)}</pre><button type="button">${icons.copy}<span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>` : ''}
-      ${I.steps?.length ? `<ol class="steps">${I.steps.map(s => `<li><span>${tm(s)}</span></li>`).join('')}</ol>` : ''}
-      ${I.note ? `<p class="callout">${tm(I.note)}</p>` : ''}
-    </div>`);
+    out += section('install', `${head(I.title || { pl: 'Instalacja', en: 'Installation' }, I.sub)}
+      <div class="install">
+        ${I.code ? `<div class="code"><code>${esc(I.code)}</code><button type="button"><span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>` : ''}
+        ${I.steps?.length ? `<ol class="steps">${I.steps.map(s => `<li><span>${tm(s)}</span></li>`).join('')}</ol>` : ''}
+        ${I.note ? `<p class="callout">${tm(I.note)}</p>` : ''}
+      </div>`);
   }
-  if (P.privacy?.length) out += sec('prywatnosc', 'Prywatność', 'Privacy', `<ul class="privacy">${P.privacy.map(x => `<li>${icons.shield}<span>${tm(x)}</span></li>`).join('')}</ul>`);
+  if (P.final) out += section('', `${head(P.final.title, P.final.sub)}
+      <div class="cta">
+        ${primary}
+        ${(P.final.links || []).map(l => `<a class="btn btn-ghost" href="${esc(l.href)}">${tm(l.t)}</a>`).join('\n        ')}
+        ${slug ? `<a class="btn btn-ghost" href="https://github.com/${esc(slug)}/issues/new">${icons.bulb}<span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>` : ''}
+      </div>`, 'final');
 
-  const others = all.filter(o => o !== p && o.slug);
-  const primary = p.open ? btn('btn-primary', p.open, icons.ext, 'Otwórz', 'Open') : p.download ? btn('btn-primary', p.download, icons.dl, 'Pobierz', 'Download') : '';
+  // Inne aplikacje: podstrona, własna strona albo link do aplikacji
+  const others = all.filter(o => o !== p);
+  const link = o => o.slug ? B + pageUrl(o) : o.site || o.open || o.repo;
+  if (others.length) out += section('apps', `<div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="${B}#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">${others.map(o => `
+        <li><a href="${esc(link(o))}">${o.icon ? `<img src="${esc(o.icon)}" alt="" width="52" height="52" loading="lazy">` : ''}<span><b>${esc(o.name)}</b><small>${t(o.kind)}</small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>`).join('')}
+      </ul>`);
 
   return `<!doctype html>
-<html lang="pl" class="t-${esc(p.slug)}" data-title-pl="${esc(title('pl'))}" data-title-en="${esc(title('en'))}">
+<html lang="pl" data-title-pl="${esc(title('pl'))}" data-title-en="${esc(title('en'))}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
 <title>${esc(title('pl'))}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="${esc(p.theme?.['--bg'] || '#0f1114')}">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="${B}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${B}apple-touch-icon.png" type="image/png" sizes="180x180">
-<link rel="apple-touch-icon" href="${B}apple-touch-icon.png">
+<link rel="icon" href="${esc(p.icon || B + 'favicon.svg')}">
+<link rel="apple-touch-icon" href="${esc(p.icon || B + 'apple-touch-icon.png')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grayekk">
 <meta property="og:url" content="${url}">
@@ -218,67 +277,47 @@ function page(p, i, all, ghSymbol) {
 <body>
 ${ghSymbol}
 
-<header class="wrap">
-  <div class="top">
-    <a class="back" href="${B}#projekty">${icons.back}<i aria-hidden="true"></i><b>Grayekk</b><span class="sr"> – </span><span data-l="pl">wszystkie projekty</span><span data-l="en">all projects</span></a>
-    <div class="lang" role="group" aria-label="Język / Language">
-      <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-    </div>
-  </div>
-  <div class="hero">
-    <div>
-      <div class="hero-head">
-        <div class="icon">${p.icon ? `<img src="${esc(p.icon)}" alt="" width="52" height="52" data-f="${initial}" onerror="this.parentNode.textContent=this.dataset.f">` : initial}</div>
-        <div><p class="kind">${t(p.kind)}</p><h1>${name}</h1></div>
-      </div>
-      ${meta(p, i)}
-      <p class="lead">${t(p.summary)}</p>
-      <div class="actions">
-        ${primary}
-        ${p.repo ? btn('btn-ghost', p.repo, icons.gh, 'Kod na GitHubie', 'Code on GitHub') : ''}
-        ${p.site ? btn('btn-ghost', p.site, icons.ext, 'Strona aplikacji', 'App website') : ''}
-      </div>
-      ${p.tags?.length ? `<ul class="tags">${p.tags.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
-    </div>
-    ${shot(p, B, false)}
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">${p.icon ? `<img src="${esc(p.icon)}" alt="" width="28" height="28">` : ''}${name}</a>
+    <nav aria-label="Menu">
+      ${P.features ? `<a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>` : ''}
+      ${P.install ? `<a class="hide-s" href="#install">${both(esc(plain(P.install.title || { pl: 'Instalacja', en: 'Installation' }, 'pl')), esc(plain(P.install.title || { pl: 'Instalacja', en: 'Installation' }, 'en')))}</a>` : ''}
+      ${p.repo ? `<a class="hide-s" href="${esc(p.repo)}">GitHub</a>` : ''}
+      <a class="apps" href="${B}#projekty">${appsIcon}<span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
   </div>
 </header>
-${P.stats?.length ? `
-<div class="wrap"><ul class="stats">${P.stats.map(s => `<li><b>${t(s.v)}</b><span>${t(s.l)}</span></li>`).join('')}</ul></div>` : ''}
-${nav.length > 1 ? `
-<nav class="subnav" aria-label="Sekcje / Sections"><div class="wrap"><ul>${nav.map(([id, pl, en]) => `<li><a href="#${id}">${both(esc(pl), esc(en))}</a></li>`).join('')}</ul></div></nav>` : ''}
 
-<main class="wrap">${out}
-
-  <section class="ideas" aria-labelledby="ideas-h">
-    <h2 id="ideas-h"><span data-l="pl">Masz pomysł albo coś nie działa?</span><span data-l="en">Got an idea or found a bug?</span></h2>
-    <p><span data-l="pl">Napisz na GitHubie, czego brakuje albo co się psuje. Czytam każde zgłoszenie.</span><span data-l="en">Tell me on GitHub what’s missing or what breaks. I read every report.</span></p>
-    <div class="actions">
-      ${primary}
-      ${slug ? `<a class="btn btn-ghost" href="https://github.com/${esc(slug)}/issues/new">${icons.bulb}<span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>` : ''}
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        ${p.icon ? `<img class="logo" src="${esc(p.icon)}" alt="${name}" width="84" height="84">` : ''}
+        ${P.eyebrow ? `<span class="eyebrow"><b>●</b> ${tm(P.eyebrow)}</span>` : ''}
+        <h1>${P.headline ? hl(P.headline) : name}</h1>
+        <p class="lead">${tm(P.lead || p.summary)}</p>
+        <div class="cta">
+          ${primary}
+          ${source}
+        </div>
+        ${metaLine}
+      </div>
+      ${hero ? `<div class="shot${heroWide ? ' wide' : ''}">${pics(hero.src, hero.alt, B, false)}</div>` : ''}
     </div>
-  </section>
-${others.length ? `
-  <section aria-labelledby="inne-h">
-    ${head('inne', 'Inne projekty', 'Other projects')}
-    <ul class="others">${others.map(o => `
-      <li><a href="${B}${esc(pageUrl(o))}"><span class="icon">${o.icon ? `<img src="${esc(o.icon)}" alt="" width="34" height="34" loading="lazy">` : esc(o.name.charAt(0))}</span><span><b>${esc(o.name)}</b><small>${t(o.kind)}</small></span>${icons.more}</a></li>`).join('')}
-    </ul>
-  </section>` : ''}
-${P.note ? `
-  <p class="disclaimer">${tm(P.note)}</p>` : ''}
-</main>
+  </div>
+${out}</main>
 
 <dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> <a href="${B}">Grayekk</a></span>
-    <a href="https://github.com/Grayekk">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>
-      github.com/Grayekk
-    </a>
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="${B}"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    ${P.note ? `<span>${tm(P.note)}</span>` : ''}
   </div>
 </footer>
 </body>

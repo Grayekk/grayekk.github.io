@@ -1,4 +1,4 @@
-// Podstrony projektów: przełącznik języka, aktualna wersja z GitHuba, kopiowanie komendy, powiększanie zrzutów i podświetlanie menu sekcji.
+// Podstrony projektów: przełącznik języka, aktualna wersja z GitHuba, kopiowanie komendy i powiększanie zrzutów.
 (() => {
   const root = document.documentElement;
   const TITLE = { pl: root.dataset.titlePl, en: root.dataset.titleEn };
@@ -55,9 +55,10 @@
   // Kopiowanie komendy instalacji
   document.querySelectorAll('.code button').forEach(b => b.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(b.parentNode.querySelector('pre').textContent);
-      b.classList.add('done');
-      setTimeout(() => b.classList.remove('done'), 2000);
+      await navigator.clipboard.writeText(b.parentNode.querySelector('code').textContent);
+      const old = b.innerHTML;
+      b.replaceChildren(span('pl', 'Skopiowano ✓'), span('en', 'Copied ✓'));
+      setTimeout(() => { b.innerHTML = old; }, 1600);
     } catch (e) {}
   }));
 
@@ -65,7 +66,7 @@
   const dlg = document.querySelector('dialog.zoom');
   if (dlg) {
     const big = dlg.querySelector('img');
-    document.querySelectorAll('.gallery button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('button.media, button.spot-wide').forEach(b => b.addEventListener('click', () => {
       const img = [...b.querySelectorAll('img')].find(i => i.offsetParent !== null) || b.querySelector('img');
       big.src = img.currentSrc || img.src; big.alt = img.alt;
       dlg.showModal();
@@ -73,13 +74,4 @@
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
 
-  // Podświetlenie aktualnej sekcji w menu
-  const links = [...document.querySelectorAll('.subnav a')];
-  if (links.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
-    }), { rootMargin: '-30% 0px -60% 0px' });
-    links.forEach(a => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
-  }
 })();

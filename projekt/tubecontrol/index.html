@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="pl" class="t-tubecontrol" data-title-pl="TubeControl – wtyczka do przeglądarki | Grayekk" data-title-en="TubeControl – browser extension | Grayekk">
+<html lang="pl" data-title-pl="TubeControl – wtyczka do przeglądarki | Grayekk" data-title-en="TubeControl – browser extension | Grayekk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
 <title>TubeControl – wtyczka do przeglądarki | Grayekk</title>
 <meta name="description" content="Pełna kontrola nad YouTube w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0f0f11">
 <link rel="canonical" href="https://grayekk.github.io/projekt/tubecontrol/">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../apple-touch-icon.png" type="image/png" sizes="180x180">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="icon" href="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grayekk">
 <meta property="og:url" content="https://grayekk.github.io/projekt/tubecontrol/">
@@ -29,129 +28,171 @@
   })();
 </script>
 <link rel="stylesheet" href="../style.css">
-<style>:root{--bg:#0f0f11;--surface:#18181b;--surface-2:#202025;--line:#2c2c33;--deep:#0b0b0d;--text:#ececf1;--muted:#9a9aa6;--body:#b4b4bf;--accent:#ff4e45;--accent-rgb:255,78,69;--accent-text:#ff6b63;--btn:#d42f26;--btn-hover:#e0362d;--on-btn:#fff;--grad:linear-gradient(90deg,#d42f26,#ff6b63);--radius:14px}</style>
+<style>:root{--bg:#0f0f11;--bg2:#151518;--card:#1b1b1f;--line:#2c2c33;--text:#ececf1;--muted:#a1a1ad;--accent:#ff4e45;--accent-rgb:255,78,69;--btn:#d42f26;--btn-hover:#e43a30;--on-btn:#fff;--glow2:rgba(255,150,90,.08);--code:#ffd2cf;--em:linear-gradient(100deg,#ff6b63,#ff4e45 60%,#ff8a5c)}</style>
 <script src="../page.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
 
-<header class="wrap">
-  <div class="top">
-    <a class="back" href="../../#projekty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg><i aria-hidden="true"></i><b>Grayekk</b><span class="sr"> – </span><span data-l="pl">wszystkie projekty</span><span data-l="en">all projects</span></a>
-    <div class="lang" role="group" aria-label="Język / Language">
-      <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
-    </div>
-  </div>
-  <div class="hero">
-    <div>
-      <div class="hero-head">
-        <div class="icon"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" data-f="T" onerror="this.parentNode.textContent=this.dataset.f"></div>
-        <div><p class="kind"><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></p><h1>TubeControl</h1></div>
-      </div>
-      <p class="meta" data-repo="Grayekk/tubecontrol"><span class="ver">v4.7</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
-      <p class="lead"><span data-l="pl">Pełna kontrola nad YouTube w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.</span><span data-l="en">Full control over YouTube in one lightweight extension. Set it once and every video behaves the way you want.</span></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/Grayekk/tubecontrol/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz</span><span data-l="en">Download</span></a>
-        <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span></a>
-        
-      </div>
-      <ul class="tags"><li>Brave</li><li>Chrome</li><li>Edge</li><li><span data-l="pl">9 języków</span><span data-l="en">9 languages</span></li></ul>
-    </div>
-    <div class="shot shot-top"><img data-l="pl" src="../../img/tubecontrol-pl.png" alt="Panel ustawień TubeControl: domyślna prędkość 1,5×, blokada autostartu i tryb kinowy" width="644" height="1200" decoding="async"><img data-l="en" src="../../img/tubecontrol-en.png" alt="TubeControl settings panel: default speed 1.5×, autoplay blocking and theater mode" width="644" height="1200" decoding="async"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="28" height="28">TubeControl</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Instalacja w minutę</span><span data-l="en">Installed in a minute</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/tubecontrol">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
   </div>
 </header>
 
-<div class="wrap"><ul class="stats"><li><b>3</b><span><span data-l="pl">przeglądarki</span><span data-l="en">browsers</span></span></li><li><b>9</b><span><span data-l="pl">języków</span><span data-l="en">languages</span></span></li><li><b>MV3</b><span>Manifest V3</span></li><li><b>0</b><span><span data-l="pl">zbieranych danych</span><span data-l="en">data collected</span></span></li></ul></div>
-
-<nav class="subnav" aria-label="Sekcje / Sections"><div class="wrap"><ul><li><a href="#opis"><span data-l="pl">Opis</span><span data-l="en">About</span></a></li><li><a href="#funkcje"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a></li><li><a href="#zrzuty"><span data-l="pl">Zrzuty ekranu</span><span data-l="en">Screenshots</span></a></li><li><a href="#instalacja"><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></a></li><li><a href="#prywatnosc"><span data-l="pl">Prywatność</span><span data-l="en">Privacy</span></a></li></ul></div></nav>
-
-<main class="wrap">
-  <section id="opis" aria-labelledby="opis-h">
-    <div class="section-title"><h2 id="opis-h"><span data-l="pl">Opis</span><span data-l="en">About</span></h2></div>
-    <div class="intro"><p><span data-l="pl">TubeControl to lekka wtyczka do Brave, Chrome i Edge, dzięki której YouTube działa tak, jak lubisz. Ustawiasz wszystko raz: każdy film startuje z Twoją prędkością i jakością, nie rusza sam, a z ekranu znika to, czego nie chcesz oglądać.</span><span data-l="en">TubeControl is a lightweight extension for Brave, Chrome and Edge that makes YouTube work the way you like. You set it up once: every video starts at your speed and quality, nothing autoplays, and whatever you don’t want to see disappears from the page.</span></p><p><span data-l="pl">Zmiany działają od razu na otwartych kartach, bez odświeżania strony. Wtyczka nie zbiera żadnych danych, a gdy na GitHubie pojawi się nowa wersja, sama o tym powie.</span><span data-l="en">Changes apply instantly to open tabs, without reloading the page. The extension collects no data, and it tells you itself when a new version is out on GitHub.</span></p></div>
-  </section>
-  <section id="funkcje" aria-labelledby="funkcje-h">
-    <div class="section-title"><h2 id="funkcje-h"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></h2></div>
-    <div class="groups">
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">01</span><span data-l="pl">Odtwarzanie</span><span data-l="en">Playback</span></h3>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Domyślna prędkość</span><span data-l="en">Default speed</span></b><p><span data-l="pl">Każdy film startuje z wybraną prędkością, a w okienku masz szybkie przyciski.</span><span data-l="en">Every video starts at the speed you pick, with quick buttons in the popup.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Prędkość dla kanału</span><span data-l="en">Per-channel speed</span></b><p><span data-l="pl">Osobna prędkość dla wybranych kanałów, ważniejsza od domyślnej.</span><span data-l="en">A separate speed for chosen channels that overrides the default.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Domyślna jakość</span><span data-l="en">Default quality</span></b><p><span data-l="pl">Na przykład zawsze 1080p, a gdy jej brak, najbliższa niższa.</span><span data-l="en">For example always 1080p, or the closest lower one when it’s missing.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Blokada autostartu</span><span data-l="en">Autoplay blocking</span></b><p><span data-l="pl">Nowe filmy nie ruszają same, z wyjątkami dla playlist i autoodtwarzania.</span><span data-l="en">New videos don’t start on their own, with exceptions for playlists and autoplay.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Pauza i wznowienie</span><span data-l="en">Pause and resume</span></b><p><span data-l="pl">Film zatrzymuje się po przełączeniu karty i rusza po powrocie.</span><span data-l="en">The video pauses when you switch tabs and resumes when you come back.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Jeden film naraz</span><span data-l="en">One video at a time</span></b><p><span data-l="pl">Włączenie filmu w innej karcie zatrzymuje poprzedni. Zatrzymany film może się przyciemniać.</span><span data-l="en">Playing a video in another tab pauses the previous one. A paused video can be dimmed.</span></p></div></li></ul>
-      </article>
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">02</span><span data-l="pl">Widok</span><span data-l="en">Layout</span></h3>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Zawsze tryb kinowy</span><span data-l="en">Always theater mode</span></b><p><span data-l="pl">Także powiększony: film na całą wysokość okna.</span><span data-l="en">Also an enlarged one, with the video filling the window height.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Miniodtwarzacz</span><span data-l="en">Mini player</span></b><p><span data-l="pl">Po przewinięciu w dół film przenosi się do rogu ekranu. 5 rozmiarów i 4 położenia.</span><span data-l="en">When you scroll down, the video moves to a corner. 5 sizes and 4 positions.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Transmisje jak na Twitchu</span><span data-l="en">Twitch-style live streams</span></b><p><span data-l="pl">Film na pełną wysokość, czat w pasie obok i przycisk zwijania czatu.</span><span data-l="en">Full-height video, chat in a side column and a button to collapse it.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Układ siatki</span><span data-l="en">Grid layout</span></b><p><span data-l="pl">Ile filmów, Shorts i gier w rzędzie na stronie głównej i na kanałach.</span><span data-l="en">How many videos, Shorts and games per row on the home page and channels.</span></p></div></li></ul>
-      </article>
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">03</span><span data-l="pl">Łapki, komentarze, informacje</span><span data-l="en">Dislikes, comments, info</span></h3>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Łapki w dół</span><span data-l="en">Dislike counts</span></b><p><span data-l="pl">Szacunkowe dane z Return YouTube Dislike, w kolorach, które sam wybierzesz.</span><span data-l="en">Estimates from Return YouTube Dislike, in colors you choose.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Komentarze od najnowszych</span><span data-l="en">Newest comments first</span></b><p><span data-l="pl">Sortowanie przełącza się samo.</span><span data-l="en">Sorting switches automatically.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Dokładna data publikacji</span><span data-l="en">Exact upload date</span></b><p><span data-l="pl">Pod tytułem filmu, zamiast „3 tygodnie temu”.</span><span data-l="en">Under the video title, instead of “3 weeks ago”.</span></p></div></li></ul>
-      </article>
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">04</span><span data-l="pl">Czarna lista i ukrywanie</span><span data-l="en">Blocklist and hiding</span></h3>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Blokowanie kanałów i słów</span><span data-l="en">Block channels and keywords</span></b><p><span data-l="pl">Jednym kliknięciem. Filmy znikają z głównej, wyszukiwania, subskrypcji i proponowanych.</span><span data-l="en">In one click. Videos vanish from home, search, subscriptions and recommendations.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Ukrywanie elementów</span><span data-l="en">Hide elements</span></b><p><span data-l="pl">Shorts, gry, komentarze, proponowane, ekrany końcowe, czat, sklep twórcy, przyciski pod filmem i filtry tematów.</span><span data-l="en">Shorts, games, comments, recommendations, end screens, chat, the creator shop, buttons under the video and topic filters.</span></p></div></li></ul>
-      </article>
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">05</span><span data-l="pl">Kolory YouTube</span><span data-l="en">YouTube colors</span></h3>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Kolor dla każdego elementu</span><span data-l="en">A color for every element</span></b><p><span data-l="pl">Tło, tekst, linki, górny pasek, logo, wyszukiwarka, menu, przyciski, odtwarzacz i pasek postępu.</span><span data-l="en">Background, text, links, top bar, logo, search box, menu, buttons, player and progress bar.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Gotowe zestawy</span><span data-l="en">Ready-made themes</span></b><p><span data-l="pl">OLED czarny, Grafit, Granat, Fiolet, Las, Sepia i Czerwień.</span><span data-l="en">OLED black, Graphite, Navy, Violet, Forest, Sepia and Red.</span></p></div></li></ul>
-      </article>
-      <article class="group">
-        <h3><span class="n" aria-hidden="true">06</span><span data-l="pl">Ustawienia i aktualizacje</span><span data-l="en">Settings and updates</span></h3>
-        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Pełny panel z wyszukiwarką</span><span data-l="en">Full panel with search</span></b><p><span data-l="pl">Wpisz słowo, a zostaną tylko pasujące opcje. Sekcje można zwijać.</span><span data-l="en">Type a word and only matching options stay. Sections can be collapsed.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Eksport i import</span><span data-l="en">Export and import</span></b><p><span data-l="pl">Ustawienia zapiszesz do pliku i przywrócisz jednym kliknięciem.</span><span data-l="en">Save your settings to a file and restore them in one click.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Powiadomienie o nowej wersji</span><span data-l="en">Update notice</span></b><p><span data-l="pl">Na ikonie pojawia się <strong>NEW</strong>, a w okienku pasek z przyciskami Pobierz i Co nowego.</span><span data-l="en">The icon shows <strong>NEW</strong>, and the popup gets a bar with Download and What’s new buttons.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Samo-przeładowanie</span><span data-l="en">Self-reload</span></b><p><span data-l="pl">Po wgraniu nowych plików wtyczka przeładuje się sama w ciągu pół minuty.</span><span data-l="en">After you drop in the new files, the extension reloads itself within half a minute.</span></p></div></li></ul>
-      </article>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="TubeControl" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowa · open source · Brave / Chrome / Edge</span><span data-l="en">Free · open source · Brave / Chrome / Edge</span></span>
+        <h1><span data-l="pl">YouTube <em>po Twojemu</em></span><span data-l="en">YouTube, <em>your way</em></span></h1>
+        <p class="lead"><span data-l="pl">Prędkość, jakość, tryb kinowy, miniodtwarzacz, łapki w dół i czarna lista w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.</span><span data-l="en">Speed, quality, theater mode, a mini player, dislikes and a blocklist in one lightweight extension. Set it once and every video behaves the way you want.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Grayekk/tubecontrol/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz TubeControl</span><span data-l="en">Download TubeControl</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/tubecontrol"><span class="ver">v4.7</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span aria-hidden="true">·</span><span><span data-l="pl">9 języków · Manifest V3 · nie zbiera danych</span><span data-l="en">9 languages · Manifest V3 · collects no data</span></span></div>
+      </div>
+      <div class="shot"><img src="../../img/tubecontrol/popup.gif" alt="Okienko TubeControl: zmiana prędkości i przełączanie opcji" width="322" height="760" decoding="async"></div>
     </div>
-  </section>
-  <section id="zrzuty" aria-labelledby="zrzuty-h">
-    <div class="section-title"><h2 id="zrzuty-h"><span data-l="pl">Zrzuty ekranu</span><span data-l="en">Screenshots</span></h2></div>
-    <div class="gallery">
-      <figure class="wide"><button type="button" aria-label="Wyszukiwanie w panelu ustawień TubeControl"><img src="../../img/tubecontrol/search.gif" alt="Wyszukiwanie w panelu ustawień TubeControl" width="820" height="500" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Pełny panel ustawień: wpisz słowo, a zostaną tylko pasujące opcje</span><span data-l="en">Full settings panel: type a word and only matching options stay</span></figcaption></figure>
-      <figure><button type="button" aria-label="Okienko wtyczki: zmiana prędkości i przełączanie opcji"><img src="../../img/tubecontrol/popup.gif" alt="Okienko wtyczki: zmiana prędkości i przełączanie opcji" width="322" height="760" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Szybkie okienko: prędkość jednym kliknięciem</span><span data-l="en">Quick popup: speed in one click</span></figcaption></figure>
-      <figure><button type="button" aria-label="Pasek z informacją o nowej wersji"><img src="../../img/tubecontrol/update-pl.png" alt="Pasek z informacją o nowej wersji" width="644" height="500" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Gdy na GitHubie jest nowsza wersja</span><span data-l="en">When a newer version is on GitHub</span></figcaption></figure>
-      <figure><button type="button" aria-label="Zmiana języka: polski, angielski, niemiecki, ukraiński"><img src="../../img/tubecontrol/lang.gif" alt="Zmiana języka: polski, angielski, niemiecki, ukraiński" width="322" height="300" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">9 języków, wybór na dole okienka</span><span data-l="en">9 languages, picked at the bottom of the popup</span></figcaption></figure>
-      <figure class="wide"><button type="button" aria-label="Pełny panel ustawień TubeControl"><img src="../../img/tubecontrol/settings-pl.png" alt="Pełny panel ustawień TubeControl" width="2560" height="1720" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Wszystkie ustawienia w jednym miejscu</span><span data-l="en">All settings in one place</span></figcaption></figure>
-    </div>
-  </section>
-  <section id="instalacja" aria-labelledby="instalacja-h">
-    <div class="section-title"><h2 id="instalacja-h"><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></h2></div>
-    <div class="install">
-      
-      <ol class="steps"><li><span><span data-l="pl">Pobierz plik <strong>tubecontrol-vX.Y.zip</strong> z zakładki Releases (przycisk Pobierz wyżej) i rozpakuj go do folderu.</span><span data-l="en">Download <strong>tubecontrol-vX.Y.zip</strong> from Releases (the Download button above) and unzip it to a folder.</span></span></li><li><span><span data-l="pl">Otwórz stronę rozszerzeń: <code>brave://extensions</code>, <code>chrome://extensions</code> albo <code>edge://extensions</code>.</span><span data-l="en">Open the extensions page: <code>brave://extensions</code>, <code>chrome://extensions</code> or <code>edge://extensions</code>.</span></span></li><li><span><span data-l="pl">Włącz <strong>Tryb programisty</strong> w prawym górnym rogu.</span><span data-l="en">Turn on <strong>Developer mode</strong> in the top-right corner.</span></span></li><li><span><span data-l="pl">Kliknij <strong>Załaduj rozpakowane</strong> i wskaż rozpakowany folder.</span><span data-l="en">Click <strong>Load unpacked</strong> and pick the unzipped folder.</span></span></li><li><span><span data-l="pl">Przypnij ikonę TubeControl na pasku i otwórz dowolny film na YouTube.</span><span data-l="en">Pin the TubeControl icon to the toolbar and open any YouTube video.</span></span></li></ol>
-      <p class="callout"><span data-l="pl"><strong>Aktualizacja:</strong> gdy na ikonie pojawi się NEW, pobierz nową paczkę i rozpakuj ją do tego samego folderu. Wtyczka przeładuje się sama, a ustawienia zostaną.</span><span data-l="en"><strong>Updating:</strong> when the icon shows NEW, download the new package and unzip it into the same folder. The extension reloads itself and keeps your settings.</span></p>
-    </div>
-  </section>
-  <section id="prywatnosc" aria-labelledby="prywatnosc-h">
-    <div class="section-title"><h2 id="prywatnosc-h"><span data-l="pl">Prywatność</span><span data-l="en">Privacy</span></h2></div>
-    <ul class="privacy"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Wtyczka <strong>nie zbiera żadnych danych</strong> i nigdzie ich nie wysyła.</span><span data-l="en">The extension <strong>collects no data</strong> and sends nothing anywhere.</span></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Ustawienia są trzymane w pamięci przeglądarki.</span><span data-l="en">Settings are kept in your browser’s storage.</span></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Łapki w dół: do Return YouTube Dislike idzie tylko identyfikator filmu i tylko wtedy, gdy funkcja jest włączona.</span><span data-l="en">Dislikes: only the video ID goes to Return YouTube Dislike, and only when the feature is on.</span></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Raz na kilka godzin wtyczka pyta GitHuba o numer najnowszej wersji, bez żadnych informacji o Tobie.</span><span data-l="en">Every few hours the extension asks GitHub for the latest version number, with nothing about you.</span></span></li></ul>
-  </section>
+  </div>
 
-  <section class="ideas" aria-labelledby="ideas-h">
-    <h2 id="ideas-h"><span data-l="pl">Masz pomysł albo coś nie działa?</span><span data-l="en">Got an idea or found a bug?</span></h2>
-    <p><span data-l="pl">Napisz na GitHubie, czego brakuje albo co się psuje. Czytam każde zgłoszenie.</span><span data-l="en">Tell me on GitHub what’s missing or what breaks. I read every report.</span></p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/Grayekk/tubecontrol/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz</span><span data-l="en">Download</span></a>
-      <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+  <section id="look" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Tak to wygląda</span><span data-l="en">How it looks</span></h2>
+      <p class="sub"><span data-l="pl">Szybkie okienko do codziennych zmian i pełny panel, gdy chcesz dopracować szczegóły. Wszystko działa od razu, bez odświeżania YouTube.</span><span data-l="en">A quick popup for everyday changes and a full panel when you want to fine-tune. Everything applies instantly, without reloading YouTube.</span></p>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="media" aria-label="Wyszukiwanie w panelu ustawień"><img src="../../img/tubecontrol/search.gif" alt="Wyszukiwanie w panelu ustawień" width="820" height="500" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Panel z wyszukiwarką</span><span data-l="en">Panel with search</span></b><span data-l="pl">wpisz słowo, zostają pasujące opcje</span><span data-l="en">type a word, matching options stay</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Pasek z informacją o nowej wersji"><img src="../../img/tubecontrol/update-pl.png" alt="Pasek z informacją o nowej wersji" width="644" height="500" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Nowa wersja</span><span data-l="en">New version</span></b><span data-l="pl">NEW na ikonie i pasek z przyciskiem Pobierz</span><span data-l="en">NEW on the icon and a bar with a Download button</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Zmiana języka wtyczki"><img src="../../img/tubecontrol/lang.gif" alt="Zmiana języka wtyczki" width="322" height="300" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">9 języków</span><span data-l="en">9 languages</span></b><span data-l="pl">wybór na dole okienka</span><span data-l="en">picked at the bottom of the popup</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="inne-h">
-    <div class="section-title"><h2 id="inne-h"><span data-l="pl">Inne projekty</span><span data-l="en">Other projects</span></h2></div>
-    <ul class="others">
-      <li><a href="../../projekt/wattwatch/"><span class="icon"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="34" height="34" loading="lazy"></span><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
-      <li><a href="../../projekt/gta6-tracker/"><span class="icon"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="34" height="34" loading="lazy"></span><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
-    </ul>
+  <section id="features">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">Kilkadziesiąt ustawień, które naprawiają to, co na YouTube najbardziej irytuje.</span><span data-l="en">Dozens of settings that fix what’s most annoying about YouTube.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+          <h3><span data-l="pl">Prędkość i jakość</span><span data-l="en">Speed and quality</span></h3>
+          <p><span data-l="pl">Domyślna prędkość, osobna dla wybranych kanałów i zawsze np. 1080p.</span><span data-l="en">A default speed, a separate one per channel and always e.g. 1080p.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
+          <h3><span data-l="pl">Bez autostartu</span><span data-l="en">No autoplay</span></h3>
+          <p><span data-l="pl">Nowe filmy nie ruszają same. Pauza po przełączeniu karty i jeden film naraz.</span><span data-l="en">New videos don’t start on their own. Pause on tab switch and one video at a time.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/></svg></div>
+          <h3><span data-l="pl">Tryb kinowy</span><span data-l="en">Theater mode</span></h3>
+          <p><span data-l="pl">Zawsze kinowy albo powiększony: film na całą wysokość okna.</span><span data-l="en">Always theater, or enlarged: the video fills the window height.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1"/></svg></div>
+          <h3><span data-l="pl">Miniodtwarzacz</span><span data-l="en">Mini player</span></h3>
+          <p><span data-l="pl">Przy przewijaniu film przenosi się do rogu. 5 rozmiarów i 4 położenia.</span><span data-l="en">When you scroll, the video moves to a corner. 5 sizes and 4 positions.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg></div>
+          <h3><span data-l="pl">Live jak na Twitchu</span><span data-l="en">Twitch-style live</span></h3>
+          <p><span data-l="pl">Film na pełną wysokość, czat w pasie obok i przycisk zwijania czatu.</span><span data-l="en">Full-height video, chat in a side column and a collapse button.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14V3M17 14.8 15.8 20a2 2 0 0 1-2 1.6 1.6 1.6 0 0 1-1.6-1.8L13 15H5.6a2 2 0 0 1-2-2.3l1.3-8A2 2 0 0 1 6.9 3H17a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/></svg></div>
+          <h3><span data-l="pl">Łapki w dół</span><span data-l="en">Dislikes</span></h3>
+          <p><span data-l="pl">Dane z Return YouTube Dislike, własne kolory łapek i dokładna data publikacji.</span><span data-l="en">Data from Return YouTube Dislike, custom thumb colors and the exact upload date.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div>
+          <h3><span data-l="pl">Czarna lista</span><span data-l="en">Blocklist</span></h3>
+          <p><span data-l="pl">Kanały i słowa w tytułach znikają z głównej, wyszukiwania i proponowanych.</span><span data-l="en">Channels and title keywords vanish from home, search and recommendations.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-2.2 3.4M6.6 6.6A17 17 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></div>
+          <h3><span data-l="pl">Mniej śmieci</span><span data-l="en">Less clutter</span></h3>
+          <p><span data-l="pl">Ukryj Shorts, gry, komentarze, ekrany końcowe i przyciski pod filmem.</span><span data-l="en">Hide Shorts, games, comments, end screens and buttons under the video.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 3-4 3h-2a2 2 0 0 0-1 3.7c.6.5.5 3.3-3 3.3Z"/></svg></div>
+          <h3><span data-l="pl">Kolory YouTube</span><span data-l="en">YouTube colors</span></h3>
+          <p><span data-l="pl">Własny kolor każdego elementu albo gotowe zestawy: OLED, Grafit, Granat…</span><span data-l="en">Your own color for every element, or presets: OLED, Graphite, Navy…</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3><span data-l="pl">Układ siatki</span><span data-l="en">Grid layout</span></h3>
+          <p><span data-l="pl">Ile filmów i Shorts w rzędzie na stronie głównej i na kanałach.</span><span data-l="en">How many videos and Shorts per row on home and channel pages.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
+          <h3><span data-l="pl">Sama się aktualizuje</span><span data-l="en">Updates itself</span></h3>
+          <p><span data-l="pl">Powie o nowej wersji, a po wgraniu plików przeładuje się w pół minuty.</span><span data-l="en">Tells you about new versions and reloads itself within half a minute.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Prywatna</span><span data-l="en">Private</span></h3>
+          <p><span data-l="pl">Nie zbiera danych. Ustawienia zostają w przeglądarce, z eksportem do pliku.</span><span data-l="en">Collects no data. Settings stay in your browser, with export to a file.</span></p></div>
+      </div>
+    </div>
   </section>
 
-  <p class="disclaimer"><span data-l="pl">TubeControl nie jest powiązany z YouTube ani Google.</span><span data-l="en">TubeControl is not affiliated with YouTube or Google.</span></p>
+  <section id="more" class="alt">
+    <div class="wrap">
+      <div class="spot">
+        <div class="pic"><img src="../../img/tubecontrol/popup-pl.png" alt="Całe okienko wtyczki" width="652" height="2228" loading="lazy" decoding="async"></div>
+        <div>
+          <h2><span data-l="pl">Wszystko w jednym panelu</span><span data-l="en">Everything in one panel</span></h2>
+      <p class="sub"><span data-l="pl">Kliknij ikonę TubeControl, a potem „Wszystkie ustawienia”.</span><span data-l="en">Click the TubeControl icon, then “All settings”.</span></p>
+          <ul><li><span><span data-l="pl"><strong>Zwijane sekcje</strong> i wyszukiwarka opcji</span><span data-l="en"><strong>Collapsible sections</strong> and option search</span></span></li><li><span><span data-l="pl"><strong>Zmiany od razu</strong> na wszystkich otwartych kartach</span><span data-l="en"><strong>Instant changes</strong> on every open tab</span></span></li><li><span><span data-l="pl"><strong>Eksport i import</strong> ustawień oraz przywracanie domyślnych</span><span data-l="en"><strong>Export and import</strong> settings, or restore defaults</span></span></li><li><span><span data-l="pl"><strong>„Coś nie działa?”</strong> otwiera zgłoszenie z wpisaną wersją wtyczki</span><span data-l="en"><strong>“Something broken?”</strong> opens a report with your version filled in</span></span></li></ul>
+        </div>
+      </div>
+      <button type="button" class="spot-wide" aria-label="Pełny panel ustawień TubeControl"><img src="../../img/tubecontrol/settings-pl.png" alt="Pełny panel ustawień TubeControl" width="2560" height="1720" loading="lazy" decoding="async"></button>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2><span data-l="pl">Instalacja w minutę</span><span data-l="en">Installed in a minute</span></h2>
+      <p class="sub"><span data-l="pl">Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. To pięć kroków:</span><span data-l="en">The extension isn’t in the Chrome Web Store, so you load it from a file. Five steps:</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Pobierz <strong>tubecontrol-vX.Y.zip</strong> i rozpakuj go do folderu.</span><span data-l="en">Download <strong>tubecontrol-vX.Y.zip</strong> and unzip it to a folder.</span></span></li><li><span><span data-l="pl">Otwórz <code>brave://extensions</code>, <code>chrome://extensions</code> albo <code>edge://extensions</code>.</span><span data-l="en">Open <code>brave://extensions</code>, <code>chrome://extensions</code> or <code>edge://extensions</code>.</span></span></li><li><span><span data-l="pl">Włącz <strong>Tryb programisty</strong> w prawym górnym rogu.</span><span data-l="en">Turn on <strong>Developer mode</strong> in the top-right corner.</span></span></li><li><span><span data-l="pl">Kliknij <strong>Załaduj rozpakowane</strong> i wskaż rozpakowany folder.</span><span data-l="en">Click <strong>Load unpacked</strong> and pick the unzipped folder.</span></span></li><li><span><span data-l="pl">Przypnij ikonę TubeControl i otwórz dowolny film na YouTube.</span><span data-l="en">Pin the TubeControl icon and open any YouTube video.</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Aktualizacja:</strong> gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama, a ustawienia zostaną.</span><span data-l="en"><strong>Updating:</strong> when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself and keeps your settings.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt final">
+    <div class="wrap">
+      <h2><span data-l="pl">Gotowe w minutę</span><span data-l="en">Ready in a minute</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez konta i bez reklam.</span><span data-l="en">Free, no account, no ads.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Grayekk/tubecontrol/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz TubeControl</span><span data-l="en">Download TubeControl</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol/blob/main/CHANGELOG.md"><span data-l="pl">Lista zmian</span><span data-l="en">Changelog</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="https://grayekk.github.io/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> <a href="../../">Grayekk</a></span>
-    <a href="https://github.com/Grayekk">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>
-      github.com/Grayekk
-    </a>
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">TubeControl nie jest powiązany z YouTube ani Google. Dane o łapkach w dół: Return YouTube Dislike.</span><span data-l="en">TubeControl is not affiliated with YouTube or Google. Dislike data: Return YouTube Dislike.</span></span>
   </div>
 </footer>
 </body>
