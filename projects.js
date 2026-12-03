@@ -554,5 +554,113 @@ window.PROJECTS = [
       },
       note: { pl: "„QR Code” jest zastrzeżonym znakiem towarowym DENSO WAVE INCORPORATED. Generator QR: qrcode.js, Kazuhiko Arase (MIT).", en: "“QR Code” is a registered trademark of DENSO WAVE INCORPORATED. QR generator: qrcode.js by Kazuhiko Arase (MIT)." }
     }
+  },
+  {
+    name: "OwnPDF",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/ownpdf/icons/icon-192.png",
+    summary: {
+      pl: "Darmowe narzędzia PDF i zamiana Worda, Excela czy zdjęć na PDF. Wszystko dzieje się w przeglądarce, więc pliki nie opuszczają Twojego urządzenia.",
+      en: "Free PDF tools plus Word, Excel and image to PDF conversion. Everything happens in your browser, so your files never leave your device."
+    },
+    features: [
+      { pl: "Łączenie, dzielenie, obracanie i przestawianie stron przeciąganiem", en: "Merge, split, rotate and reorder pages by dragging" },
+      { pl: "Word, Excel, PowerPoint i zdjęcia na PDF, a strony PDF na JPG lub PNG", en: "Word, Excel, PowerPoint and images to PDF, and PDF pages to JPG or PNG" },
+      { pl: "Numery stron, znak wodny z podglądem i metadane", en: "Page numbers, a watermark with live preview, and metadata" },
+      { pl: "Bez wysyłania plików, konta i reklam. Działa offline i na telefonie", en: "No uploads, account or ads. Works offline and on your phone" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
+    shot: {
+      pl: "img/ownpdf/hero-pl.png", en: "img/ownpdf/hero-en.png", fit: "cover",
+      alt: { pl: "OwnPDF: stół roboczy z miniaturami stron z trzech plików i panelem pobierania", en: "OwnPDF: the workbench with page thumbnails from three files and the download panel" }
+    },
+    open: "https://grayekk.github.io/ownpdf/",
+    repo: "https://github.com/Grayekk/ownpdf",
+    slug: "ownpdf",
+    // Kolory z logo: pomarańczowy gradient (#ffa04d → #ff7a1a → #ea5a06), ciemny brąz #1d1208 na przyciskach
+    theme: {
+      "--bg": "#110e0b", "--bg2": "#17130f", "--card": "#1e1914", "--line": "#322a22",
+      "--text": "#f3eee9", "--muted": "#ada298",
+      "--accent": "#ff8a2e", "--accent-rgb": "255,138,46", "--btn": "#ff7a1a", "--btn-hover": "#ff8c38", "--on-btn": "#1d1208",
+      "--glow2": "rgba(234,90,6,.12)", "--code": "#ffd2ad", "--em": "linear-gradient(100deg,#ffb877,#ff8a2e 50%,#ff6a0a)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · bez wysyłania plików · działa offline", en: "Free · no uploads · works offline" },
+      headline: { pl: "Narzędzia PDF, w których *Twój PDF zostaje u Ciebie*", en: "PDF tools where *your PDF stays with you*" },
+      lead: { pl: "Popularne serwisy „PDF online” wysyłają umowy, skany dowodów i faktury na swoje serwery. OwnPDF robi wszystko w Twojej przeglądarce, więc pliki nie mają dokąd wyjść.", en: "Popular “PDF online” sites upload your contracts, ID scans and invoices to their servers. OwnPDF does everything in your browser, so your files have nowhere to go." },
+      meta: { pl: "Łączenie, podział, Office → PDF, znak wodny · bez konta i limitów", en: "Merge, split, Office → PDF, watermark · no account or limits" },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Pliki wrzucasz na stół roboczy, układasz strony jak karty, a po prawej wybierasz, co z nimi zrobić.", en: "Drop files on the workbench, arrange pages like cards, and pick what to do with them on the right." },
+        items: [
+          { src: { pl: "img/ownpdf/bench-pl.png", en: "img/ownpdf/bench-en.png" }, alt: { pl: "Stół roboczy z kolorowymi miniaturami stron", en: "The workbench with colour-coded page thumbnails" }, t: { pl: "Stół roboczy", en: "Workbench" }, d: { pl: "każdy plik ma swój kolor, strony przestawiasz przeciąganiem", en: "each file has its colour, drag pages to reorder" } },
+          { src: { pl: "img/ownpdf/split-pl.png", en: "img/ownpdf/split-en.png" }, alt: { pl: "Podział PDF według zakresów 1-3, 4-6", en: "Splitting a PDF by ranges 1-3, 4-6" }, t: { pl: "Podział", en: "Split" }, d: { pl: "zakresy, co N stron albo każda strona osobno", en: "ranges, every N pages or one file per page" } },
+          { src: { pl: "img/ownpdf/watermark-pl.png", en: "img/ownpdf/watermark-en.png" }, alt: { pl: "Podgląd strony ze znakiem wodnym KOPIA i numerem strony", en: "A page preview with a COPY watermark and a page number" }, t: { pl: "Znak wodny", en: "Watermark" }, d: { pl: "podgląd na żywo, razem z numerami stron", en: "live preview, together with page numbers" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "To, po co zwykle wrzuca się plik do „PDF online”, tylko bez wysyłania go komukolwiek.", en: "What you’d normally upload to a “PDF online” site for, without sending the file to anyone." },
+        items: [
+          { icon: "grid", t: { pl: "Stół roboczy", en: "Workbench" }, d: { pl: "Przeciągnij pliki albo wklej je Ctrl+V. Strony przestawiasz myszą i palcem.", en: "Drag files in or paste them with Ctrl+V. Reorder pages with a mouse or a finger." } },
+          { icon: "copy", t: { pl: "Łączenie i strony", en: "Merge and pages" }, d: { pl: "Łączenie plików, obracanie, usuwanie, duplikowanie, pusta strona i wyodrębnianie.", en: "Merge files, rotate, delete, duplicate, add a blank page and extract." } },
+          { icon: "list", t: { pl: "Podział", en: "Split" }, d: { pl: "Według zakresów (`1-3, 5, 8-10`), co N stron albo każda osobno. Kilka plików w ZIP.", en: "By ranges (`1-3, 5, 8-10`), every N pages or one per page. Several files come as a ZIP." } },
+          { icon: "phone", t: { pl: "Zdjęcia → PDF", en: "Images → PDF" }, d: { pl: "JPG, PNG i WebP z telefonu: obrót według EXIF, A4 lub Letter, marginesy.", en: "JPG, PNG and WebP from your phone: EXIF rotation, A4 or Letter, margins." } },
+          { icon: "save", t: { pl: "PDF → obrazy", en: "PDF → images" }, d: { pl: "Strony jako JPG lub PNG w 72, 150 albo 300 DPI. Wszystkie albo zaznaczone.", en: "Pages as JPG or PNG at 72, 150 or 300 DPI. All of them or just the selected ones." } },
+          { icon: "note", t: { pl: "Office → PDF", en: "Office → PDF" }, d: { pl: "Word, Excel, PowerPoint i TXT od razu, w ułamku sekundy, nawet na telefonie.", en: "Word, Excel, PowerPoint and TXT straight away, in a split second, even on a phone." } },
+          { icon: "flask", t: { pl: "Dokładna konwersja", en: "Exact conversion" }, d: { pl: "LibreOffice w przeglądarce dla trudnych dokumentów. Pobiera się raz (ok. 150 MB).", en: "LibreOffice in your browser for tricky documents. Downloaded once (about 150 MB)." } },
+          { icon: "book", t: { pl: "Numery stron", en: "Page numbers" }, d: { pl: "6 pozycji, 3 formaty, polskie znaki i numeracja od dowolnej strony.", en: "6 positions, 3 formats and numbering from any page and number." } },
+          { icon: "shield", t: { pl: "Znak wodny", en: "Watermark" }, d: { pl: "Np. „Kopia dla banku” na skanie dowodu. Kąt, kolor i przezroczystość z podglądem.", en: "E.g. “Copy for the bank” on an ID scan. Angle, colour and opacity with a preview." } },
+          { icon: "lock", t: { pl: "Pliki zostają u Ciebie", en: "Files stay with you" }, d: { pl: "Żadne zapytanie sieciowe nie zawiera Twoich plików. Bez konta, ciasteczek i analityki.", en: "No network request ever carries your files. No account, cookies or analytics." } },
+          { icon: "moon", t: { pl: "Offline i jak aplikacja", en: "Offline, like an app" }, d: { pl: "Dodaj do ekranu głównego: własna ikona, pełny ekran i działa bez internetu.", en: "Add it to your home screen: its own icon, full screen and works without internet." } },
+          { icon: "cursor", t: { pl: "Wygodny", en: "Handy" }, d: { pl: "Cofanie i ponawianie (Ctrl+Z / Ctrl+Y), skróty klawiszowe, własna nazwa pliku.", en: "Undo and redo (Ctrl+Z / Ctrl+Y), keyboard shortcuts and your own file name." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Obsługiwane formaty", en: "Supported formats" },
+        nav: { pl: "Formaty", en: "Formats" },
+        sub: { pl: "Na stół możesz wrzucić kilka plików naraz, różnych rodzajów. Wynik pobierasz jako PDF, a strony także jako JPG lub PNG.", en: "Drop several files at once, of different kinds. Download the result as a PDF, and pages also as JPG or PNG." },
+        items: [
+          { t: "PDF", d: { pl: "`.pdf` bez konwersji (bez plików chronionych hasłem).", en: "`.pdf` with no conversion (not password-protected files)." } },
+          { t: { pl: "Zdjęcia i skany", en: "Photos and scans" }, d: { pl: "`.jpg` `.png` `.webp`, także wklejone Ctrl+V. Jedno zdjęcie to jedna strona.", en: "`.jpg` `.png` `.webp`, pasted with Ctrl+V too. One photo is one page." } },
+          { t: "Word", d: { pl: "`.docx` w szybkim i dokładnym silniku.", en: "`.docx` in the fast and the exact engine." } },
+          { t: { pl: "Excel i arkusze", en: "Excel and spreadsheets" }, d: { pl: "`.xlsx` `.xlsm` `.xls` `.ods` `.csv` w obu silnikach.", en: "`.xlsx` `.xlsm` `.xls` `.ods` `.csv` in both engines." } },
+          { t: "PowerPoint", d: { pl: "`.pptx` w obu silnikach.", en: "`.pptx` in both engines." } },
+          { t: { pl: "Zwykły tekst", en: "Plain text" }, d: { pl: "`.txt` w obu silnikach.", en: "`.txt` in both engines." } },
+          { t: "OpenDocument", d: { pl: "`.odt` `.odp` tylko w dokładnym silniku.", en: "`.odt` `.odp` in the exact engine only." } },
+          { t: { pl: "Starszy Office i RTF", en: "Older Office and RTF" }, d: { pl: "`.doc` `.ppt` `.rtf` tylko w dokładnym silniku.", en: "`.doc` `.ppt` `.rtf` in the exact engine only." } }
+        ],
+        note: { pl: "**Uczciwie:** OwnPDF nie otwiera PDF-ów z hasłem, nie kompresuje PDF-ów, nie edytuje w nich tekstu i nie zamienia PDF na Worda.", en: "**Honestly:** OwnPDF doesn’t open password-protected PDFs, compress PDFs, edit text in them or convert PDF to Word." }
+      },
+      spotlight: {
+        title: { pl: "Dodatki przy każdym pobraniu", en: "Extras on every download" },
+        sub: { pl: "Ustawiasz raz w zakładce „Dodatki”, a działają przy pobieraniu całości, zaznaczonych stron, podziale i wyodrębnianiu.", en: "Set them once in the “Extras” tab and they apply when you download everything, the selection, a split or an extract." },
+        img: { src: { pl: "img/ownpdf/numbers-pl.png", en: "img/ownpdf/numbers-en.png" }, alt: { pl: "Zakładka Dodatki: ustawienia numerów stron", en: "The Extras tab: page number settings" } },
+        points: [
+          { pl: "**Numery stron:** „1”, „1 / 10” albo „Strona 1 z 10”, w jednym z 6 miejsc", en: "**Page numbers:** “1”, “1 / 10” or “Page 1 of 10”, in one of 6 spots" },
+          { pl: "**Znak wodny** na wszystkich stronach albo tylko na zaznaczonych", en: "**Watermark** on every page or only on the selected ones" },
+          { pl: "**Metadane:** własny tytuł i autor albo usunięcie wszystkich", en: "**Metadata:** your own title and author, or strip it all" },
+          { pl: "**Podgląd** strony z numerem i znakiem wodnym przed pobraniem", en: "**Preview** of a page with its number and watermark before downloading" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Nic nie instalujesz. OwnPDF działa od razu w przeglądarce.", en: "Nothing to install. OwnPDF runs right in your browser." },
+        steps: [
+          { pl: "Kliknij **Otwórz OwnPDF**.", en: "Click **Open OwnPDF**." },
+          { pl: "Przeciągnij pliki na stół albo kliknij **Wybierz pliki**.", en: "Drag files onto the workbench or click **Choose files**." },
+          { pl: "Ułóż, obróć albo usuń strony. Ctrl+Z cofa każdą zmianę.", en: "Arrange, rotate or delete pages. Ctrl+Z undoes any change." },
+          { pl: "Wybierz zakładkę po prawej: **Pobierz**, **Podziel**, **Zdjęcia**, **PDF → obrazy** albo **Dodatki**.", en: "Pick a tab on the right: **Download**, **Split**, **Images**, **PDF → images** or **Extras**." },
+          { pl: "Na telefonie wybierz **Dodaj do ekranu głównego** (Safari: Udostępnij, Chrome: menu ⋮).", en: "On your phone, choose **Add to Home Screen** (Safari: Share, Chrome: the ⋮ menu)." }
+        ],
+        note: { pl: "**Sprawdź to sam:** otwórz OwnPDF, włącz tryb samolotowy i dalej łącz, dziel i obracaj. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open OwnPDF, turn on airplane mode and keep merging, splitting and rotating. It works because nothing has to go over the internet." }
+      },
+      final: {
+        title: { pl: "Twój PDF, Twoje urządzenie", en: "Your PDF, your device" },
+        sub: { pl: "Za darmo, bez konta, limitów i reklam.", en: "Free, with no account, limits or ads." },
+        links: [{ href: "https://github.com/Grayekk/ownpdf/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+      },
+      note: { pl: "Biblioteki: pdf-lib, pdf.js (Mozilla), JSZip, SheetJS, docx-to-pdf-wasm i LibreOffice (WebAssembly), każda na własnej licencji.", en: "Libraries: pdf-lib, pdf.js (Mozilla), JSZip, SheetJS, docx-to-pdf-wasm and LibreOffice (WebAssembly), each under its own licence." }
+    }
   }
 ];
