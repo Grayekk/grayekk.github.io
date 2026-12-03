@@ -24,6 +24,7 @@
 
   PODSTRONA PROJEKTU (opcjonalnie) – adres: grayekk.github.io/projekt/<slug>/
   slug      – końcówka adresu, małe litery bez spacji (np. "tubecontrol")
+  theme     – wygląd podstrony w stylu aplikacji: zmienne CSS ("--accent", "--bg", "--font"…), fonts (link do Google Fonts), css (dodatki)
   page      – dokładny opis, z którego powstaje podstrona. Wszystkie pola w środku są opcjonalne:
     intro     – akapity dłuższego opisu: [ { pl, en }, … ]
     stats     – liczby w pasku pod nagłówkiem: [ { v: "9", l: { pl: "języków", en: "languages" } }, … ]
@@ -62,6 +63,14 @@ window.PROJECTS = [
     repo: "https://github.com/Grayekk/tubecontrol",
     download: "https://github.com/Grayekk/tubecontrol/releases/latest",
     slug: "tubecontrol",
+    // Kolory z okienka wtyczki (popup.html)
+    theme: {
+      "--bg": "#0f0f11", "--surface": "#18181b", "--surface-2": "#202025", "--line": "#2c2c33", "--deep": "#0b0b0d",
+      "--text": "#ececf1", "--muted": "#9a9aa6", "--body": "#b4b4bf",
+      "--accent": "#ff4e45", "--accent-rgb": "255,78,69", "--accent-text": "#ff6b63",
+      "--btn": "#d42f26", "--btn-hover": "#e0362d", "--on-btn": "#fff",
+      "--grad": "linear-gradient(90deg,#d42f26,#ff6b63)", "--radius": "14px"
+    },
     page: {
       intro: [
         { pl: "TubeControl to lekka wtyczka do Brave, Chrome i Edge, dzięki której YouTube działa tak, jak lubisz. Ustawiasz wszystko raz: każdy film startuje z Twoją prędkością i jakością, nie rusza sam, a z ekranu znika to, czego nie chcesz oglądać.",
@@ -170,6 +179,17 @@ window.PROJECTS = [
     download: "https://github.com/Grayekk/wattwatch/releases/latest",
     site: "https://grayekk.github.io/wattwatch/",
     slug: "wattwatch",
+    // Kolory i czcionki z aplikacji i jej strony (docs/index.html)
+    theme: {
+      "--bg": "#0f1114", "--surface": "#1a1e24", "--surface-2": "#20252c", "--line": "#262b33", "--deep": "#15181d",
+      "--text": "#e9edf2", "--muted": "#9aa4b1", "--body": "#c4ccd6",
+      "--accent": "#3dd68c", "--accent-rgb": "61,214,140", "--accent-text": "#3dd68c",
+      "--btn": "#3dd68c", "--btn-hover": "#5ce3a2", "--on-btn": "#07140d",
+      "--grad": "linear-gradient(90deg,#3dd68c,#9ef0c4)", "--radius": "14px", "--h1-ls": "-.02em",
+      "--font": "\"Segoe UI Variable Text\",\"Segoe UI\",system-ui,-apple-system,Roboto,sans-serif",
+      "--display": "\"Segoe UI Variable Display\",\"Segoe UI\",system-ui,-apple-system,Roboto,sans-serif",
+      "--mono": "\"Cascadia Code\",\"Cascadia Mono\",Consolas,ui-monospace,monospace"
+    },
     page: {
       intro: [
         { pl: "WattWatch pokazuje procent baterii bezprzewodowej myszy, klawiatury, słuchawek i pada obok zegara w Windows oraz w małym widgecie na pulpicie. Koniec z zaglądaniem do kilku programów producentów albo zgadywaniem, czy mysz dotrwa do końca meczu.",
@@ -285,6 +305,23 @@ window.PROJECTS = [
     open: "https://grayekk.github.io/gta6-tracker/",
     repo: "https://github.com/Grayekk/gta6-tracker",
     slug: "gta6-tracker",
+    // Kolory i czcionki z trackera: zachód słońca nad Vice City (Anton + Barlow)
+    theme: {
+      "--bg": "#171014", "--surface": "#22181d", "--surface-2": "#2b1f25", "--line": "#3a2a31", "--deep": "#120c10",
+      "--text": "#f7e9ef", "--muted": "#b9a3ac", "--body": "#e2cfd7",
+      "--accent": "#ff5c92", "--accent-rgb": "255,92,146", "--accent-text": "#ff7aa8",
+      "--btn": "#d92a64", "--btn-hover": "#e8417a", "--on-btn": "#fff",
+      "--grad": "linear-gradient(90deg,#ff8a3d,#ff5c92)", "--radius": "18px", "--h1-ls": ".005em", "--h-ls": ".01em",
+      "--font": "Barlow,system-ui,sans-serif", "--display": "Anton,Impact,sans-serif",
+      fonts: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap",
+      css: "h1{font-weight:400;background:linear-gradient(100deg,#ffb36b,#ff8a3d 35%,#ff5c92);-webkit-background-clip:text;background-clip:text}"
+        + ".group h3,.ideas h2,.stats b{font-weight:400}"
+        + "header::after{content:'';position:absolute;z-index:-1;top:-140px;right:-120px;width:560px;height:560px;border-radius:50%;opacity:.45;"
+        + "background:linear-gradient(#ffc56b,#ff8a3d 45%,#ff5c92);filter:drop-shadow(0 0 60px rgba(255,92,146,.6));"
+        + "-webkit-mask-image:linear-gradient(#000 0 56%,transparent 56% 60%,#000 60% 67%,transparent 67% 72%,#000 72% 79%,transparent 79% 85%,#000 85% 90%,transparent 90%);"
+        + "mask-image:linear-gradient(#000 0 56%,transparent 56% 60%,#000 60% 67%,transparent 67% 72%,#000 72% 79%,transparent 79% 85%,#000 85% 90%,transparent 90%)}"
+        + ".stats b::after,.section-title h2::before{background:var(--grad)}"
+    },
     page: {
       intro: [
         { pl: "GTA VI Tracker to notes gracza z Vice City w przeglądarce. Odhaczasz misje fabularne rozdział po rozdziale, widzisz, ile zostało do końca, i nie przegapisz rzeczy, które przepadają na zawsze.",

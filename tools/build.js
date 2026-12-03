@@ -112,12 +112,22 @@ function card(p, i) {
       <div class="actions">
         ${p.open ? btn('btn-primary', p.open, icons.ext, 'Otwórz', 'Open') : ''}
         ${p.download ? btn('btn-primary', p.download, icons.dl, 'Pobierz', 'Download') : ''}
-        ${p.slug ? btn('btn-ghost', pageUrl(p), icons.more, 'Szczegóły', 'Details', ` – ${name}`) : ''}
+        ${p.slug || p.site ? btn('btn-ghost', p.slug ? pageUrl(p) : p.site, icons.web, 'Strona projektu', 'Website', ` – ${name}`) : ''}
         ${p.repo ? btn('btn-ghost', p.repo, icons.gh, 'Kod na GitHubie', 'Code on GitHub', ` – ${name}`) : ''}
-        ${p.site ? btn('btn-ghost', p.site, icons.web, 'Strona projektu', 'Website', ` – ${name}`) : ''}
       </div>
       </div>
     </li>`;
+}
+
+// Motyw podstrony: zmienne CSS (klucze zaczynające się od --), czcionki z Google Fonts i dodatkowy CSS
+function theme(th) {
+  if (!th) return '';
+  const vars = Object.entries(th).filter(([k]) => k.startsWith('--')).map(([k, v]) => `${k}:${v}`).join(';');
+  return (th.fonts ? `
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${esc(th.fonts)}">` : '')
+    + `
+<style>:root{${vars}}${th.css || ''}</style>`;
 }
 
 // ---------- Podstrona projektu: projekt/<slug>/index.html ----------
@@ -173,7 +183,7 @@ function page(p, i, all, ghSymbol) {
   const primary = p.open ? btn('btn-primary', p.open, icons.ext, 'Otwórz', 'Open') : p.download ? btn('btn-primary', p.download, icons.dl, 'Pobierz', 'Download') : '';
 
   return `<!doctype html>
-<html lang="pl" data-title-pl="${esc(title('pl'))}" data-title-en="${esc(title('en'))}">
+<html lang="pl" class="t-${esc(p.slug)}" data-title-pl="${esc(title('pl'))}" data-title-en="${esc(title('en'))}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -202,7 +212,7 @@ function page(p, i, all, ghSymbol) {
     document.documentElement.lang = s;
   })();
 </script>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css">${theme(p.theme)}
 <script src="../page.js" defer></script>
 </head>
 <body>
@@ -227,7 +237,7 @@ ${ghSymbol}
       <div class="actions">
         ${primary}
         ${p.repo ? btn('btn-ghost', p.repo, icons.gh, 'Kod na GitHubie', 'Code on GitHub') : ''}
-        ${p.site ? btn('btn-ghost', p.site, icons.web, 'Strona projektu', 'Website') : ''}
+        ${p.site ? btn('btn-ghost', p.site, icons.ext, 'Strona aplikacji', 'App website') : ''}
       </div>
       ${p.tags?.length ? `<ul class="tags">${p.tags.map(x => `<li>${t(x)}</li>`).join('')}</ul>` : ''}
     </div>
