@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pl" data-title-pl="WattWatch – aplikacja na windows | Grayekk" data-title-en="WattWatch – windows app | Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>WattWatch – aplikacja na windows | Grayekk</title>
+<meta name="description" content="Poziom baterii myszy, klawiatury, słuchawek i pada widoczny obok zegara w Windows oraz w małym widgecie na pulpicie.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="canonical" href="https://grayekk.github.io/projekt/wattwatch/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../apple-touch-icon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/wattwatch/">
+<meta property="og:title" content="WattWatch – aplikacja na windows | Grayekk">
+<meta property="og:description" content="Poziom baterii myszy, klawiatury, słuchawek i pada widoczny obok zegara w Windows oraz w małym widgecie na pulpicie.">
+<meta property="og:image" content="https://grayekk.github.io/og.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../page.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header class="wrap">
+  <div class="top">
+    <a class="back" href="../../#projekty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg><i aria-hidden="true"></i><b>Grayekk</b><span class="sr"> – </span><span data-l="pl">wszystkie projekty</span><span data-l="en">all projects</span></a>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="hero-head">
+        <div class="icon"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" data-f="W" onerror="this.parentNode.textContent=this.dataset.f"></div>
+        <div><p class="kind"><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></p><h1>WattWatch</h1></div>
+      </div>
+      <p class="meta" data-repo="Grayekk/wattwatch"><span class="ver">v1.7.0</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-02"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
+      <p class="lead"><span data-l="pl">Poziom baterii myszy, klawiatury, słuchawek i pada widoczny obok zegara w Windows oraz w małym widgecie na pulpicie.</span><span data-l="en">Battery level of your mouse, keyboard, headset and controller, right next to the Windows clock and in a small desktop widget.</span></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Grayekk/wattwatch/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz</span><span data-l="en">Download</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/wattwatch"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span></a>
+        <a class="btn btn-ghost" href="https://grayekk.github.io/wattwatch/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-l="pl">Strona projektu</span><span data-l="en">Website</span></a>
+      </div>
+      <ul class="tags"><li>Windows 10</li><li>Windows 11</li><li>MIT</li></ul>
+    </div>
+    <div class="shot shot-contain"><img data-l="pl" src="../../img/wattwatch-pl.gif" alt="Widget WattWatch na pulpicie: bateria myszy, słuchawek, pada i słuchawek dousznych" width="358" height="312" decoding="async"><img data-l="en" src="../../img/wattwatch-en.gif" alt="WattWatch desktop widget: battery of a mouse, headset, controller and earbuds" width="358" height="312" decoding="async"></div>
+  </div>
+</header>
+
+<div class="wrap"><ul class="stats"><li><b>~15 MB</b><span><span data-l="pl">pamięci RAM</span><span data-l="en">of RAM</span></span></li><li><b>~2 s</b><span><span data-l="pl">do pierwszego odczytu</span><span data-l="en">to the first reading</span></span></li><li><b>11</b><span><span data-l="pl">marek i Bluetooth</span><span data-l="en">brands incl. Bluetooth</span></span></li><li><b>0</b><span><span data-l="pl">telemetrii i kont</span><span data-l="en">telemetry or accounts</span></span></li></ul></div>
+
+<nav class="subnav" aria-label="Sekcje / Sections"><div class="wrap"><ul><li><a href="#opis"><span data-l="pl">Opis</span><span data-l="en">About</span></a></li><li><a href="#funkcje"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a></li><li><a href="#zrzuty"><span data-l="pl">Zrzuty ekranu</span><span data-l="en">Screenshots</span></a></li><li><a href="#urzadzenia"><span data-l="pl">Obsługiwane urządzenia</span><span data-l="en">Supported devices</span></a></li><li><a href="#instalacja"><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></a></li><li><a href="#prywatnosc"><span data-l="pl">Prywatność</span><span data-l="en">Privacy</span></a></li></ul></div></nav>
+
+<main class="wrap">
+  <section id="opis" aria-labelledby="opis-h">
+    <div class="section-title"><h2 id="opis-h"><span data-l="pl">Opis</span><span data-l="en">About</span></h2></div>
+    <div class="intro"><p><span data-l="pl">WattWatch pokazuje procent baterii bezprzewodowej myszy, klawiatury, słuchawek i pada obok zegara w Windows oraz w małym widgecie na pulpicie. Koniec z zaglądaniem do kilku programów producentów albo zgadywaniem, czy mysz dotrwa do końca meczu.</span><span data-l="en">WattWatch shows the battery level of your wireless mouse, keyboard, headset and controller next to the Windows clock and in a small desktop widget. No more opening several vendor apps or guessing whether your mouse will last the match.</span></p><p><span data-l="pl">Nie potrzebuje G HUB, Synapse, iCUE ani GG, ale działa też obok nich. Urządzenia wykrywa sam, odczyt pojawia się około 2 sekundy po włączeniu sprzętu, a cała aplikacja zajmuje około 15 MB pamięci.</span><span data-l="en">It doesn’t need G HUB, Synapse, iCUE or GG, but runs fine alongside them. It finds devices on its own, a reading shows up about 2 seconds after you switch one on, and the whole app uses about 15 MB of RAM.</span></p></div>
+  </section>
+  <section id="funkcje" aria-labelledby="funkcje-h">
+    <div class="section-title"><h2 id="funkcje-h"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></h2></div>
+    <div class="groups">
+      <article class="group">
+        <h3><span class="n" aria-hidden="true">01</span><span data-l="pl">Na pasku i na pulpicie</span><span data-l="en">Taskbar and desktop</span></h3>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Ikona obok zegara</span><span data-l="en">Icon next to the clock</span></b><p><span data-l="pl">Logo WattWatch, najniższy poziom baterii albo osobna ikona dla każdego urządzenia. Po najechaniu widać listę.</span><span data-l="en">The WattWatch logo, the lowest battery level or a separate icon per device. Hover to see the list.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Widget na pulpicie</span><span data-l="en">Desktop widget</span></b><p><span data-l="pl">Pełny albo minimalny, przezroczystość 0–50%, zawsze na wierzchu. Pamięta położenie i można go zablokować.</span><span data-l="en">Full or minimal, 0–50% transparency, always on top. It remembers its position and can be locked.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Chowa się pod kursorem</span><span data-l="en">Hides under the cursor</span></b><p><span data-l="pl">Widget nie zasłania gry: znika pod myszą i przepuszcza kliknięcia. Ctrl pokazuje go z powrotem.</span><span data-l="en">The widget stays out of your way: it fades under the mouse and lets clicks through. Hold Ctrl to show it.</span></p></div></li></ul>
+      </article>
+      <article class="group">
+        <h3><span class="n" aria-hidden="true">02</span><span data-l="pl">Odczyty i powiadomienia</span><span data-l="en">Readings and alerts</span></h3>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Od razu</span><span data-l="en">Instant</span></b><p><span data-l="pl">Włączenie urządzenia, podłączenie Bluetooth albo wybudzenie komputera daje nowy odczyt w około 2 sekundy. Wyłączone urządzenia znikają same.</span><span data-l="en">Switching a device on, a Bluetooth connection or waking the PC gives a new reading in about 2 seconds. Devices that are off disappear.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Szacowany czas pracy</span><span data-l="en">Estimated time left</span></b><p><span data-l="pl">Liczony z tempa rozładowania, na przykład „Mysz · ok. 7 dni”.</span><span data-l="en">Worked out from the discharge rate, e.g. “Mouse · about 7 days left”.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Powiadomienia</span><span data-l="en">Notifications</span></b><p><span data-l="pl">Niski poziom (10–30%, także osobno dla urządzenia) i „naładowano” na ładowarce przy 80, 90 albo 100%.</span><span data-l="en">Low battery (10–30%, also per device) and “charged” on the charger at 80, 90 or 100%.</span></p></div></li></ul>
+      </article>
+      <article class="group">
+        <h3><span class="n" aria-hidden="true">03</span><span data-l="pl">Wygląd i urządzenia</span><span data-l="en">Look and devices</span></h3>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Kolor aplikacji</span><span data-l="en">App color</span></b><p><span data-l="pl">Zielony, czerwony, pomarańczowy, żółty, niebieski, indygo, fioletowy albo biały. Jasny i ciemny motyw jak w Windows.</span><span data-l="en">Green, red, orange, yellow, blue, indigo, violet or white. Light and dark theme like Windows.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Ustawienia urządzeń</span><span data-l="en">Per-device settings</span></b><p><span data-l="pl">Własne nazwy, kolejność, ikona (mysz, klawiatura, słuchawki, douszne, pad) oraz pokaż i ukryj.</span><span data-l="en">Custom names, order, icon (mouse, keyboard, headset, earbuds, controller) and show or hide.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Język</span><span data-l="en">Language</span></b><p><span data-l="pl">Polski, angielski albo jak w systemie. Zmiana bez restartu.</span><span data-l="en">Polish, English or same as Windows. Switches without a restart.</span></p></div></li></ul>
+      </article>
+      <article class="group">
+        <h3><span class="n" aria-hidden="true">04</span><span data-l="pl">Aktualizacje</span><span data-l="en">Updates</span></h3>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Jedno kliknięcie</span><span data-l="en">One click</span></b><p><span data-l="pl">Gdy wyjdzie nowa wersja, w menu pojawia się baner. Klik pobiera ją z GitHuba, sprawdza sumę SHA-256 i uruchamia ponownie.</span><span data-l="en">When a new version is out, a banner appears in the menu. One click downloads it from GitHub, checks its SHA-256 and restarts.</span></p></div></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b><span data-l="pl">Zgłoszenie z menu</span><span data-l="en">Reports from the menu</span></b><p><span data-l="pl">Urządzenie nie działa? Menu → Urządzenia → „Moje urządzenie nie działa…” przygotuje zgłoszenie.</span><span data-l="en">Device not working? Menu → Devices → “My device isn’t supported…” prepares an issue for you.</span></p></div></li></ul>
+      </article>
+    </div>
+  </section>
+  <section id="zrzuty" aria-labelledby="zrzuty-h">
+    <div class="section-title"><h2 id="zrzuty-h"><span data-l="pl">Zrzuty ekranu</span><span data-l="en">Screenshots</span></h2></div>
+    <div class="gallery">
+      <figure><button type="button" aria-label="Menu WattWatch: karty urządzeń z poziomem baterii i czasem pracy"><img data-l="pl" src="../../img/wattwatch/menu-pl.png" alt="Menu WattWatch: karty urządzeń z poziomem baterii i czasem pracy" width="349" height="570" loading="lazy" decoding="async"><img data-l="en" src="../../img/wattwatch/menu-en.png" alt="WattWatch menu: device cards with battery level and time left" width="349" height="570" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Menu: lewy albo prawy klik na ikonę</span><span data-l="en">Menu: left or right click the icon</span></figcaption></figure>
+      <figure><button type="button" aria-label="Pełny widget: nazwy, stan, czas pracy i paski poziomu"><img data-l="pl" src="../../img/wattwatch/widget-pl.gif" alt="Pełny widget: nazwy, stan, czas pracy i paski poziomu" width="358" height="312" loading="lazy" decoding="async"><img data-l="en" src="../../img/wattwatch/widget-en.gif" alt="Full widget: names, status, time left and level bars" width="358" height="312" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Widget pełny</span><span data-l="en">Full widget</span></figcaption></figure>
+      <figure><button type="button" aria-label="Widget minimalny: ikona i procent"><img data-l="pl" src="../../img/wattwatch/widget-minimal-pl.gif" alt="Widget minimalny: ikona i procent" width="357" height="80" loading="lazy" decoding="async"><img data-l="en" src="../../img/wattwatch/widget-minimal-en.gif" alt="Minimal widget: icon and percentage" width="357" height="80" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">…albo minimalny</span><span data-l="en">…or minimal</span></figcaption></figure>
+      <figure><button type="button" aria-label="Style ikon na pasku: procent albo sylwetka urządzenia wypełniona jak bateria"><img src="../../img/wattwatch/tray-icons.gif" alt="Style ikon na pasku: procent albo sylwetka urządzenia wypełniona jak bateria" width="468" height="108" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Ikony na pasku zadań</span><span data-l="en">Taskbar icons</span></figcaption></figure>
+      <figure class="wide"><button type="button" aria-label="Menu WattWatch w sześciu kolorach"><img data-l="pl" src="../../img/wattwatch/colors-pl.png" alt="Menu WattWatch w sześciu kolorach" width="2154" height="390" loading="lazy" decoding="async"><img data-l="en" src="../../img/wattwatch/colors-en.png" alt="The WattWatch menu in six colors" width="2154" height="390" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Kolor aplikacji: menu → Kolor aplikacji</span><span data-l="en">App color: menu → App color</span></figcaption></figure>
+      <figure class="wide"><button type="button" aria-label="Menu Urządzenia z podmenu ustawień jednego urządzenia"><img data-l="pl" src="../../img/wattwatch/devices-pl.png" alt="Menu Urządzenia z podmenu ustawień jednego urządzenia" width="995" height="571" loading="lazy" decoding="async"><img data-l="en" src="../../img/wattwatch/devices-en.png" alt="The Devices menu with one device’s settings submenu" width="905" height="571" loading="lazy" decoding="async"></button><figcaption><span data-l="pl">Każde urządzenie z własnymi ustawieniami</span><span data-l="en">Every device with its own settings</span></figcaption></figure>
+    </div>
+  </section>
+  <section id="urzadzenia" aria-labelledby="urzadzenia-h">
+    <div class="section-title"><h2 id="urzadzenia-h"><span data-l="pl">Obsługiwane urządzenia</span><span data-l="en">Supported devices</span></h2></div>
+    <p class="lead-s"><span data-l="pl">Modele z ✓ są sprawdzone na prawdziwym sprzęcie. Pozostałe są zrobione według dokumentacji i sprawdzonych projektów open source, ale czekają na testera.</span><span data-l="en">Models marked ✓ are confirmed on real hardware. The rest are built from documentation and proven open source projects, but are still waiting for a tester.</span></p>
+    <div class="table"><table>
+      <thead><tr><th scope="col"><span data-l="pl">Urządzenia</span><span data-l="en">Devices</span></th><th scope="col"><span data-l="pl">Połączenie</span><span data-l="en">Connection</span></th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr><td><span data-l="pl"><strong>Logitech</strong>: myszy i klawiatury (G Pro X Superlight 2, G502 X, MX…)</span><span data-l="en"><strong>Logitech</strong> mice &amp; keyboards (G Pro X Superlight 2, G502 X, MX…)</span></td><td>LIGHTSPEED · Unifying · Bolt · USB</td><td class="ok">✓ Superlight 2</td></tr>
+        <tr><td><span data-l="pl"><strong>Razer</strong>: myszy i klawiatury, około 45 modeli</span><span data-l="en"><strong>Razer</strong> mice &amp; keyboards, about 45 models</span></td><td>HyperSpeed · dock · USB</td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>Razer</strong>: BlackShark V2 Pro (2023)</span><span data-l="en"><strong>Razer</strong> BlackShark V2 Pro (2023)</span></td><td><span data-l="pl">odbiornik 2.4 GHz</span><span data-l="en">2.4 GHz receiver</span></td><td class="ok">✓</td></tr>
+        <tr><td><span data-l="pl"><strong>HyperX</strong>: Cloud III S Wireless</span><span data-l="en"><strong>HyperX</strong> Cloud III S Wireless</span></td><td><span data-l="pl">odbiornik USB</span><span data-l="en">USB dongle</span></td><td class="ok">✓</td></tr>
+        <tr><td><span data-l="pl"><strong>SteelSeries</strong>: myszy Aerox i Rival, słuchawki Arctis i Arctis Nova</span><span data-l="en"><strong>SteelSeries</strong> Aerox and Rival mice, Arctis and Arctis Nova headsets</span></td><td><span data-l="pl">odbiornik · stacja bazowa</span><span data-l="en">receiver · base station</span></td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>Corsair</strong>: myszy i klawiatury Slipstream, słuchawki Void, HS70 i Virtuoso</span><span data-l="en"><strong>Corsair</strong> Slipstream mice &amp; keyboards, Void, HS70 and Virtuoso headsets</span></td><td><span data-l="pl">odbiornik · USB</span><span data-l="en">receiver · USB</span></td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>Logitech G</strong>: słuchawki G733, G PRO X, G933 / G935, G533…</span><span data-l="en"><strong>Logitech G</strong> headsets G733, G PRO X, G933 / G935, G533…</span></td><td><span data-l="pl">odbiornik</span><span data-l="en">receiver</span></td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>MCHOSE</strong>: M7, L7, A7, G7, A5 Pro Max</span><span data-l="en"><strong>MCHOSE</strong> M7, L7, A7, G7, A5 Pro Max</span></td><td><span data-l="pl">odbiornik 2.4 GHz · USB</span><span data-l="en">2.4 GHz receiver · USB</span></td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>PlayStation</strong>: DualSense, DualSense Edge, DualShock 4</span><span data-l="en"><strong>PlayStation</strong> DualSense, DualSense Edge, DualShock 4</span></td><td>USB · Bluetooth</td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>Xbox</strong>: Series X|S, One, Elite i zgodne</span><span data-l="en"><strong>Xbox</strong> Series X|S, One, Elite and compatible</span></td><td>Xbox Wireless Adapter · USB</td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>8BitDo</strong>: Ultimate 2, Pro 2 / 3, SN30 / SF30 Pro</span><span data-l="en"><strong>8BitDo</strong> Ultimate 2, Pro 2 / 3, SN30 / SF30 Pro</span></td><td><span data-l="pl">odbiornik · USB · Bluetooth</span><span data-l="en">receiver · USB · Bluetooth</span></td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>Nintendo Switch</strong>: Pro Controller i Joy-Cony</span><span data-l="en"><strong>Nintendo Switch</strong> Pro Controller and Joy-Con</span></td><td>Bluetooth</td><td><span data-l="pl">szukamy testera</span><span data-l="en">tester wanted</span></td></tr>
+        <tr><td><span data-l="pl"><strong>Bluetooth</strong>: wszystko, czego baterię zna Windows</span><span data-l="en"><strong>Bluetooth</strong>: anything Windows knows the battery of</span></td><td>Bluetooth</td><td class="ok">✓ QCY MeloBuds N70</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-note"><span data-l="pl">Masz urządzenie bez ✓? Krótki raport z testu na GitHubie bardzo pomoże, także gdy wszystko działa.</span><span data-l="en">Got a device without ✓? A short test report on GitHub helps a lot, also when everything works.</span></p>
+  </section>
+  <section id="instalacja" aria-labelledby="instalacja-h">
+    <div class="section-title"><h2 id="instalacja-h"><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></h2></div>
+    <div class="install">
+      <div class="code"><pre>powershell -ExecutionPolicy Bypass -c &quot;irm https://raw.githubusercontent.com/Grayekk/wattwatch/main/install.ps1 | iex&quot;</pre><button type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>
+      <ol class="steps"><li><span><span data-l="pl">Skopiuj komendę powyżej i wklej ją w <strong>cmd</strong> albo <strong>PowerShell</strong>. Uprawnienia administratora nie są potrzebne.</span><span data-l="en">Copy the command above and paste it into <strong>cmd</strong> or <strong>PowerShell</strong>. No admin rights needed.</span></span></li><li><span><span data-l="pl">Instalator wrzuca aplikację do <code>%LOCALAPPDATA%\Programs\WattWatch</code>, dodaje skrót w menu Start i autostart, a potem ją uruchamia.</span><span data-l="en">The installer puts the app in <code>%LOCALAPPDATA%\Programs\WattWatch</code>, adds a Start menu shortcut and autostart, then runs it.</span></span></li><li><span><span data-l="pl">Kolejne wersje instalujesz jednym kliknięciem w baner w menu aplikacji.</span><span data-l="en">Later versions install with one click on the banner in the app’s menu.</span></span></li></ol>
+      <p class="callout"><span data-l="pl"><strong>Nie widać ikony obok zegara?</strong> Windows 11 chowa nowe ikony pod strzałką ^. Przeciągnij ją na pasek albo wybierz w menu „Ikony na pasku zadań → Przypnij ikony obok zegara”.</span><span data-l="en"><strong>Icon not next to the clock?</strong> Windows 11 hides new icons under the ^ arrow. Drag it onto the taskbar or use “Taskbar icons → Pin icons next to the clock” in the menu.</span></p>
+    </div>
+  </section>
+  <section id="prywatnosc" aria-labelledby="prywatnosc-h">
+    <div class="section-title"><h2 id="prywatnosc-h"><span data-l="pl">Prywatność</span><span data-l="en">Privacy</span></h2></div>
+    <ul class="privacy"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">WattWatch <strong>nie wysyła żadnych danych</strong>. Nie ma telemetrii ani kont.</span><span data-l="en">WattWatch <strong>sends no data anywhere</strong>. No telemetry, no accounts.</span></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Jedyne połączenie z internetem to sprawdzanie aktualizacji na GitHubie. Wyłączysz je w menu: „Sprawdzaj aktualizacje”.</span><span data-l="en">Its only network access is the update check on GitHub. Turn it off in the menu: “Check for updates”.</span></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Ustawienia, położenie widgetu i historia baterii są w <code>%APPDATA%\WattWatch\</code>.</span><span data-l="en">Settings, widget position and battery history live in <code>%APPDATA%\WattWatch\</code>.</span></span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><span data-l="pl">Kod jest otwarty na licencji MIT.</span><span data-l="en">The code is open source under the MIT license.</span></span></li></ul>
+  </section>
+
+  <section class="ideas" aria-labelledby="ideas-h">
+    <h2 id="ideas-h"><span data-l="pl">Masz pomysł albo coś nie działa?</span><span data-l="en">Got an idea or found a bug?</span></h2>
+    <p><span data-l="pl">Napisz na GitHubie, czego brakuje albo co się psuje. Czytam każde zgłoszenie.</span><span data-l="en">Tell me on GitHub what’s missing or what breaks. I read every report.</span></p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/Grayekk/wattwatch/releases/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz</span><span data-l="en">Download</span></a>
+      <a class="btn btn-ghost" href="https://github.com/Grayekk/wattwatch/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="inne-h">
+    <div class="section-title"><h2 id="inne-h"><span data-l="pl">Inne projekty</span><span data-l="en">Other projects</span></h2></div>
+    <ul class="others">
+      <li><a href="../../projekt/tubecontrol/"><span class="icon"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="34" height="34" loading="lazy"></span><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      <li><a href="../../projekt/gta6-tracker/"><span class="icon"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="34" height="34" loading="lazy"></span><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+    </ul>
+  </section>
+
+  <p class="disclaimer"><span data-l="pl">WattWatch nie jest powiązany z wymienionymi producentami ani z Microsoft. Nazwy produktów należą do ich właścicieli.</span><span data-l="en">WattWatch is not affiliated with the brands listed or with Microsoft. Product names belong to their respective owners.</span></p>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="../../">Grayekk</a></span>
+    <a href="https://github.com/Grayekk">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>
+      github.com/Grayekk
+    </a>
+  </div>
+</footer>
+</body>
+</html>
