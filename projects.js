@@ -662,5 +662,111 @@ window.PROJECTS = [
       },
       note: { pl: "Biblioteki: pdf-lib, pdf.js (Mozilla), JSZip, SheetJS, docx-to-pdf-wasm i LibreOffice (WebAssembly), każda na własnej licencji.", en: "Libraries: pdf-lib, pdf.js (Mozilla), JSZip, SheetJS, docx-to-pdf-wasm and LibreOffice (WebAssembly), each under its own licence." }
     }
+  },
+  {
+    name: "OwnGIF",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/owngif/icons/icon-192.png",
+    summary: {
+      pl: "Darmowy kreator animowanych GIF-ów i emotek na Discorda i Twitcha. Bez znaku wodnego i konta, a obrazek nie opuszcza Twojego urządzenia.",
+      en: "A free animated GIF and emote maker for Discord and Twitch. No watermark or account, and your image never leaves your device."
+    },
+    features: [
+      { pl: "21 efektów jako warstwy i 39 gotowych zestawów, zawsze w płynnej pętli", en: "21 effects as layers and 39 presets, always in a seamless loop" },
+      { pl: "Napisy jak w memach z polskimi znakami, kadr, maska koła i tło", en: "Meme captions, crop, circle mask and background" },
+      { pl: "Profile Discord i Twitch z licznikiem wagi i „Dopasuj do limitu”", en: "Discord and Twitch profiles with a size counter and “Fit to limit”" },
+      { pl: "GIF, MP4, WebM albo klatki PNG. Działa offline i na telefonie", en: "GIF, MP4, WebM or PNG frames. Works offline and on your phone" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
+    shot: {
+      pl: "img/owngif/hero-pl.png", en: "img/owngif/hero-en.png", fit: "cover",
+      alt: { pl: "OwnGIF: podskakująca buźka z napisem „Kiedy kawa zadziałała” i panel gotowych zestawów", en: "OwnGIF: a bouncing smiley captioned “When coffee kicks in” and the presets panel" }
+    },
+    open: "https://grayekk.github.io/owngif/",
+    repo: "https://github.com/Grayekk/owngif",
+    slug: "owngif",
+    // Kolory z logo: różowy gradient (#ff8cc6 → #ff4fa3 → #df1f7c), ciemne wino #2a0716 na przyciskach
+    theme: {
+      "--bg": "#120d10", "--bg2": "#181115", "--card": "#1f171b", "--line": "#3a2d34",
+      "--text": "#f5eef2", "--muted": "#b9a9b2",
+      "--accent": "#ff6fb4", "--accent-rgb": "255,111,180", "--btn": "#ff4fa3", "--btn-hover": "#ff69b2", "--on-btn": "#2a0716",
+      "--glow2": "rgba(223,31,124,.12)", "--code": "#ffc2e0", "--em": "linear-gradient(100deg,#ffa3d2,#ff4fa3 50%,#e0267f)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · bez znaku wodnego · działa offline", en: "Free · no watermark · works offline" },
+      headline: { pl: "Animowany GIF z obrazka, *bez znaku wodnego*", en: "An animated GIF from any image, *no watermark*" },
+      lead: { pl: "Wrzucasz obrazek, wybierasz ruch, np. obrót, podskok, drżenie albo tęczę, i pobierasz gotową emotkę na Discorda albo Twitcha. Wszystko liczy Twoja przeglądarka, więc obrazek nigdzie nie wychodzi.", en: "Drop in an image, pick a motion such as spin, bounce, shake or rainbow, and download a ready emote for Discord or Twitch. Your browser does all the work, so the image goes nowhere." },
+      meta: { pl: "Emotki, memy, pokaz slajdów · bez konta i limitów", en: "Emotes, memes, slideshows · no account or limits" },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Po lewej podgląd na żywo, po prawej zakładki: Efekty, Tekst, Kadr i tło, Rozmiar i Zapis.", en: "A live preview on the left, and tabs on the right: Effects, Text, Frame & background, Size and Save." },
+        items: [
+          { src: { pl: "img/owngif/presets-pl.png", en: "img/owngif/presets-en.png" }, alt: { pl: "Panel Efekty z gotowymi zestawami w grupach Emotki i Ruch", en: "The Effects panel with presets grouped into Emotes and Motion" }, t: { pl: "Gotowe zestawy", en: "Presets" }, d: { pl: "39 zestawów jednym kliknięciem, do tego „Losuj”", en: "39 presets in one click, plus “Random”" } },
+          { src: { pl: "img/owngif/text-pl.png", en: "img/owngif/text-en.png" }, alt: { pl: "Zakładka Tekst: napis u góry i na dole, czcionka i obrys", en: "The Text tab: top and bottom caption, font and outline" }, t: { pl: "Napisy", en: "Captions" }, d: { pl: "jak w memach, 3 czcionki i animacja napisu", en: "meme style, 3 fonts and animated text" } },
+          { src: { pl: "img/owngif/chat-pl.png", en: "img/owngif/chat-en.png" }, alt: { pl: "Szew pętli i emotka w czacie w rozmiarach 22, 48 i 128 px na ciemnym i jasnym tle", en: "The loop seam and the emote in a chat at 22, 48 and 128 px on dark and light backgrounds" }, t: { pl: "Jak w czacie", en: "As in a chat" }, d: { pl: "płynna pętla i emotka w prawdziwym rozmiarze", en: "a seamless loop and the emote at real size" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Wszystko, czego trzeba do emotki, mema albo awatara, bez instalowania programu.", en: "Everything you need for an emote, a meme or an avatar, with nothing to install." },
+        items: [
+          { icon: "grid", t: { pl: "Efekty jako warstwy", en: "Effects as layers" }, d: { pl: "21 efektów: obrót, podskok, drżenie, tęcza, Rage, galareta… Kolejność zmieniasz przeciąganiem.", en: "21 effects: spin, bounce, shake, rainbow, rage, jelly… Reorder them by dragging." } },
+          { icon: "refresh", t: { pl: "Zawsze płynna pętla", en: "Always a seamless loop" }, d: { pl: "Każdy efekt robi całkowitą liczbę cykli, więc ostatnia klatka przechodzi w pierwszą bez szarpnięcia.", en: "Every effect runs a whole number of cycles, so the last frame flows into the first without a jump." } },
+          { icon: "bolt", t: { pl: "Gotowe zestawy", en: "Presets" }, d: { pl: "39 zestawów w pięciu grupach: Emotki, Ruch, Kolor i światło, Memy, Do zdjęć.", en: "39 presets in five groups: Emotes, Motion, Colour & light, Memes, Photos." } },
+          { icon: "note", t: { pl: "Napisy jak w memach", en: "Meme captions" }, d: { pl: "Biały tekst z czarnym obrysem u góry i na dole albo w dowolnym miejscu. Polskie znaki działają.", en: "White text with a black outline at the top and bottom, or anywhere. Full Unicode support." } },
+          { icon: "palette", t: { pl: "Kadr i tło", en: "Frame and background" }, d: { pl: "Przycinanie, proporcje, maska koła. Tło przezroczyste, w kolorze albo rozmyte z obrazka.", en: "Crop, aspect ratios and a circle mask. A transparent, solid or blurred background." } },
+          { icon: "eyeoff", t: { pl: "Bez obwódki", en: "No fringe" }, d: { pl: "Kolor pod krawędziami dobrany do motywu Discorda albo Twitcha, więc wokół emotki nie ma jasnej ramki.", en: "An edge colour matched to the Discord or Twitch theme, so there’s no light halo around the emote." } },
+          { icon: "speed", t: { pl: "Dopasuj do limitu", en: "Fit to limit" }, d: { pl: "Licznik wagi pliku i jedno kliknięcie, które zmniejsza GIF tak, żeby zmieścił się w limicie.", en: "A file size counter and one click that shrinks the GIF until it fits the limit." } },
+          { icon: "save", t: { pl: "GIF, MP4, WebM, PNG", en: "GIF, MP4, WebM, PNG" }, d: { pl: "Do tego kopiowanie, udostępnianie i paczka Twitch 112, 56 i 28 px w ZIP.", en: "Plus copy, share and a Twitch pack at 112, 56 and 28 px in a ZIP." } },
+          { icon: "theater", t: { pl: "Pokaz slajdów", en: "Slideshow" }, d: { pl: "Kilka obrazków z przejściem: cięcie, przenikanie albo przesunięcie.", en: "Several images with a cut, crossfade or slide transition." } },
+          { icon: "clipboard", t: { pl: "Projekty", en: "Projects" }, d: { pl: "Zapis do pliku razem z obrazkami. Ostatni projekt wraca po odświeżeniu strony.", en: "Save to a file with the images included. Your last project comes back after a reload." } },
+          { icon: "lock", t: { pl: "Obrazek zostaje u Ciebie", en: "Your image stays with you" }, d: { pl: "Strona nie łączy się z żadnym innym adresem. Bez konta, ciasteczek, analityki i reklam.", en: "The page connects to no other address. No account, cookies, analytics or ads." } },
+          { icon: "moon", t: { pl: "Offline i jak aplikacja", en: "Offline, like an app" }, d: { pl: "Dodaj do ekranu głównego: własna ikona i działa w trybie samolotowym.", en: "Add it to your home screen: its own icon, and it works in airplane mode." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Gotowe profile", en: "Ready-made profiles" },
+        nav: { pl: "Profile", en: "Profiles" },
+        sub: { pl: "Jedno kliknięcie ustawia rozmiar, długość i limit wagi pod konkretne miejsce.", en: "One click sets the size, length and file size limit for a specific place." },
+        items: [
+          { t: { pl: "Emotka Discord", en: "Discord emote" }, d: { pl: "`128 × 128` px, plik do `256 KB`.", en: "`128 × 128` px, file up to `256 KB`." } },
+          { t: { pl: "Emotka Twitch", en: "Twitch emote" }, d: { pl: "`112 × 112` px, do 60 klatek, `< 1 MB`, paczka 112/56/28 px i ostrzeżenie o miganiu.", en: "`112 × 112` px, up to 60 frames, `< 1 MB`, a 112/56/28 px pack and a flashing warning." } },
+          { t: { pl: "Awatar", en: "Avatar" }, d: { pl: "`512 × 512` px, kwadrat albo koło.", en: "`512 × 512` px, square or circle." } },
+          { t: { pl: "GIF do wiadomości", en: "GIF for chats" }, d: { pl: "`480` px, do komunikatorów.", en: "`480` px, for messengers." } },
+          { t: "Story / TikTok", d: { pl: "MP4 9:16, `720 × 1280` px.", en: "MP4 9:16, `720 × 1280` px." } },
+          { t: { pl: "Własne", en: "Custom" }, d: { pl: "Dowolny rozmiar, klatki na sekundę, długość i liczba kolorów.", en: "Any size, frame rate, length and number of colours." } }
+        ],
+        note: { pl: "**Uczciwie:** GIF ma najwyżej 256 kolorów i nie ma półprzezroczystości, a MP4 i WebM nie mają przezroczystości wcale.", en: "**Honestly:** a GIF has at most 256 colours and no partial transparency, and MP4 and WebM have no transparency at all." }
+      },
+      spotlight: {
+        title: { pl: "Za ciężki? Dopasuj do limitu", en: "Too big? Fit to limit" },
+        sub: { pl: "Discord przyjmie emotkę do 256 KB, Twitch do 1 MB. OwnGIF pokazuje wagę pliku na bieżąco i sam ją zmniejszy.", en: "Discord takes emotes up to 256 KB, Twitch up to 1 MB. OwnGIF shows the file size as you go and shrinks it for you." },
+        img: { src: { pl: "img/owngif/fit-pl.png", en: "img/owngif/fit-en.png" }, alt: { pl: "Profile, licznik wagi 255 KB z limitu 256 KB i lista zmian po dopasowaniu", en: "Profiles, a size counter at 255 KB of 256 KB and the list of changes after fitting" } },
+        points: [
+          { pl: "**Licznik wagi** z paskiem i limitem wybranego profilu", en: "**Size counter** with a bar and the chosen profile’s limit" },
+          { pl: "**Dopasuj do limitu** zmniejsza kolejno kolory, FPS, długość i rozmiar", en: "**Fit to limit** lowers colours, fps, length and size in turn" },
+          { pl: "**Lista zmian** pokazuje, co dokładnie zostało zmienione", en: "**A list of changes** shows exactly what was changed" },
+          { pl: "**Paczka Twitch** w trzech rozmiarach, każdy plik w limicie", en: "**Twitch pack** in three sizes, each file within the limit" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Nic nie instalujesz. OwnGIF działa od razu w przeglądarce.", en: "Nothing to install. OwnGIF runs right in your browser." },
+        steps: [
+          { pl: "Kliknij **Otwórz OwnGIF**.", en: "Click **Open OwnGIF**." },
+          { pl: "Przeciągnij obrazek, wklej go Ctrl+V albo kliknij jeden z przykładów.", en: "Drag in an image, paste it with Ctrl+V or click one of the examples." },
+          { pl: "Wybierz zestaw albo dodaj własne efekty, a w zakładce **Tekst** dopisz napis.", en: "Pick a preset or add your own effects, and add a caption in the **Text** tab." },
+          { pl: "W zakładce **Rozmiar** wybierz profil, np. **Emotka Discord**.", en: "In the **Size** tab, pick a profile such as **Discord emote**." },
+          { pl: "W zakładce **Zapis** kliknij **Pobierz GIF**.", en: "In the **Save** tab, click **Download GIF**." }
+        ],
+        note: { pl: "**Sprawdź to sam:** otwórz OwnGIF, włącz tryb samolotowy i dalej twórz. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open OwnGIF, turn on airplane mode and keep creating. It works because nothing has to go over the internet." }
+      },
+      final: {
+        title: { pl: "Twoja emotka w minutę", en: "Your emote in a minute" },
+        sub: { pl: "Za darmo, bez znaku wodnego, konta i reklam.", en: "Free, with no watermark, account or ads." },
+        links: [{ href: "https://github.com/Grayekk/owngif/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+      },
+      note: { pl: "Biblioteki: gifenc, mp4-muxer, webm-muxer i JSZip (MIT). Czcionki Anton, Bebas Neue i Inter (SIL OFL 1.1).", en: "Libraries: gifenc, mp4-muxer, webm-muxer and JSZip (MIT). Fonts: Anton, Bebas Neue and Inter (SIL OFL 1.1)." }
+    }
   }
 ];

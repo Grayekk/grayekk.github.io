@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pl" data-title-pl="OwnGIF – aplikacja w przeglądarce | Grayekk" data-title-en="OwnGIF – web app | Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>OwnGIF – aplikacja w przeglądarce | Grayekk</title>
+<meta name="description" content="Darmowy kreator animowanych GIF-ów i emotek na Discorda i Twitcha. Bez znaku wodnego i konta, a obrazek nie opuszcza Twojego urządzenia.">
+<meta name="theme-color" content="#120d10">
+<link rel="canonical" href="https://grayekk.github.io/projekt/owngif/">
+<link rel="icon" href="https://grayekk.github.io/owngif/icons/icon-192.png">
+<link rel="apple-touch-icon" href="https://grayekk.github.io/owngif/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/owngif/">
+<meta property="og:title" content="OwnGIF – aplikacja w przeglądarce | Grayekk">
+<meta property="og:description" content="Darmowy kreator animowanych GIF-ów i emotek na Discorda i Twitcha. Bez znaku wodnego i konta, a obrazek nie opuszcza Twojego urządzenia.">
+<meta property="og:image" content="https://grayekk.github.io/img/owngif/hero-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#120d10;--bg2:#181115;--card:#1f171b;--line:#3a2d34;--text:#f5eef2;--muted:#b9a9b2;--accent:#ff6fb4;--accent-rgb:255,111,180;--btn:#ff4fa3;--btn-hover:#ff69b2;--on-btn:#2a0716;--glow2:rgba(223,31,124,.12);--code:#ffc2e0;--em:linear-gradient(100deg,#ffa3d2,#ff4fa3 50%,#e0267f)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://grayekk.github.io/owngif/icons/icon-192.png" alt="" width="28" height="28">OwnGIF</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#devices"><span data-l="pl">Profile</span><span data-l="en">Profiles</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/owngif">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://grayekk.github.io/owngif/icons/icon-192.png" alt="OwnGIF" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowy · bez znaku wodnego · działa offline</span><span data-l="en">Free · no watermark · works offline</span></span>
+        <h1><span data-l="pl">Animowany GIF z obrazka, <em>bez znaku wodnego</em></span><span data-l="en">An animated GIF from any image, <em>no watermark</em></span></h1>
+        <p class="lead"><span data-l="pl">Wrzucasz obrazek, wybierasz ruch, np. obrót, podskok, drżenie albo tęczę, i pobierasz gotową emotkę na Discorda albo Twitcha. Wszystko liczy Twoja przeglądarka, więc obrazek nigdzie nie wychodzi.</span><span data-l="en">Drop in an image, pick a motion such as spin, bounce, shake or rainbow, and download a ready emote for Discord or Twitch. Your browser does all the work, so the image goes nowhere.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://grayekk.github.io/owngif/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz OwnGIF</span><span data-l="en">Open OwnGIF</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/owngif"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/owngif"><span data-l="pl">Aktualizacja</span><span data-l="en">Updated</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">Emotki, memy, pokaz slajdów · bez konta i limitów</span><span data-l="en">Emotes, memes, slideshows · no account or limits</span></span></div>
+      </div>
+      <div class="shot wide"><img data-l="pl" src="../../img/owngif/hero-pl.png" alt="OwnGIF: podskakująca buźka z napisem „Kiedy kawa zadziałała” i panel gotowych zestawów" width="1280" height="800" decoding="async"><img data-l="en" src="../../img/owngif/hero-en.png" alt="OwnGIF: a bouncing smiley captioned “When coffee kicks in” and the presets panel" width="1280" height="800" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="look" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Tak to wygląda</span><span data-l="en">How it looks</span></h2>
+      <p class="sub"><span data-l="pl">Po lewej podgląd na żywo, po prawej zakładki: Efekty, Tekst, Kadr i tło, Rozmiar i Zapis.</span><span data-l="en">A live preview on the left, and tabs on the right: Effects, Text, Frame &amp; background, Size and Save.</span></p>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="media" aria-label="Panel Efekty z gotowymi zestawami w grupach Emotki i Ruch"><img data-l="pl" src="../../img/owngif/presets-pl.png" alt="Panel Efekty z gotowymi zestawami w grupach Emotki i Ruch" width="421" height="776" loading="lazy" decoding="async"><img data-l="en" src="../../img/owngif/presets-en.png" alt="The Effects panel with presets grouped into Emotes and Motion" width="421" height="776" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Gotowe zestawy</span><span data-l="en">Presets</span></b><span data-l="pl">39 zestawów jednym kliknięciem, do tego „Losuj”</span><span data-l="en">39 presets in one click, plus “Random”</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Zakładka Tekst: napis u góry i na dole, czcionka i obrys"><img data-l="pl" src="../../img/owngif/text-pl.png" alt="Zakładka Tekst: napis u góry i na dole, czcionka i obrys" width="421" height="776" loading="lazy" decoding="async"><img data-l="en" src="../../img/owngif/text-en.png" alt="The Text tab: top and bottom caption, font and outline" width="421" height="776" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Napisy</span><span data-l="en">Captions</span></b><span data-l="pl">jak w memach, 3 czcionki i animacja napisu</span><span data-l="en">meme style, 3 fonts and animated text</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Szew pętli i emotka w czacie w rozmiarach 22, 48 i 128 px na ciemnym i jasnym tle"><img data-l="pl" src="../../img/owngif/chat-pl.png" alt="Szew pętli i emotka w czacie w rozmiarach 22, 48 i 128 px na ciemnym i jasnym tle" width="766" height="561" loading="lazy" decoding="async"><img data-l="en" src="../../img/owngif/chat-en.png" alt="The loop seam and the emote in a chat at 22, 48 and 128 px on dark and light backgrounds" width="766" height="561" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Jak w czacie</span><span data-l="en">As in a chat</span></b><span data-l="pl">płynna pętla i emotka w prawdziwym rozmiarze</span><span data-l="en">a seamless loop and the emote at real size</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">Wszystko, czego trzeba do emotki, mema albo awatara, bez instalowania programu.</span><span data-l="en">Everything you need for an emote, a meme or an avatar, with nothing to install.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3><span data-l="pl">Efekty jako warstwy</span><span data-l="en">Effects as layers</span></h3>
+          <p><span data-l="pl">21 efektów: obrót, podskok, drżenie, tęcza, Rage, galareta… Kolejność zmieniasz przeciąganiem.</span><span data-l="en">21 effects: spin, bounce, shake, rainbow, rage, jelly… Reorder them by dragging.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
+          <h3><span data-l="pl">Zawsze płynna pętla</span><span data-l="en">Always a seamless loop</span></h3>
+          <p><span data-l="pl">Każdy efekt robi całkowitą liczbę cykli, więc ostatnia klatka przechodzi w pierwszą bez szarpnięcia.</span><span data-l="en">Every effect runs a whole number of cycles, so the last frame flows into the first without a jump.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3><span data-l="pl">Gotowe zestawy</span><span data-l="en">Presets</span></h3>
+          <p><span data-l="pl">39 zestawów w pięciu grupach: Emotki, Ruch, Kolor i światło, Memy, Do zdjęć.</span><span data-l="en">39 presets in five groups: Emotes, Motion, Colour &amp; light, Memes, Photos.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+          <h3><span data-l="pl">Napisy jak w memach</span><span data-l="en">Meme captions</span></h3>
+          <p><span data-l="pl">Biały tekst z czarnym obrysem u góry i na dole albo w dowolnym miejscu. Polskie znaki działają.</span><span data-l="en">White text with a black outline at the top and bottom, or anywhere. Full Unicode support.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 3-4 3h-2a2 2 0 0 0-1 3.7c.6.5.5 3.3-3 3.3Z"/></svg></div>
+          <h3><span data-l="pl">Kadr i tło</span><span data-l="en">Frame and background</span></h3>
+          <p><span data-l="pl">Przycinanie, proporcje, maska koła. Tło przezroczyste, w kolorze albo rozmyte z obrazka.</span><span data-l="en">Crop, aspect ratios and a circle mask. A transparent, solid or blurred background.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-2.2 3.4M6.6 6.6A17 17 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></div>
+          <h3><span data-l="pl">Bez obwódki</span><span data-l="en">No fringe</span></h3>
+          <p><span data-l="pl">Kolor pod krawędziami dobrany do motywu Discorda albo Twitcha, więc wokół emotki nie ma jasnej ramki.</span><span data-l="en">An edge colour matched to the Discord or Twitch theme, so there’s no light halo around the emote.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+          <h3><span data-l="pl">Dopasuj do limitu</span><span data-l="en">Fit to limit</span></h3>
+          <p><span data-l="pl">Licznik wagi pliku i jedno kliknięcie, które zmniejsza GIF tak, żeby zmieścił się w limicie.</span><span data-l="en">A file size counter and one click that shrinks the GIF until it fits the limit.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></div>
+          <h3>GIF, MP4, WebM, PNG</h3>
+          <p><span data-l="pl">Do tego kopiowanie, udostępnianie i paczka Twitch 112, 56 i 28 px w ZIP.</span><span data-l="en">Plus copy, share and a Twitch pack at 112, 56 and 28 px in a ZIP.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/></svg></div>
+          <h3><span data-l="pl">Pokaz slajdów</span><span data-l="en">Slideshow</span></h3>
+          <p><span data-l="pl">Kilka obrazków z przejściem: cięcie, przenikanie albo przesunięcie.</span><span data-l="en">Several images with a cut, crossfade or slide transition.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+          <h3><span data-l="pl">Projekty</span><span data-l="en">Projects</span></h3>
+          <p><span data-l="pl">Zapis do pliku razem z obrazkami. Ostatni projekt wraca po odświeżeniu strony.</span><span data-l="en">Save to a file with the images included. Your last project comes back after a reload.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Obrazek zostaje u Ciebie</span><span data-l="en">Your image stays with you</span></h3>
+          <p><span data-l="pl">Strona nie łączy się z żadnym innym adresem. Bez konta, ciasteczek, analityki i reklam.</span><span data-l="en">The page connects to no other address. No account, cookies, analytics or ads.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/></svg></div>
+          <h3><span data-l="pl">Offline i jak aplikacja</span><span data-l="en">Offline, like an app</span></h3>
+          <p><span data-l="pl">Dodaj do ekranu głównego: własna ikona i działa w trybie samolotowym.</span><span data-l="en">Add it to your home screen: its own icon, and it works in airplane mode.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Gotowe profile</span><span data-l="en">Ready-made profiles</span></h2>
+      <p class="sub"><span data-l="pl">Jedno kliknięcie ustawia rozmiar, długość i limit wagi pod konkretne miejsce.</span><span data-l="en">One click sets the size, length and file size limit for a specific place.</span></p>
+      <div class="brands">
+        <div class="brand-card"><h3><span data-l="pl">Emotka Discord</span><span data-l="en">Discord emote</span></h3>
+          <p><span data-l="pl"><code>128 × 128</code> px, plik do <code>256 KB</code>.</span><span data-l="en"><code>128 × 128</code> px, file up to <code>256 KB</code>.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Emotka Twitch</span><span data-l="en">Twitch emote</span></h3>
+          <p><span data-l="pl"><code>112 × 112</code> px, do 60 klatek, <code>&lt; 1 MB</code>, paczka 112/56/28 px i ostrzeżenie o miganiu.</span><span data-l="en"><code>112 × 112</code> px, up to 60 frames, <code>&lt; 1 MB</code>, a 112/56/28 px pack and a flashing warning.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">Awatar</span><span data-l="en">Avatar</span></h3>
+          <p><span data-l="pl"><code>512 × 512</code> px, kwadrat albo koło.</span><span data-l="en"><code>512 × 512</code> px, square or circle.</span></p></div>
+        <div class="brand-card"><h3><span data-l="pl">GIF do wiadomości</span><span data-l="en">GIF for chats</span></h3>
+          <p><span data-l="pl"><code>480</code> px, do komunikatorów.</span><span data-l="en"><code>480</code> px, for messengers.</span></p></div>
+        <div class="brand-card"><h3>Story / TikTok</h3>
+          <p>MP4 9:16, <code>720 × 1280</code> px.</p></div>
+        <div class="brand-card"><h3><span data-l="pl">Własne</span><span data-l="en">Custom</span></h3>
+          <p><span data-l="pl">Dowolny rozmiar, klatki na sekundę, długość i liczba kolorów.</span><span data-l="en">Any size, frame rate, length and number of colours.</span></p></div>
+      </div>
+      <p class="note"><span data-l="pl"><strong>Uczciwie:</strong> GIF ma najwyżej 256 kolorów i nie ma półprzezroczystości, a MP4 i WebM nie mają przezroczystości wcale.</span><span data-l="en"><strong>Honestly:</strong> a GIF has at most 256 colours and no partial transparency, and MP4 and WebM have no transparency at all.</span></p>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="spot">
+        <div class="pic"><img data-l="pl" src="../../img/owngif/fit-pl.png" alt="Profile, licznik wagi 255 KB z limitu 256 KB i lista zmian po dopasowaniu" width="420" height="488" loading="lazy" decoding="async"><img data-l="en" src="../../img/owngif/fit-en.png" alt="Profiles, a size counter at 255 KB of 256 KB and the list of changes after fitting" width="420" height="490" loading="lazy" decoding="async"></div>
+        <div>
+          <h2><span data-l="pl">Za ciężki? Dopasuj do limitu</span><span data-l="en">Too big? Fit to limit</span></h2>
+      <p class="sub"><span data-l="pl">Discord przyjmie emotkę do 256 KB, Twitch do 1 MB. OwnGIF pokazuje wagę pliku na bieżąco i sam ją zmniejszy.</span><span data-l="en">Discord takes emotes up to 256 KB, Twitch up to 1 MB. OwnGIF shows the file size as you go and shrinks it for you.</span></p>
+          <ul><li><span><span data-l="pl"><strong>Licznik wagi</strong> z paskiem i limitem wybranego profilu</span><span data-l="en"><strong>Size counter</strong> with a bar and the chosen profile’s limit</span></span></li><li><span><span data-l="pl"><strong>Dopasuj do limitu</strong> zmniejsza kolejno kolory, FPS, długość i rozmiar</span><span data-l="en"><strong>Fit to limit</strong> lowers colours, fps, length and size in turn</span></span></li><li><span><span data-l="pl"><strong>Lista zmian</strong> pokazuje, co dokładnie zostało zmienione</span><span data-l="en"><strong>A list of changes</strong> shows exactly what was changed</span></span></li><li><span><span data-l="pl"><strong>Paczka Twitch</strong> w trzech rozmiarach, każdy plik w limicie</span><span data-l="en"><strong>Twitch pack</strong> in three sizes, each file within the limit</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></h2>
+      <p class="sub"><span data-l="pl">Nic nie instalujesz. OwnGIF działa od razu w przeglądarce.</span><span data-l="en">Nothing to install. OwnGIF runs right in your browser.</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Kliknij <strong>Otwórz OwnGIF</strong>.</span><span data-l="en">Click <strong>Open OwnGIF</strong>.</span></span></li><li><span><span data-l="pl">Przeciągnij obrazek, wklej go Ctrl+V albo kliknij jeden z przykładów.</span><span data-l="en">Drag in an image, paste it with Ctrl+V or click one of the examples.</span></span></li><li><span><span data-l="pl">Wybierz zestaw albo dodaj własne efekty, a w zakładce <strong>Tekst</strong> dopisz napis.</span><span data-l="en">Pick a preset or add your own effects, and add a caption in the <strong>Text</strong> tab.</span></span></li><li><span><span data-l="pl">W zakładce <strong>Rozmiar</strong> wybierz profil, np. <strong>Emotka Discord</strong>.</span><span data-l="en">In the <strong>Size</strong> tab, pick a profile such as <strong>Discord emote</strong>.</span></span></li><li><span><span data-l="pl">W zakładce <strong>Zapis</strong> kliknij <strong>Pobierz GIF</strong>.</span><span data-l="en">In the <strong>Save</strong> tab, click <strong>Download GIF</strong>.</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Sprawdź to sam:</strong> otwórz OwnGIF, włącz tryb samolotowy i dalej twórz. Działa, bo nic nie musi iść przez internet.</span><span data-l="en"><strong>Try it yourself:</strong> open OwnGIF, turn on airplane mode and keep creating. It works because nothing has to go over the internet.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2><span data-l="pl">Twoja emotka w minutę</span><span data-l="en">Your emote in a minute</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez znaku wodnego, konta i reklam.</span><span data-l="en">Free, with no watermark, account or ads.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://grayekk.github.io/owngif/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz OwnGIF</span><span data-l="en">Open OwnGIF</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/owngif/blob/main/CHANGELOG.md"><span data-l="pl">Lista zmian</span><span data-l="en">Changelog</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/owngif/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps" class="alt">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/permaqr/"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PermaQR</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/ownpdf/"><img src="https://grayekk.github.io/ownpdf/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>OwnPDF</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">Biblioteki: gifenc, mp4-muxer, webm-muxer i JSZip (MIT). Czcionki Anton, Bebas Neue i Inter (SIL OFL 1.1).</span><span data-l="en">Libraries: gifenc, mp4-muxer, webm-muxer and JSZip (MIT). Fonts: Anton, Bebas Neue and Inter (SIL OFL 1.1).</span></span>
+  </div>
+</footer>
+</body>
+</html>
