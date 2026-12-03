@@ -43,13 +43,19 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;background:var(--bg)}
   html:not([lang="en"]) [data-l="en"], html[lang="en"] [data-l="pl"]{display:none!important}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg) no-repeat;color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  body{margin:0;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;background:var(--bg) no-repeat;color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background-image:radial-gradient(60rem 30rem at 85% -10%,rgba(229,37,46,.18),transparent 60%)}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--red-hover);outline-offset:3px;border-radius:8px}
-  .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  html{scroll-behavior:smooth}
+  [id]{scroll-margin-top:24px}
 
-  header{padding:72px 0 40px}
+  header{position:relative;isolation:isolate;padding:56px 0 56px}
+  header::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 90% at 75% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(70% 90% at 75% 0%,#000 10%,transparent 75%)}
+  .hero{padding-top:56px}
   .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
   .lang button{font:inherit;font-size:14px;font-weight:700;min-width:44px;min-height:38px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--muted);cursor:pointer;
@@ -58,33 +64,54 @@
   .lang button[aria-pressed="true"]{background:var(--red);color:#fff}
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px;color:var(--muted)}
   .brand i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
-  h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 14px}
-  h1 em{font-style:normal;color:var(--red-text)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,22,.7);
+    font-size:13px;font-weight:600;color:var(--muted)}
+  .kicker b{color:var(--text)}
+  .pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.04em;margin:20px 0 18px}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#ff5a61,#e5252e 55%,#ff8a5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
   .lead{max-width:600px;color:var(--muted);font-size:18px;margin:0}
   .lead a{color:var(--text);text-decoration-color:var(--red);text-underline-offset:3px}
   .lead a:hover{color:var(--red-text)}
 
   main{padding-bottom:64px;flex:1}
   .section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px;border-top:1px solid var(--line);padding-top:24px}
-  .section-title h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+  .section-title h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0;display:flex;align-items:center;gap:10px}
+  .section-title h2::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--red)}
   .count{font-size:14px;color:var(--muted)}
-  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));list-style:none;margin:0;padding:0}
+  .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));list-style:none;margin:0;padding:0}
 
-  .card{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    transition:border-color .2s ease,transform .2s ease}
-  .card::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:3px;border-radius:var(--radius) var(--radius) 0 0;background:var(--red);opacity:0;transition:opacity .2s ease}
-  .card:hover{border-color:#3a3a40;transform:translateY(-2px)}
+  .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#17171a,var(--surface) 40%);border:1px solid var(--line);border-radius:var(--radius);
+    transition:border-color .25s ease,translate .25s ease,box-shadow .25s ease;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}.card:nth-child(n+5){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  .card::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:3px;border-radius:var(--radius) var(--radius) 0 0;background:linear-gradient(90deg,var(--red),#ff8a5c);opacity:0;transition:opacity .25s ease}
+  .card:hover{border-color:rgba(229,37,46,.45);translate:0 -3px;box-shadow:0 24px 60px -24px rgba(229,37,46,.35),0 10px 30px -10px rgba(0,0,0,.6)}
   .card:hover::before{opacity:1}
+  .body{flex:1;display:flex;flex-direction:column;gap:16px;padding:24px}
 
-  .shot{margin:-24px -24px 4px;aspect-ratio:16/9;overflow:hidden;display:flex;justify-content:center;align-items:center;
+  .shot{aspect-ratio:16/9;overflow:hidden;display:flex;justify-content:center;align-items:center;
     border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;border-bottom:1px solid var(--line);
     background:radial-gradient(70% 90% at 50% 0%,rgba(229,37,46,.16),transparent 70%),#0e0e10}
-  .shot img{display:block;max-width:100%}
+  .shot img{display:block;max-width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .shot img{transform:scale(1.03)}
   .shot-cover img{width:100%;height:100%;object-fit:cover;object-position:top}
   .shot-contain img{width:auto;height:84%;object-fit:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
   .shot-top{align-items:flex-start}
-  .shot-top img{width:min(62%,300px);height:auto;margin-top:22px;border-radius:12px 12px 0 0;box-shadow:0 12px 40px rgba(0,0,0,.6);
+  .shot-top img{width:min(62%,300px);height:auto;margin-top:22px;border-radius:12px 12px 0 0;box-shadow:0 12px 40px rgba(0,0,0,.6);transform-origin:top;
     -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+
+  /* Nieparzysta liczba kart: ostatnia na całą szerokość, zrzut obok opisu */
+  @media (min-width:960px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}
+    .card:last-child:nth-child(odd) .shot{flex:0 0 54%;aspect-ratio:auto;min-height:380px;border-bottom:0;border-right:1px solid var(--line);
+      border-radius:calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px)}
+    .card:last-child:nth-child(odd) .body{padding:32px}
+    .card:last-child:nth-child(odd) .shot-cover img{object-position:left top}
+  }
 
   .head{display:flex;gap:16px;align-items:center}
   .icon{flex:none;width:56px;height:56px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;
@@ -93,6 +120,8 @@
   .card h3{margin:0;font-size:22px;letter-spacing:-.01em}
   .kind{margin:0;font-size:14px;color:var(--red-text);font-weight:600}
   .meta{margin:-6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .meta .new{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#fff;padding:2px 8px;border-radius:999px;
+    background:linear-gradient(90deg,var(--red),#ff6a3d);box-shadow:0 0 16px rgba(229,37,46,.45)}
   .meta .ver{font-weight:700;color:var(--text);padding:1px 8px;border-radius:6px;background:var(--red-soft);border:1px solid rgba(229,37,46,.35)}
   .meta time:empty,.meta .dot:has(+ time:empty){display:none}
   .summary{margin:0;color:#d4d4d8}
@@ -104,8 +133,8 @@
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:4px}
   .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:650;text-decoration:none;font-size:15px;white-space:nowrap;
     transition:background-color .15s ease,border-color .15s ease}
-  .btn-primary{background:var(--red);color:#fff}
-  .btn-primary:hover{background:#c81e26}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 6px 20px -6px rgba(229,37,46,.6)}
+  .btn-primary:hover{background:var(--red-hover)}
   .btn-ghost{border:1px solid var(--line);color:var(--text)}
   .btn-ghost:hover{border-color:var(--red);background:var(--red-soft)}
   .btn svg{flex:none}
@@ -125,8 +154,8 @@
   footer a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
   footer a:hover{color:var(--text)}
 
-  @media (max-width:520px){header{padding:48px 0 28px}.card{padding:20px}.shot{margin:-20px -20px 4px}.btn{flex:1 1 100%;justify-content:center}.ideas{padding:22px}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
+  @media (max-width:520px){header{padding:36px 0 40px}.hero{padding-top:36px}.body{padding:20px}.btn{flex:1 1 100%;justify-content:center}.ideas{padding:22px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.card:hover{translate:none}}
 </style>
 </head>
 <body>
@@ -140,15 +169,22 @@
       <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
     </div>
   </div>
+  <div class="hero">
+  <p class="kicker"><span class="pulse" aria-hidden="true"></span><span data-l="pl"><b>Open source</b> · za darmo · aktualizowane na bieżąco</span><span data-l="en"><b>Open source</b> · free · kept up to date</span></p>
   <h1><span data-l="pl">Moje <em>projekty</em></span><span data-l="en">My <em>projects</em></span></h1>
   <p class="lead">
     <span data-l="pl">Darmowe narzędzia, które robię po godzinach. Wszystko jest otwarte na GitHubie: możesz pobrać, sprawdzić kod albo <a href="#pomysly">zgłosić pomysł</a>.</span>
     <span data-l="en">Free tools I build in my spare time. Everything is open on GitHub: download it, read the code or <a href="#pomysly">suggest an idea</a>.</span>
   </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#projekty"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg><span data-l="pl">Zobacz projekty</span><span data-l="en">See projects</span></a>
+    <a class="btn btn-ghost" href="https://github.com/Grayekk"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Profil na GitHubie</span><span data-l="en">GitHub profile</span></a>
+  </div>
+  </div>
 </header>
 
 <main class="wrap">
-  <div class="section-title">
+  <div class="section-title" id="projekty">
     <h2><span data-l="pl">Projekty</span><span data-l="en">Projects</span></h2>
     <span class="count"><!-- COUNT:START --><span data-l="pl">3 projekty</span><span data-l="en">3 projects</span>
     <!-- COUNT:END --></span>
@@ -158,11 +194,12 @@
     <!-- PROJECTS:START -->
     <li class="card">
       <div class="shot shot-top"><img data-l="pl" src="img/tubecontrol-pl.png" alt="Panel ustawień TubeControl: domyślna prędkość 1,5×, blokada autostartu i tryb kinowy" width="644" height="1200" loading="lazy" decoding="async"><img data-l="en" src="img/tubecontrol-en.png" alt="TubeControl settings panel: default speed 1.5×, autoplay blocking and theater mode" width="644" height="1200" loading="lazy" decoding="async"></div>
+      <div class="body">
       <div class="head">
         <div class="icon"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="40" height="40" loading="lazy" data-f="T" onerror="this.parentNode.textContent=this.dataset.f"></div>
         <div><h3>TubeControl</h3><p class="kind"><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></p></div>
       </div>
-      <p class="meta" data-repo="Grayekk/tubecontrol"><span class="ver">v4.4</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-02"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
+      <p class="meta" data-repo="Grayekk/tubecontrol"><span class="ver">v4.7</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-03"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time></p>
       <p class="summary"><span data-l="pl">Pełna kontrola nad YouTube w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.</span><span data-l="en">Full control over YouTube in one lightweight extension. Set it once and every video behaves the way you want.</span></p>
       <ul class="features"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Domyślna prędkość i jakość, także osobno dla wybranych kanałów</span><span data-l="en">Default speed and quality, also per channel</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Blokada autostartu, tryb kinowy i miniodtwarzacz w rogu ekranu</span><span data-l="en">Autoplay blocking, theater mode and a corner mini player</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Łapki w dół, czarna lista kanałów i słów w tytułach</span><span data-l="en">Dislike counts, plus a blocklist for channels and title keywords</span></span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span data-l="pl">Własne kolory całego YouTube’a i ukrywanie zbędnych elementów</span><span data-l="en">Custom colors for all of YouTube and hiding the clutter</span></span></li></ul>
       <ul class="tags"><li>Brave</li><li>Chrome</li><li>Edge</li><li><span data-l="pl">9 języków</span><span data-l="en">9 languages</span></li></ul>
@@ -172,9 +209,11 @@
         <a class="btn btn-ghost" href="https://github.com/Grayekk/tubecontrol"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span><span class="sr"> – TubeControl</span></a>
         
       </div>
+      </div>
     </li>
     <li class="card">
       <div class="shot shot-contain"><img data-l="pl" src="img/wattwatch-pl.gif" alt="Widget WattWatch na pulpicie: bateria myszy, słuchawek, pada i słuchawek dousznych" width="358" height="312" loading="lazy" decoding="async"><img data-l="en" src="img/wattwatch-en.gif" alt="WattWatch desktop widget: battery of a mouse, headset, controller and earbuds" width="358" height="312" loading="lazy" decoding="async"></div>
+      <div class="body">
       <div class="head">
         <div class="icon"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="40" height="40" loading="lazy" data-f="W" onerror="this.parentNode.textContent=this.dataset.f"></div>
         <div><h3>WattWatch</h3><p class="kind"><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></p></div>
@@ -189,9 +228,11 @@
         <a class="btn btn-ghost" href="https://github.com/Grayekk/wattwatch"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span><span class="sr"> – WattWatch</span></a>
         <a class="btn btn-ghost" href="https://grayekk.github.io/wattwatch/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-l="pl">Strona projektu</span><span data-l="en">Website</span><span class="sr"> – WattWatch</span></a>
       </div>
+      </div>
     </li>
     <li class="card">
       <div class="shot shot-cover"><img data-l="pl" src="img/gta6-tracker-pl.png" alt="Strona główna GTA VI Tracker: ogólny postęp i lista rozdziałów" width="1280" height="800" loading="lazy" decoding="async"><img data-l="en" src="img/gta6-tracker-en.png" alt="GTA VI Tracker home screen: overall progress and the chapter list" width="1280" height="800" loading="lazy" decoding="async"></div>
+      <div class="body">
       <div class="head">
         <div class="icon"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="40" height="40" loading="lazy" data-f="G" onerror="this.parentNode.textContent=this.dataset.f"></div>
         <div><h3>GTA VI Tracker</h3><p class="kind"><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></p></div>
@@ -205,6 +246,7 @@
         
         <a class="btn btn-ghost" href="https://github.com/Grayekk/gta6-tracker"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod na GitHubie</span><span data-l="en">Code on GitHub</span><span class="sr"> – GTA VI Tracker</span></a>
         
+      </div>
       </div>
     </li>
     <!-- PROJECTS:END -->
@@ -253,31 +295,49 @@
 
   const month = (iso, l) => new Intl.DateTimeFormat(l, { month: 'long', year: 'numeric' }).format(new Date(iso));
   const span = (l, text) => { const s = document.createElement('span'); s.dataset.l = l; s.textContent = text; return s; };
-
-  async function fresh(slug) {
-    const key = 'gh:' + slug;
-    try { const c = JSON.parse(sessionStorage.getItem(key)); if (c) return c; } catch (e) {}
-    const get = u => fetch('https://api.github.com/repos/' + slug + u).then(r => r.ok ? r.json() : null);
-    const rel = await get('/releases/latest');
-    const repo = rel ? null : await get('');
-    const out = rel ? { version: rel.tag_name, date: rel.published_at } : repo ? { date: repo.pushed_at } : null;
-    try { if (out) sessionStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
-    return out;
-  }
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  document.querySelectorAll('.meta[data-repo]').forEach(async el => {
-    try {
-      const d = await fresh(el.dataset.repo);
-      if (!d || !d.date) return;
+  // Wersje i daty: pokazujemy od razu to, co jest w pamięci, a co 10 minut (i po powrocie na kartę) pytamy GitHuba o nowe.
+  const TTL = 10 * 60 * 1000, NEW_DAYS = 14;
+  const read = slug => { try { return JSON.parse(localStorage.getItem('gh:' + slug)); } catch (e) { return null; } };
+
+  async function load(slug) {
+    const get = u => fetch('https://api.github.com/repos/' + slug + u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+    const rel = await get('/releases/latest');
+    const repo = rel ? null : await get('');
+    const d = rel ? { version: rel.tag_name, date: rel.published_at } : repo ? { date: repo.pushed_at } : null;
+    try { if (d) localStorage.setItem('gh:' + slug, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+    return d;
+  }
+
+  function show(el, d) {
+    if (d && d.date) {
       const ver = el.querySelector('.ver');
       if (ver && d.version) ver.textContent = d.version;
       const time = el.querySelector('time');
-      time.dateTime = d.date.slice(0, 10);
-      time.replaceChildren(span('pl', month(d.date, 'pl')), span('en', month(d.date, 'en')));
-    } catch (e) {}
-  });
+      if (time.dateTime !== d.date.slice(0, 10) || !time.textContent) {
+        time.dateTime = d.date.slice(0, 10);
+        time.replaceChildren(span('pl', month(d.date, 'pl')), span('en', month(d.date, 'en')));
+      }
+    }
+    // Plakietka „Nowa wersja” przy wydaniach z ostatnich 14 dni
+    const iso = el.querySelector('time')?.dateTime;
+    const fresh = el.querySelector('.ver') && iso && Date.now() - new Date(iso) < NEW_DAYS * 864e5;
+    let badge = el.querySelector('.new');
+    if (fresh && !badge) { badge = document.createElement('span'); badge.className = 'new'; badge.append(span('pl', 'Nowa wersja'), span('en', 'New release')); el.append(badge); }
+    if (!fresh && badge) badge.remove();
+  }
+
+  function refresh() {
+    document.querySelectorAll('.meta[data-repo]').forEach(async el => {
+      const c = read(el.dataset.repo);
+      show(el, c && c.d);
+      if (c && Date.now() - c.t < TTL) return;
+      try { const d = await load(el.dataset.repo); if (d) show(el, d); } catch (e) {}
+    });
+  }
+  refresh();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 </script>
 </body>
 </html>

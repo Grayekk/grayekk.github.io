@@ -1,0 +1,43 @@
+# Co 3 godziny (i po każdej zmianie listy projektów) pobiera z GitHuba aktualne wersje
+# i daty projektów, wpisuje je do index.html i publikuje stronę, jeśli coś się zmieniło.
+name: Odśwież wersje projektów
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  push:
+    branches: [main]
+    paths: [projects.js, tools/build.js]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Zbuduj karty
+        run: node tools/build.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Zapisz i opublikuj, jeśli są zmiany
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then echo "Bez zmian."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Automatycznie: aktualne wersje projektów"
+          git push
+          # Pushe z GITHUB_TOKEN mogą nie uruchomić budowania Pages, więc prosimy o nie wprost.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

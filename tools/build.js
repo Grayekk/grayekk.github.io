@@ -36,7 +36,9 @@ function size(file) {
 const month = (iso, lang) => new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(new Date(iso));
 
 async function gh(url) {
-  const r = await fetch('https://api.github.com/' + url, { headers: { 'User-Agent': 'grayekk-site-build', Accept: 'application/vnd.github+json' } });
+  const headers = { 'User-Agent': 'grayekk-site-build', Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN; // w GitHub Actions: wyższy limit zapytań
+  const r = await fetch('https://api.github.com/' + url, { headers });
   return r.ok ? r.json() : null;
 }
 
@@ -80,6 +82,7 @@ function card(p, i) {
   return `
     <li class="card">
       ${shot(p)}
+      <div class="body">
       <div class="head">
         <div class="icon">${p.icon
           ? `<img src="${esc(p.icon)}" alt="" width="40" height="40" loading="lazy" data-f="${initial}" onerror="this.parentNode.textContent=this.dataset.f">`
@@ -95,6 +98,7 @@ function card(p, i) {
         ${p.download ? btn('btn-primary', p.download, icons.dl, 'Pobierz', 'Download') : ''}
         ${p.repo ? btn('btn-ghost', p.repo, icons.gh, 'Kod na GitHubie', 'Code on GitHub', ` – ${name}`) : ''}
         ${p.site ? btn('btn-ghost', p.site, icons.web, 'Strona projektu', 'Website', ` – ${name}`) : ''}
+      </div>
       </div>
     </li>`;
 }

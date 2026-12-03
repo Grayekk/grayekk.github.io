@@ -22,7 +22,7 @@
               fit: "cover" – wypełnia całą ramkę (zrzuty stron), "top" – wąski panel przycięty od dołu,
                    "contain" – mały obrazek/GIF w całości, na środku
 
-  PO ZMIANIE TEGO PLIKU uruchom:  node tools/build.js
+  PO ZMIANIE TEGO PLIKU uruchom:  node tools/build.js  (albo po prostu wypchnij – GitHub Actions zrobi to sam)
   Skrypt wpisuje karty na stałe do index.html (widać je bez JavaScriptu, w Google i w podglądach linków)
   i pobiera z GitHuba aktualną wersję i datę ostatniej aktualizacji.
 */
