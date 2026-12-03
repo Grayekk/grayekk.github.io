@@ -25,7 +25,8 @@
   PODSTRONA PROJEKTU (opcjonalnie) – adres: grayekk.github.io/projekt/<slug>/, w stylu strony WattWatch.
   Projekt z własną stroną (site) i bez slug prowadzi z karty prosto do niej.
   slug      – końcówka adresu, małe litery bez spacji (np. "tubecontrol")
-  theme     – kolory z logo aplikacji: zmienne CSS ("--accent", "--bg", "--font"…), fonts (Google Fonts), css (dodatki)
+  theme     – kolory z logo aplikacji: zmienne CSS ("--accent", "--bg"…), opcjonalnie "--display" – czcionka dużych tytułów.
+              Pasek u góry, przyciski, karty i stopka wyglądają na każdej stronie tak samo.
   page      – treść podstrony (wszystko opcjonalne):
     eyebrow, headline (*słowo* = w kolorze), lead, meta – nagłówek
     hero      – obrazek obok nagłówka { src, alt } (domyślnie shot)
@@ -270,15 +271,15 @@ window.PROJECTS = [
     open: "https://grayekk.github.io/gta6-tracker/",
     repo: "https://github.com/Grayekk/gta6-tracker",
     slug: "gta6-tracker",
-    // Kolory z logo: zachód słońca (pomarańcz → róż), morze (turkus), czcionki trackera Anton + Barlow
+    // Kolory z logo: zachód słońca (pomarańcz → róż), morze (turkus), tytuły czcionką trackera (Anton)
     theme: {
       "--bg": "#171014", "--bg2": "#1d1419", "--card": "#24191f", "--line": "#3a2a31",
       "--text": "#f7e9ef", "--muted": "#bba6af",
       "--accent": "#ff5c92", "--accent-rgb": "255,92,146", "--btn": "#d92a64", "--btn-hover": "#e8417a", "--on-btn": "#fff",
       "--glow2": "rgba(60,194,204,.10)", "--code": "#ffd3e2",
       "--em": "linear-gradient(100deg,#ffb36b,#ff9a4a 30%,#ff5a6e 65%,#ff5c92)",
-      "--font": "Barlow,system-ui,sans-serif", "--display": "Anton,Impact,sans-serif", "--display-weight": "400", "--display-ls": ".005em",
-      fonts: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap",
+      "--display": "Anton,Impact,sans-serif", "--display-weight": "400", "--display-ls": ".005em",
+      fonts: "https://fonts.googleapis.com/css2?family=Anton&display=swap",
       css: ".feat .ic{background:linear-gradient(135deg,rgba(255,154,74,.16),rgba(255,92,146,.16))}"
     },
     page: {
