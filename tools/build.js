@@ -168,6 +168,9 @@ const hl = v => (v && typeof v === 'object')
   ? both(md(v.pl ?? v.en).replace(/\*(.+?)\*/g, '<em>$1</em>'), md(v.en ?? v.pl).replace(/\*(.+?)\*/g, '<em>$1</em>'))
   : md(v).replace(/\*(.+?)\*/g, '<em>$1</em>');
 
+// Krótki skrót zawartości pliku – zmienia się razem z plikiem
+const ver = file => require('crypto').createHash('md5').update(fs.readFileSync(path.join(root, file))).digest('hex').slice(0, 8);
+
 function page(p, i, all, ghSymbol) {
   const P = p.page || {};
   const B = '../../';
@@ -189,7 +192,7 @@ function page(p, i, all, ghSymbol) {
 
   // Wersja i data (odświeża je page.js), potem stały dopisek
   const when = i.date ? both(esc(month(i.date, 'pl')), esc(month(i.date, 'en'))) : '';
-  const metaLine = `<div class="meta"${slug ? ` data-repo="${esc(slug)}"` : ''}>${i.version ? `<span class="ver">${esc(i.version)}</span>` : both('Aktualizacja', 'Updated')}<span class="dot" aria-hidden="true">·</span><time datetime="${esc((i.date || '').slice(0, 10))}">${when}</time>${P.meta ? `<span aria-hidden="true">·</span><span>${tm(P.meta)}</span>` : ''}</div>`;
+  const metaLine = `<div class="meta"${slug ? ` data-repo="${esc(slug)}"` : ''}>${i.version ? `<span class="ver">${esc(i.version)}</span>` : both('Aktualizacja', 'Updated')}<span class="dot" aria-hidden="true">·</span><time datetime="${esc((i.date || '').slice(0, 10))}">${when}</time>${P.meta ? `<span><span aria-hidden="true">· </span>${tm(P.meta)}</span>` : ''}</div>`;
 
   let out = '';
   let alt = true; // sekcje na zmianę: ciemniejsze / jaśniejsze tło
@@ -285,8 +288,8 @@ function page(p, i, all, ghSymbol) {
     document.documentElement.lang = s;
   })();
 </script>
-<link rel="stylesheet" href="../style.css">${theme(p.theme)}
-<script src="../page.js" defer></script>
+<link rel="stylesheet" href="../style.css?v=${ver('projekt/style.css')}">${theme(p.theme)}
+<script src="../page.js?v=${ver('projekt/page.js')}" defer></script>
 </head>
 <body>
 ${ghSymbol}

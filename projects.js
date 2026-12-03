@@ -279,11 +279,7 @@ window.PROJECTS = [
       "--em": "linear-gradient(100deg,#ffb36b,#ff9a4a 30%,#ff5a6e 65%,#ff5c92)",
       "--font": "Barlow,system-ui,sans-serif", "--display": "Anton,Impact,sans-serif", "--display-weight": "400", "--display-ls": ".005em",
       fonts: "https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap",
-      css: ".hero::after{content:'';position:absolute;z-index:-1;top:-160px;right:-140px;width:560px;height:560px;border-radius:50%;opacity:.35;"
-        + "background:linear-gradient(#ffd36b,#ff9a4a 45%,#ff5a6e);"
-        + "-webkit-mask-image:linear-gradient(#000 0 56%,transparent 56% 60%,#000 60% 67%,transparent 67% 72%,#000 72% 79%,transparent 79% 85%,#000 85% 90%,transparent 90%);"
-        + "mask-image:linear-gradient(#000 0 56%,transparent 56% 60%,#000 60% 67%,transparent 67% 72%,#000 72% 79%,transparent 79% 85%,#000 85% 90%,transparent 90%)}"
-        + ".feat .ic{background:linear-gradient(135deg,rgba(255,154,74,.16),rgba(255,92,146,.16))}"
+      css: ".feat .ic{background:linear-gradient(135deg,rgba(255,154,74,.16),rgba(255,92,146,.16))}"
     },
     page: {
       eyebrow: { pl: "Darmowy · bez logowania · PL / EN", en: "Free · no login · PL / EN" },
