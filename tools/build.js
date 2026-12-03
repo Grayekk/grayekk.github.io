@@ -156,7 +156,12 @@ const FEAT = {
   save: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
   qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
-  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/>'
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/>',
+  battery: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/>',
+  widget: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 16h4"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>'
 };
 const ficon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FEAT[name] || FEAT.check}</svg>`;
 const hl = v => (v && typeof v === 'object')
@@ -203,6 +208,15 @@ function page(p, i, all, ghSymbol) {
           <h3>${tm(x.t)}</h3>
           <p>${tm(x.d)}</p></div>`).join('')}
       </div>`);
+  if (P.cards) {
+    const C = P.cards;
+    out += section('devices', `${head(C.title, C.sub)}
+      <div class="brands">${C.items.map(x => `
+        <div class="brand-card"><h3>${esc(x.t)}${x.ok ? ` <span class="tag">✓ ${both('sprawdzone', 'tested')}</span>` : ''}</h3>
+          <p>${tm(x.d)}</p></div>`).join('')}
+      </div>${C.note ? `
+      <p class="note">${tm(C.note)}</p>` : ''}`);
+  }
   if (P.spotlight) {
     const S = P.spotlight;
     out += section('more', `<div class="spot${S.img ? '' : ' no-img'}">
@@ -282,6 +296,7 @@ ${ghSymbol}
     <a class="brand" href="#">${p.icon ? `<img src="${esc(p.icon)}" alt="" width="28" height="28">` : ''}${name}</a>
     <nav aria-label="Menu">
       ${P.features ? `<a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>` : ''}
+      ${P.cards ? `<a class="hide-s" href="#devices">${tm(P.cards.nav || P.cards.title)}</a>` : ''}
       ${P.install ? `<a class="hide-s" href="#install">${both(esc(plain(P.install.title || { pl: 'Instalacja', en: 'Installation' }, 'pl')), esc(plain(P.install.title || { pl: 'Instalacja', en: 'Installation' }, 'en')))}</a>` : ''}
       ${p.repo ? `<a class="hide-s" href="${esc(p.repo)}">GitHub</a>` : ''}
       <a class="apps" href="${B}#projekty">${appsIcon}<span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
@@ -305,7 +320,11 @@ ${ghSymbol}
           ${primary}
           ${source}
         </div>
-        ${metaLine}
+        ${metaLine}${P.cmd ? `
+        <div class="cmd">
+          <p>${tm(P.cmd.intro)}</p>
+          <div class="code"><code>${esc(P.cmd.code)}</code><button type="button"><span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>
+        </div>` : ''}
       </div>
       ${hero ? `<div class="shot${heroWide ? ' wide' : ''}">${pics(hero.src, hero.alt, B, false)}</div>` : ''}
     </div>

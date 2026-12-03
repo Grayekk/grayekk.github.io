@@ -104,6 +104,14 @@ figcaption b{color:var(--text);display:block;font-size:15.5px;margin-bottom:2px}
 .feat h3{margin:0 0 6px;font-size:16px}
 .feat p{margin:0;font-size:14.5px;color:var(--muted)}
 
+/* Karty urządzeń */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.brand-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.brand-card h3{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.brand-card p{margin:0;font-size:14px;color:var(--muted)}
+.tag{font-size:11.5px;font-weight:600;color:var(--accent);background:rgba(var(--accent-rgb),.12);border-radius:99px;padding:1px 8px}
+.note{margin:22px 0 0;font-size:14px;color:var(--muted)}
+
 /* Obrazek z listą */
 .spot{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
 .spot.no-img{grid-template-columns:1fr}

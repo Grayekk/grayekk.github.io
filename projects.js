@@ -158,8 +158,95 @@ window.PROJECTS = [
       alt: { pl: "Widget WattWatch na pulpicie: bateria myszy, słuchawek, pada i słuchawek dousznych", en: "WattWatch desktop widget: battery of a mouse, headset, controller and earbuds" }
     },
     repo: "https://github.com/Grayekk/wattwatch",
-    download: "https://github.com/Grayekk/wattwatch/releases/latest",
-    site: "https://grayekk.github.io/wattwatch/"
+    download: "https://github.com/Grayekk/wattwatch/releases/latest/download/WattWatch.zip",
+    slug: "wattwatch",
+    // Kolory z logo i strony WattWatch (zielona błyskawica na grafitowym tle)
+    theme: {
+      "--bg": "#0f1114", "--bg2": "#15181d", "--card": "#1a1e24", "--line": "#262b33",
+      "--text": "#e9edf2", "--muted": "#9aa4b1",
+      "--accent": "#3dd68c", "--accent-rgb": "61,214,140", "--btn": "#3dd68c", "--btn-hover": "#5ce3a2", "--on-btn": "#07140d",
+      "--glow2": "rgba(80,120,255,.10)", "--code": "#cfe9db", "--em": "linear-gradient(100deg,#3dd68c,#7ee8b5)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowa · open source · Windows 10 / 11", en: "Free · open source · Windows 10 / 11" },
+      headline: { pl: "Bateria Twoich urządzeń *obok zegara*", en: "Your gear’s battery, *next to the clock*" },
+      lead: { pl: "Mysz, słuchawki, klawiatura i pad: procent baterii na pasku zadań i w małym widgecie na pulpicie. Bez G HUB, Synapse, iCUE i innych programów producentów.", en: "Mouse, headset, keyboard and controller: battery percentage in the taskbar and in a small desktop widget. No G HUB, Synapse, iCUE or other vendor software." },
+      meta: { pl: "jeden plik .exe · ~15 MB RAM", en: "a single .exe · ~15 MB of RAM" },
+      hero: { src: { pl: "img/wattwatch/widget-pl.gif", en: "img/wattwatch/widget-en.gif" }, alt: { pl: "Widget WattWatch: mysz, słuchawki, pad i słuchawki douszne z paskami baterii", en: "WattWatch widget: mouse, headset, controller and earbuds with battery bars" } },
+      cmd: {
+        intro: { pl: "…albo zainstaluj jedną komendą w cmd / PowerShell (skrót, autostart, bez ostrzeżenia SmartScreen):", en: "…or install with one command in cmd / PowerShell (shortcut, autostart, no SmartScreen warning):" },
+        code: "powershell -ExecutionPolicy Bypass -c \"irm https://raw.githubusercontent.com/Grayekk/wattwatch/main/install.ps1 | iex\""
+      },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Urządzenia wykrywają się same: widzisz to, co masz włączone. Podłączysz pada do ładowania, a poziom rośnie na żywo.", en: "Devices are detected automatically: you see what’s switched on. Plug a controller in to charge and watch the level rise live." },
+        items: [
+          { src: { pl: "img/wattwatch/widget-pl.gif", en: "img/wattwatch/widget-en.gif" }, alt: { pl: "Widget pełny", en: "Full widget" }, t: { pl: "Widget: pełny", en: "Widget: full" }, d: { pl: "nazwa, stan, szacowany czas pracy", en: "name, status, estimated time left" } },
+          { src: { pl: "img/wattwatch/widget-minimal-pl.gif", en: "img/wattwatch/widget-minimal-en.gif" }, alt: { pl: "Widget minimalny", en: "Minimal widget" }, t: { pl: "…albo minimalny", en: "…or minimal" }, d: { pl: "ikona i procent, nic więcej", en: "icon and percentage, nothing else" } },
+          { src: "img/wattwatch/tray-icons.gif", alt: { pl: "Ikony na pasku zadań", en: "Taskbar icons" }, t: { pl: "Ikony na pasku zadań", en: "Taskbar icons" }, d: { pl: "logo, procent albo sylwetka wypełniona jak bateria", en: "logo, percentage or a silhouette filled like a battery" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Mała aplikacja w zasobniku, która nie przeszkadza, a mówi to, co trzeba.", en: "A small tray app that stays out of the way and tells you what matters." },
+        items: [
+          { icon: "battery", t: { pl: "Pasek zadań", en: "Taskbar" }, d: { pl: "Logo, najniższy poziom albo osobna ikona dla każdego urządzenia. Po najechaniu widać listę.", en: "The logo, the lowest level or one icon per device. Hover for the list." } },
+          { icon: "widget", t: { pl: "Widget na pulpicie", en: "Desktop widget" }, d: { pl: "Pełny lub minimalny, przezroczystość, zawsze na wierzchu, pamięta położenie, chowa się pod kursorem.", en: "Full or minimal, transparency, always on top, remembers its spot, hides under the cursor." } },
+          { icon: "bolt", t: { pl: "Od razu", en: "Instant" }, d: { pl: "Włączenie urządzenia, Bluetooth czy wybudzenie komputera: nowy odczyt w ~2 s. Wyłączone znikają same.", en: "Device switched on, Bluetooth connects, PC wakes up: new reading in ~2 s. Devices that are off disappear." } },
+          { icon: "clock", t: { pl: "Czas pracy", en: "Time left" }, d: { pl: "Szacowany z tempa rozładowania, np. „Mysz · ok. 7 dni”.", en: "Estimated from the discharge rate, e.g. “Mouse · about 7 days left”." } },
+          { icon: "bell", t: { pl: "Powiadomienia", en: "Notifications" }, d: { pl: "Niski poziom (10–30%, też osobno dla urządzenia) i „naładowano” na ładowarce.", en: "Low battery (10–30%, also per device) and “charged” on the charger." } },
+          { icon: "palette", t: { pl: "Kolor i motyw", en: "Color & theme" }, d: { pl: "8 kolorów akcentu, jasny i ciemny motyw jak w Windows, płynne animacje.", en: "8 accent colors, light and dark theme like Windows, smooth animations." } },
+          { icon: "refresh", t: { pl: "Aktualizacje jednym kliknięciem", en: "One-click updates" }, d: { pl: "Baner w menu: pobranie z GitHuba, sprawdzenie SHA-256 i restart.", en: "A banner in the menu: download from GitHub, SHA-256 check and restart." } },
+          { icon: "lock", t: { pl: "Prywatna", en: "Private" }, d: { pl: "Bez telemetrii i kont. Jedyne połączenie to sprawdzanie aktualizacji (do wyłączenia).", en: "No telemetry, no accounts. The only network access is the update check (can be turned off)." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Obsługiwane urządzenia", en: "Supported devices" },
+        nav: { pl: "Urządzenia", en: "Devices" },
+        sub: { pl: "Bezpośrednio przez USB, odbiornik albo Bluetooth. Działa obok programów producentów albo całkiem bez nich.", en: "Directly over USB, a receiver or Bluetooth. Works alongside vendor software or entirely without it." },
+        items: [
+          { t: "Logitech", ok: true, d: { pl: "Myszy i klawiatury (Superlight 2, G502 X, MX…), słuchawki G733, G PRO X, G935…", en: "Mice & keyboards (Superlight 2, G502 X, MX…), G733, G PRO X, G935 headsets…" } },
+          { t: "Razer", ok: true, d: { pl: "BlackShark V2 Pro, ~45 myszy i klawiatur (Viper, DeathAdder, Basilisk…)", en: "BlackShark V2 Pro, ~45 mice & keyboards (Viper, DeathAdder, Basilisk…)" } },
+          { t: "SteelSeries", d: { pl: "Arctis Nova 7 / 5 / 3, Nova Pro Wireless, Arctis 7+ / 7 / 9 / 1, GameBuds, myszy Aerox i Rival 3 Wireless", en: "Arctis Nova 7 / 5 / 3, Nova Pro Wireless, Arctis 7+ / 7 / 9 / 1, GameBuds, Aerox and Rival 3 Wireless mice" } },
+          { t: "Corsair", d: { pl: "Void / HS70 Wireless, Virtuoso SE / XT, M65 Ultra, M75, Dark Core Pro SE, K65 PLUS Wireless", en: "Void / HS70 Wireless, Virtuoso SE / XT, M65 Ultra, M75, Dark Core Pro SE, K65 PLUS Wireless" } },
+          { t: "PlayStation", d: { pl: "DualSense, DualSense Edge, DualShock 4, przez USB i Bluetooth", en: "DualSense, DualSense Edge, DualShock 4, over USB and Bluetooth" } },
+          { t: "8BitDo · Switch", d: { pl: "Ultimate 2, Pro 2 / 3, SN30 / SF30 Pro; Pro Controller i Joy-Con", en: "Ultimate 2, Pro 2 / 3, SN30 / SF30 Pro; Pro Controller and Joy-Con" } },
+          { t: "HyperX", ok: true, d: { pl: "Cloud III S Wireless", en: "Cloud III S Wireless" } },
+          { t: "MCHOSE", d: { pl: "Myszy M7 / L7 / A7, A7 V2 Pro / Ultra, G7, A5 Pro Max", en: "M7 / L7 / A7, A7 V2 Pro / Ultra, G7, A5 Pro Max mice" } },
+          { t: "Xbox · Bluetooth", ok: true, d: { pl: "Pady Xbox i zgodne; wszystko na Bluetooth, czego baterię zna Windows (np. słuchawki douszne)", en: "Xbox and compatible controllers; any Bluetooth device whose battery Windows knows (e.g. earbuds)" } }
+        ],
+        note: { pl: "Protokoły według dokumentacji i sprawdzonych projektów open source (Solaar, OpenRazer, HeadsetControl, sterowniki Linuksa, SDL, HaloBattery). Twoje urządzenie nie działa? Menu → Urządzenia → „Moje urządzenie nie działa…” przygotuje zgłoszenie.", en: "Protocols follow documentation and proven open source projects (Solaar, OpenRazer, HeadsetControl, Linux drivers, SDL, HaloBattery). Yours doesn’t work? Menu → Devices → “My device isn’t supported…” prepares an issue." }
+      },
+      spotlight: {
+        title: { pl: "Wszystko w jednym menu", en: "Everything in one menu" },
+        sub: { pl: "Klik na ikonę obok zegara: menu w stylu Windows 11.", en: "Click the icon next to the clock: a Windows 11 style menu." },
+        img: { src: { pl: "img/wattwatch/menu-pl.png", en: "img/wattwatch/menu-en.png" }, alt: { pl: "Menu WattWatch", en: "WattWatch menu" } },
+        points: [
+          { pl: "**Karty urządzeń**: poziom, ładowanie, szacowany czas pracy", en: "**Device cards**: level, charging, estimated time left" },
+          { pl: "**Własne nazwy i kolejność**, ikona i próg niskiej baterii dla każdego urządzenia", en: "**Custom names and order**, icon and low-battery threshold per device" },
+          { pl: "**Odświeżanie** od 1 minuty do godziny, a i tak reaguje od razu na zmiany", en: "**Refresh** from 1 minute to an hour, and it still reacts to changes instantly" },
+          { pl: "**Polski i angielski**, autostart z Windows", en: "**Polish and English**, start with Windows" }
+        ],
+        wide: { src: { pl: "img/wattwatch/colors-pl.png", en: "img/wattwatch/colors-en.png" }, alt: { pl: "Menu w ośmiu kolorach", en: "The menu in eight colors" } }
+      },
+      install: {
+        title: { pl: "Instalacja", en: "Installation" },
+        sub: { pl: "Najprościej jedną komendą. Uprawnienia administratora nie są potrzebne.", en: "The easiest way is one command. No admin rights needed." },
+        code: "powershell -ExecutionPolicy Bypass -c \"irm https://raw.githubusercontent.com/Grayekk/wattwatch/main/install.ps1 | iex\"",
+        steps: [
+          { pl: "Skopiuj komendę i wklej ją w **cmd** albo **PowerShell**.", en: "Copy the command and paste it into **cmd** or **PowerShell**." },
+          { pl: "Instalator wrzuca aplikację do `%LOCALAPPDATA%\\Programs\\WattWatch`, dodaje skrót w menu Start i autostart, a potem ją uruchamia.", en: "The installer puts the app in `%LOCALAPPDATA%\\Programs\\WattWatch`, adds a Start menu shortcut and autostart, then runs it." },
+          { pl: "Kolejne wersje instalujesz jednym kliknięciem w baner w menu aplikacji.", en: "Later versions install with one click on the banner in the app’s menu." }
+        ],
+        note: { pl: "**Nie widać ikony obok zegara?** Windows 11 chowa nowe ikony pod strzałką ^. Przeciągnij ją na pasek albo wybierz w menu „Ikony na pasku zadań → Przypnij ikony obok zegara”.", en: "**Icon not next to the clock?** Windows 11 hides new icons under the ^ arrow. Drag it onto the taskbar or use “Taskbar icons → Pin icons next to the clock” in the menu." }
+      },
+      final: {
+        title: { pl: "Gotowe w minutę", en: "Ready in a minute" },
+        sub: { pl: "Pobierz, rozpakuj, uruchom. Bez instalatora, bez konta, bez reklam.", en: "Download, unzip, run. No installer, no account, no ads." },
+        links: [{ href: "https://github.com/Grayekk/wattwatch/releases/latest/download/WattWatch-lite.exe", t: { pl: "Wersja lite (~300 KB, .NET 10)", en: "Lite version (~300 KB, .NET 10)" } }]
+      },
+      note: { pl: "WattWatch nie jest powiązany z wymienionymi producentami. Nazwy produktów należą do ich właścicieli.", en: "WattWatch is not affiliated with the brands listed. Product names belong to their respective owners." }
+    }
   },
   {
     name: "GTA VI Tracker",
