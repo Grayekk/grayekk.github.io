@@ -195,7 +195,7 @@ window.PROJECTS = [
           { icon: "widget", t: { pl: "Widget na pulpicie", en: "Desktop widget" }, d: { pl: "Pełny lub minimalny, przezroczystość, zawsze na wierzchu, pamięta położenie, chowa się pod kursorem.", en: "Full or minimal, transparency, always on top, remembers its spot, hides under the cursor." } },
           { icon: "bolt", t: { pl: "Od razu", en: "Instant" }, d: { pl: "Włączenie urządzenia, Bluetooth czy wybudzenie komputera: nowy odczyt w ~2 s. Wyłączone znikają same.", en: "Device switched on, Bluetooth connects, PC wakes up: new reading in ~2 s. Devices that are off disappear." } },
           { icon: "clock", t: { pl: "Czas pracy", en: "Time left" }, d: { pl: "Szacowany z tempa rozładowania, np. „Mysz · ok. 7 dni”.", en: "Estimated from the discharge rate, e.g. “Mouse · about 7 days left”." } },
-          { icon: "bell", t: { pl: "Powiadomienia", en: "Notifications" }, d: { pl: "Niski poziom (10–30%, też osobno dla urządzenia) i „naładowano” na ładowarce.", en: "Low battery (10–30%, also per device) and “charged” on the charger." } },
+          { icon: "bell", t: { pl: "Powiadomienia", en: "Notifications" }, d: { pl: "Niski poziom (10-30%, też osobno dla urządzenia) i „naładowano” na ładowarce.", en: "Low battery (10-30%, also per device) and “charged” on the charger." } },
           { icon: "palette", t: { pl: "Kolor i motyw", en: "Color & theme" }, d: { pl: "8 kolorów akcentu, jasny i ciemny motyw jak w Windows, płynne animacje.", en: "8 accent colors, light and dark theme like Windows, smooth animations." } },
           { icon: "refresh", t: { pl: "Aktualizacje jednym kliknięciem", en: "One-click updates" }, d: { pl: "Baner w menu: pobranie z GitHuba, sprawdzenie SHA-256 i restart.", en: "A banner in the menu: download from GitHub, SHA-256 check and restart." } },
           { icon: "lock", t: { pl: "Prywatna", en: "Private" }, d: { pl: "Bez telemetrii i kont. Jedyne połączenie to sprawdzanie aktualizacji (do wyłączenia).", en: "No telemetry, no accounts. The only network access is the update check (can be turned off)." } }
@@ -347,7 +347,7 @@ window.PROJECTS = [
     kind: { pl: "Wtyczka do przeglądarki", en: "Browser extension" },
     icon: "https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png",
     summary: {
-      pl: "Kopiujesz link – do schowka trafia czysta wersja: bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona.",
+      pl: "Kopiujesz link, a do schowka trafia czysta wersja: bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona.",
       en: "Copy a link and a clean version lands in your clipboard: no ?si=, utm_source, fbclid, referral codes or long Amazon tails."
     },
     features: [
@@ -458,7 +458,7 @@ window.PROJECTS = [
     features: [
       { pl: "9 rodzajów kodów: link, tekst, Wi-Fi, wizytówka, e-mail, SMS, telefon, lokalizacja i wydarzenie", en: "9 code types: link, text, Wi-Fi, contact card, email, SMS, phone, location and event" },
       { pl: "Własne kolory, zaokrąglone moduły i kropki, logo na środku i 5 gotowych stylów", en: "Custom colours, rounded modules and dots, a logo in the middle and 5 ready-made styles" },
-      { pl: "PNG do 4096 px, SVG do druku i arkusz A4 z 1–24 kodami", en: "PNG up to 4096 px, SVG for print and an A4 sheet with 1–24 codes" },
+      { pl: "PNG do 4096 px, SVG do druku i arkusz A4 z 1-24 kodami", en: "PNG up to 4096 px, SVG for print and an A4 sheet with 1-24 codes" },
       { pl: "Wszystko w przeglądarce, działa offline i na telefonie jak aplikacja", en: "Runs entirely in your browser, works offline and like an app on your phone" }
     ],
     tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],

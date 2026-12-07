@@ -112,8 +112,8 @@ function card(p, i) {
       <div class="actions">
         ${p.open ? btn('btn-primary', p.open, icons.ext, 'Otwórz', 'Open') : ''}
         ${p.download ? btn('btn-primary', p.download, icons.dl, 'Pobierz', 'Download') : ''}
-        ${p.slug || p.site ? btn('btn-ghost', p.slug ? pageUrl(p) : p.site, icons.web, 'Strona projektu', 'Website', ` – ${name}`) : ''}
-        ${p.repo ? btn('btn-ghost', p.repo, icons.gh, 'Kod na GitHubie', 'Code on GitHub', ` – ${name}`) : ''}
+        ${p.slug || p.site ? btn('btn-ghost', p.slug ? pageUrl(p) : p.site, icons.more, 'Więcej', 'Details', `: ${name}`) : ''}
+        ${p.repo ? `<a class="btn btn-ghost btn-icon" href="${esc(p.repo)}" title="GitHub">${icons.gh}<span class="sr">${both('Kod na GitHubie', 'Code on GitHub')}: ${name}</span></a>` : ''}
       </div>
       </div>
     </li>`;
@@ -185,7 +185,7 @@ function page(p, i, all, ghSymbol) {
   const name = esc(p.name);
   const slug = repoSlug(p.repo);
   const url = SITE + pageUrl(p);
-  const title = lang => `${p.name} – ${plain(p.kind, lang).toLowerCase()} | Grayekk`;
+  const title = lang => `${p.name} · ${plain(p.kind, lang).toLowerCase()} · Grayekk`;
   const desc = esc(plain(p.lead || p.summary, 'pl'));
   const ogImg = p.shot && /\.png$/i.test(p.shot.pl) ? SITE + p.shot.pl : SITE + 'og.png';
   const gh = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>';
