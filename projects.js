@@ -31,7 +31,7 @@
   page      – treść podstrony (wszystko opcjonalne):
     eyebrow, headline (*słowo* = w kolorze), lead, meta – nagłówek
     hero      – obrazek obok nagłówka { src, alt } (domyślnie shot)
-    look      – „Tak to wygląda”: { title, sub, items: [ { src, alt, t, d } ] }
+    look      – „Tak to wygląda”: { title, sub, items: [ { src, alt, t, d } ], wide: { src, alt } }
     features  – karty funkcji: { title, sub, items: [ { icon, t, d } ] }  (ikony: zobacz FEAT w tools/build.js)
     spotlight – obrazek z listą: { title, sub, img: { src, alt }, points: [ … ], wide: { src, alt } }
     install   – { title, sub, code, steps: [ … ], note }
@@ -707,7 +707,8 @@ window.PROJECTS = [
           { src: { pl: "img/loopkit/presets-pl.png", en: "img/loopkit/presets-en.png" }, alt: { pl: "Panel Efekty z gotowymi zestawami w grupach Emotki i Ruch", en: "The Effects panel with presets grouped into Emotes and Motion" }, t: { pl: "Gotowe zestawy", en: "Presets" }, d: { pl: "39 zestawów jednym kliknięciem, do tego „Losuj”", en: "39 presets in one click, plus “Random”" } },
           { src: { pl: "img/loopkit/text-pl.png", en: "img/loopkit/text-en.png" }, alt: { pl: "Zakładka Tekst: napis u góry i na dole, czcionka i obrys", en: "The Text tab: top and bottom caption, font and outline" }, t: { pl: "Napisy", en: "Captions" }, d: { pl: "jak w memach, 3 czcionki i animacja napisu", en: "meme style, 3 fonts and animated text" } },
           { src: { pl: "img/loopkit/chat-pl.png", en: "img/loopkit/chat-en.png" }, alt: { pl: "Szew pętli i emotka w czacie w rozmiarach 22, 48 i 128 px na ciemnym i jasnym tle", en: "The loop seam and the emote in a chat at 22, 48 and 128 px on dark and light backgrounds" }, t: { pl: "Jak w czacie", en: "As in a chat" }, d: { pl: "płynna pętla i emotka w prawdziwym rozmiarze", en: "a seamless loop and the emote at real size" } }
-        ]
+        ],
+        wide: { src: "img/loopkit/demos.gif", alt: { pl: "Przykładowe emotki z LoopKit: podskok, obrót, bicie serca, Rage, kula disco i napis z polskimi znakami", en: "Sample LoopKit emotes: bounce, spin, heartbeat, rage, disco ball and a caption with Polish characters" } }
       },
       features: {
         title: { pl: "Co potrafi", en: "What it does" },

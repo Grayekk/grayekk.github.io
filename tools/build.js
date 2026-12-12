@@ -212,7 +212,8 @@ function page(p, i, all, ghSymbol) {
           <button type="button" class="media" aria-label="${esc(plain(x.alt, 'pl'))}">${pics(x.src, x.alt, B)}</button>
           <figcaption><b>${tm(x.t)}</b>${x.d ? tm(x.d) : ''}</figcaption>
         </figure>`).join('')}
-      </div>`);
+      </div>${P.look.wide ? `
+      <button type="button" class="spot-wide" aria-label="${esc(plain(P.look.wide.alt, 'pl'))}">${pics(P.look.wide.src, P.look.wide.alt, B)}</button>` : ''}`);
   if (P.features) out += section('features', `${head(P.features.title, P.features.sub)}
       <div class="grid">${P.features.items.map(x => `
         <div class="feat"><div class="ic">${ficon(x.icon)}</div>
