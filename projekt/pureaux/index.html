@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pl" data-title-pl="PureAux · aplikacja na windows · Grayekk" data-title-en="PureAux · windows app · Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>PureAux · aplikacja na windows · Grayekk</title>
+<meta name="description" content="Czysty dźwięk z konsoli podłączonej do komputera kablem AUX. Usuwa na żywo syk, piski i brzęczenie od myszki.">
+<meta name="theme-color" content="#0e0f16">
+<link rel="canonical" href="https://grayekk.github.io/projekt/pureaux/">
+<link rel="icon" href="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/pureaux/">
+<meta property="og:title" content="PureAux · aplikacja na windows · Grayekk">
+<meta property="og:description" content="Czysty dźwięk z konsoli podłączonej do komputera kablem AUX. Usuwa na żywo syk, piski i brzęczenie od myszki.">
+<meta property="og:image" content="https://grayekk.github.io/img/pureaux-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#0e0f16;--bg2:#13141d;--card:#191a25;--line:#2a2c3d;--text:#eceefa;--muted:#a3a6bd;--accent:#7d8bff;--accent-rgb:125,139,255;--btn:#5b6cff;--btn-hover:#7180ff;--on-btn:#fff;--glow2:rgba(124,77,255,.12);--code:#d3d8ff;--em:linear-gradient(100deg,#6aa0ff,#5b6cff 50%,#9a6bff)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png" alt="" width="28" height="28">PureAux</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      
+      <a class="hide-s" href="#install"><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/pureaux">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png" alt="PureAux" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowa · open source · Windows 10 / 11</span><span data-l="en">Free · open source · Windows 10 / 11</span></span>
+        <h1><span data-l="pl">Dźwięk z konsoli przez AUX, <em>bez szumu</em></span><span data-l="en">Console sound over AUX, <em>without the hiss</em></span></h1>
+        <p class="lead"><span data-l="pl">Konsola podłączona kablem jack, a w słuchawkach syk, pisk i brzęczenie, które rośnie, gdy ruszasz myszką? PureAux przechwytuje dźwięk z tego wejścia, czyści go na żywo i puszcza na słuchawki albo głośniki.</span><span data-l="en">Console plugged in with a jack cable, and your headphones hiss, whine and buzz louder whenever you move the mouse? PureAux captures that input, cleans it in real time and plays it on your headphones or speakers.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Grayekk/pureaux/releases/latest/download/PureAux.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz PureAux</span><span data-l="en">Download PureAux</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/pureaux"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/pureaux"><span class="ver">v1.0.1</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-12"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">PlayStation, Xbox, Switch · bez konta i internetu</span><span data-l="en">PlayStation, Xbox, Switch · no account, no internet</span></span></div>
+        <div class="cmd">
+          <p><span data-l="pl">…albo zainstaluj jedną komendą w cmd / PowerShell (skrót w menu Start i na pulpicie, bez uprawnień administratora):</span><span data-l="en">…or install with one command in cmd / PowerShell (Start menu and desktop shortcuts, no admin rights):</span></p>
+          <div class="code"><code>powershell -ExecutionPolicy Bypass -c &quot;irm https://raw.githubusercontent.com/Grayekk/pureaux/main/install.ps1 | iex&quot;</code><button type="button"><span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>
+        </div>
+      </div>
+      <div class="shot wide"><img data-l="pl" src="../../img/pureaux/main-pl.png" alt="Główne okno PureAux: urządzenia, filtr szumów, odsłuch i podgląd widma" width="1251" height="1357" decoding="async"><img data-l="en" src="../../img/pureaux/main-en.png" alt="PureAux main window: devices, noise filter, monitoring and live spectrum" width="1251" height="1357" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="look" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Tak to wygląda</span><span data-l="en">How it looks</span></h2>
+      <p class="sub"><span data-l="pl">Jedno okno: urządzenia, filtr szumów, odsłuch i podgląd na żywo. Wygląd dopasujesz do siebie.</span><span data-l="en">One window: devices, noise filter, monitoring and a live preview. Make it look the way you like.</span></p>
+      <div class="gallery">
+        <figure>
+          <button type="button" class="media" aria-label="PureAux w różnych kolorach akcentu, w trybie ciemnym i jasnym"><img src="../../img/pureaux/colors.gif" alt="PureAux w różnych kolorach akcentu, w trybie ciemnym i jasnym" width="900" height="976" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Twoje kolory</span><span data-l="en">Your colors</span></b><span data-l="pl">tryb ciemny i jasny, dowolny kolor akcentu</span><span data-l="en">dark and light mode, any accent color</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="media" aria-label="Okno Wygląd: tryb, kolor akcentu i język"><img data-l="pl" src="../../img/pureaux/appearance-pl.png" alt="Okno Wygląd: tryb, kolor akcentu i język" width="602" height="662" loading="lazy" decoding="async"><img data-l="en" src="../../img/pureaux/appearance-en.png" alt="Appearance window: mode, accent color and language" width="602" height="662" loading="lazy" decoding="async"></button>
+          <figcaption><b><span data-l="pl">Wygląd</span><span data-l="en">Appearance</span></b><span data-l="pl">tryb ciemny, jasny albo systemowy, kolor i język</span><span data-l="en">dark, light or system mode, color and language</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">Filtr, który uczy się Twojego szumu i wycina go, nie psując dźwięku gry.</span><span data-l="en">A filter that learns your noise and removes it without ruining the game sound.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></div>
+          <h3><span data-l="pl">Redukcja szumu</span><span data-l="en">Noise reduction</span></h3>
+          <p><span data-l="pl">Filtr Wienera usuwa syk bez „metalicznego”, migoczącego pogłosu.</span><span data-l="en">A Wiener filter removes hiss without “metallic”, twinkling artifacts.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 7 17 2.5-7.5L21 11z"/></svg></div>
+          <h3><span data-l="pl">Zakłócenia od myszki</span><span data-l="en">Mouse interference</span></h3>
+          <p><span data-l="pl">Nauka zapamiętuje też chwilowe skoki szumu od myszki i USB. W testach są ściszane o ok. 47 dB.</span><span data-l="en">Learning also captures short noise bursts from the mouse and USB. In tests they drop by about 47 dB.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div>
+          <h3><span data-l="pl">Bramka ciszy</span><span data-l="en">Silence gate</span></h3>
+          <p><span data-l="pl">Gdy z konsoli nic nie gra, wycisza resztki. Otwiera się natychmiast, więc nie ucina dźwięku.</span><span data-l="en">Mutes leftovers when nothing is playing. It opens instantly, so no sound gets cut.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></div>
+          <h3><span data-l="pl">Piski i dudnienie</span><span data-l="en">Whine and rumble</span></h3>
+          <p><span data-l="pl">Sam znajduje piski i wycina je na stałe, a filtr poniżej 40 Hz zabiera buczenie.</span><span data-l="en">Finds tonal whine and notches it out for good, and a filter below 40 Hz removes hum.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+          <h3><span data-l="pl">Głośność w %</span><span data-l="en">Volume in %</span></h3>
+          <p><span data-l="pl">0-400% z szybkimi przyciskami i ogranicznikiem przed przesterowaniem. Filtr sam nadąża za zmianą głośności.</span><span data-l="en">0-400% with quick buttons and a limiter against clipping. The filter follows volume changes on its own.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></div>
+          <h3><span data-l="pl">Nagrywanie</span><span data-l="en">Recording</span></h3>
+          <p><span data-l="pl">Zapis czystego dźwięku do WAV jednym kliknięciem.</span><span data-l="en">Record the clean sound to WAV in one click.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></div>
+          <h3><span data-l="pl">Podgląd na żywo</span><span data-l="en">Live preview</span></h3>
+          <p><span data-l="pl">Wskaźniki poziomu i widmo: wejście, szacowany szum i dźwięk po filtrze.</span><span data-l="en">Level meters and a spectrum: input, estimated noise and filtered sound.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 3-4 3h-2a2 2 0 0 0-1 3.7c.6.5.5 3.3-3 3.3Z"/></svg></div>
+          <h3><span data-l="pl">Wygląd i język</span><span data-l="en">Look and language</span></h3>
+          <p><span data-l="pl">Tryb ciemny, jasny lub systemowy, 10 kolorów tęczy albo własny. Polski i angielski bez restartu.</span><span data-l="en">Dark, light or system mode, 10 rainbow colors or your own. Polish and English with no restart.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
+          <h3><span data-l="pl">Sam się podłącza</span><span data-l="en">Reconnects itself</span></h3>
+          <p><span data-l="pl">Pamięta urządzenia i startuje od razu. Gdy coś się rozłączy, sam podłącza je z powrotem.</span><span data-l="en">Remembers your devices and starts right away. If one disconnects, it reconnects by itself.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Lokalnie i prywatnie</span><span data-l="en">Local and private</span></h3>
+          <p><span data-l="pl">Bez kont, internetu i telemetrii. Darmowy i open source.</span><span data-l="en">No accounts, no internet, no telemetry. Free and open source.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more" class="alt">
+    <div class="wrap">
+      <div class="spot">
+        <div class="pic"><img data-l="pl" src="../../img/pureaux/main-pl.png" alt="Panel Filtr szumów z przyciskiem Naucz się szumu" width="1251" height="1357" loading="lazy" decoding="async"><img data-l="en" src="../../img/pureaux/main-en.png" alt="The Noise filter panel with the Learn noise button" width="1251" height="1357" loading="lazy" decoding="async"></div>
+        <div>
+          <h2><span data-l="pl">Raz uczysz, zawsze czysto</span><span data-l="en">Learn once, clean forever</span></h2>
+      <p class="sub"><span data-l="pl">PureAux zapamiętuje „odcisk” Twojego szumu i używa go przy każdym uruchomieniu.</span><span data-l="en">PureAux remembers your noise “fingerprint” and uses it every time you start.</span></p>
+          <ul><li><span><span data-l="pl"><strong>Wycisz konsolę</strong>, np. pauza w menu bez muzyki</span><span data-l="en"><strong>Mute the console</strong>, e.g. pause in a menu without music</span></span></li><li><span><span data-l="pl"><strong>Naucz się szumu</strong>: 10-30 s, a w tym czasie ruszaj myszką, klikaj i przewijaj</span><span data-l="en"><strong>Learn noise</strong>: 10-30 s, and move the mouse, click and scroll meanwhile</span></span></li><li><span><span data-l="pl"><strong>Siła filtra</strong> i <strong>maks. wyciszenie</strong> pozwalają dobrać brzmienie</span><span data-l="en"><strong>Filter strength</strong> and <strong>max reduction</strong> let you tune the sound</span></span></li><li><span><span data-l="pl"><strong>Filtr włączony</strong> odznaczasz, żeby porównać przed i po</span><span data-l="en">Untick <strong>Filter on</strong> to compare before and after</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></h2>
+      <p class="sub"><span data-l="pl">Najprościej jedną komendą. Uprawnienia administratora nie są potrzebne.</span><span data-l="en">The easiest way is one command. No admin rights needed.</span></p>
+      <div class="install">
+        <div class="code"><code>powershell -ExecutionPolicy Bypass -c &quot;irm https://raw.githubusercontent.com/Grayekk/pureaux/main/install.ps1 | iex&quot;</code><button type="button"><span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>
+        <ol class="steps"><li><span><span data-l="pl">Skopiuj komendę i wklej ją w <strong>cmd</strong> albo <strong>PowerShell</strong>. Instalator wrzuca aplikację do <code>%LOCALAPPDATA%\Programs\PureAux</code>, dodaje skróty i ją uruchamia.</span><span data-l="en">Copy the command and paste it into <strong>cmd</strong> or <strong>PowerShell</strong>. The installer puts the app in <code>%LOCALAPPDATA%\Programs\PureAux</code>, adds shortcuts and runs it.</span></span></li><li><span><span data-l="pl">Jako <strong>Wejście</strong> wybierz urządzenie, pod którym jest konsola (np. <strong>Line In</strong> albo <strong>Mikrofon</strong>), a jako <strong>Odsłuch</strong> to, gdzie ma grać. Kliknij <strong>Start</strong>.</span><span data-l="en">Pick the <strong>Input</strong> your console is on (e.g. <strong>Line In</strong> or <strong>Microphone</strong>) and the <strong>Monitoring</strong> output. Click <strong>Start</strong>.</span></span></li><li><span><span data-l="pl">Wycisz konsolę i kliknij <strong>Naucz się szumu</strong>. Gotowe: profil zapisuje się na stałe.</span><span data-l="en">Mute the console and click <strong>Learn noise</strong>. Done: the profile is saved for good.</span></span></li><li><span><span data-l="pl">Ta sama komenda później aktualizuje aplikację, a ustawienia i profil szumu zostają.</span><span data-l="en">Run the same command later to update; your settings and noise profile are kept.</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Szum dalej przebija?</strong> Najpewniej usunie go izolator pętli masy na jack 3,5 mm (ok. 20-40 zł) wpięty między kabel a komputer. Za darmo: przepnij myszkę do innego portu USB albo podłącz konsolę i komputer do tej samej listwy.</span><span data-l="en"><strong>Still hearing the buzz?</strong> A 3.5 mm ground loop isolator between the cable and the PC fixes it best. For free: move the mouse to another USB port or plug the console and PC into the same power strip.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt final">
+    <div class="wrap">
+      <h2><span data-l="pl">Czysty dźwięk w minutę</span><span data-l="en">Clean sound in a minute</span></h2>
+      <p class="sub"><span data-l="pl">Pobierz, rozpakuj, uruchom. Bez konta, bez reklam, bez internetu.</span><span data-l="en">Download, unzip, run. No account, no ads, no internet.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Grayekk/pureaux/releases/latest/download/PureAux.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz PureAux</span><span data-l="en">Download PureAux</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/pureaux/releases"><span data-l="pl">Wszystkie wersje</span><span data-l="en">All releases</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/pureaux/issues/new"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/permaqr/"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PermaQR</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/ownpdf/"><img src="https://grayekk.github.io/ownpdf/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>OwnPDF</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/owngif/"><img src="https://grayekk.github.io/owngif/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>OwnGIF</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">PureAux nie jest powiązany z Sony, Microsoft ani Nintendo. Nazwy produktów należą do ich właścicieli.</span><span data-l="en">PureAux is not affiliated with Sony, Microsoft or Nintendo. Product names belong to their respective owners.</span></span>
+  </div>
+</footer>
+</body>
+</html>

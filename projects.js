@@ -768,5 +768,99 @@ window.PROJECTS = [
       },
       note: { pl: "Biblioteki: gifenc, mp4-muxer, webm-muxer i JSZip (MIT). Czcionki Anton, Bebas Neue i Inter (SIL OFL 1.1).", en: "Libraries: gifenc, mp4-muxer, webm-muxer and JSZip (MIT). Fonts: Anton, Bebas Neue and Inter (SIL OFL 1.1)." }
     }
+  },
+  {
+    name: "PureAux",
+    kind: { pl: "Aplikacja na Windows", en: "Windows app" },
+    icon: "https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png",
+    summary: {
+      pl: "Czysty dźwięk z konsoli podłączonej do komputera kablem AUX. Usuwa na żywo syk, piski i brzęczenie od myszki.",
+      en: "Clean sound from a console plugged into your PC with an AUX cable. Removes hiss, whine and mouse buzz in real time."
+    },
+    features: [
+      { pl: "Raz uczysz się szumu i od tej pory jest czysto przy każdym uruchomieniu", en: "Learn the noise once and it stays clean every time you start" },
+      { pl: "Wycina zakłócenia od myszki i USB, w testach o ok. 47 dB", en: "Removes mouse and USB interference, by about 47 dB in tests" },
+      { pl: "Brzmi tak samo przy każdej głośności konsoli i Windowsa", en: "Sounds the same at any console or Windows volume" },
+      { pl: "Głośność do 400%, nagrywanie do WAV i podgląd widma na żywo", en: "Volume up to 400%, WAV recording and a live spectrum view" }
+    ],
+    tags: ["Windows 10", "Windows 11", "PL / EN", "MIT"],
+    shot: {
+      pl: "img/pureaux-pl.png", en: "img/pureaux-en.png", fit: "cover",
+      alt: { pl: "Główne okno PureAux: wybór urządzeń, filtr szumów i odsłuch", en: "PureAux main window: devices, noise filter and monitoring" }
+    },
+    repo: "https://github.com/Grayekk/pureaux",
+    download: "https://github.com/Grayekk/pureaux/releases/latest/download/PureAux.zip",
+    slug: "pureaux",
+    // Kolory z logo: niebiesko-fioletowy gradient (#4f86ff → #5b6cff → #7c4dff) na grafitowym tle aplikacji
+    theme: {
+      "--bg": "#0e0f16", "--bg2": "#13141d", "--card": "#191a25", "--line": "#2a2c3d",
+      "--text": "#eceefa", "--muted": "#a3a6bd",
+      "--accent": "#7d8bff", "--accent-rgb": "125,139,255", "--btn": "#5b6cff", "--btn-hover": "#7180ff", "--on-btn": "#fff",
+      "--glow2": "rgba(124,77,255,.12)", "--code": "#d3d8ff", "--em": "linear-gradient(100deg,#6aa0ff,#5b6cff 50%,#9a6bff)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowa · open source · Windows 10 / 11", en: "Free · open source · Windows 10 / 11" },
+      headline: { pl: "Dźwięk z konsoli przez AUX, *bez szumu*", en: "Console sound over AUX, *without the hiss*" },
+      lead: { pl: "Konsola podłączona kablem jack, a w słuchawkach syk, pisk i brzęczenie, które rośnie, gdy ruszasz myszką? PureAux przechwytuje dźwięk z tego wejścia, czyści go na żywo i puszcza na słuchawki albo głośniki.", en: "Console plugged in with a jack cable, and your headphones hiss, whine and buzz louder whenever you move the mouse? PureAux captures that input, cleans it in real time and plays it on your headphones or speakers." },
+      meta: { pl: "PlayStation, Xbox, Switch · bez konta i internetu", en: "PlayStation, Xbox, Switch · no account, no internet" },
+      hero: { src: { pl: "img/pureaux/main-pl.png", en: "img/pureaux/main-en.png" }, alt: { pl: "Główne okno PureAux: urządzenia, filtr szumów, odsłuch i podgląd widma", en: "PureAux main window: devices, noise filter, monitoring and live spectrum" } },
+      cmd: {
+        intro: { pl: "…albo zainstaluj jedną komendą w cmd / PowerShell (skrót w menu Start i na pulpicie, bez uprawnień administratora):", en: "…or install with one command in cmd / PowerShell (Start menu and desktop shortcuts, no admin rights):" },
+        code: "powershell -ExecutionPolicy Bypass -c \"irm https://raw.githubusercontent.com/Grayekk/pureaux/main/install.ps1 | iex\""
+      },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Jedno okno: urządzenia, filtr szumów, odsłuch i podgląd na żywo. Wygląd dopasujesz do siebie.", en: "One window: devices, noise filter, monitoring and a live preview. Make it look the way you like." },
+        items: [
+          { src: "img/pureaux/colors.gif", alt: { pl: "PureAux w różnych kolorach akcentu, w trybie ciemnym i jasnym", en: "PureAux in different accent colors, in dark and light mode" }, t: { pl: "Twoje kolory", en: "Your colors" }, d: { pl: "tryb ciemny i jasny, dowolny kolor akcentu", en: "dark and light mode, any accent color" } },
+          { src: { pl: "img/pureaux/appearance-pl.png", en: "img/pureaux/appearance-en.png" }, alt: { pl: "Okno Wygląd: tryb, kolor akcentu i język", en: "Appearance window: mode, accent color and language" }, t: { pl: "Wygląd", en: "Appearance" }, d: { pl: "tryb ciemny, jasny albo systemowy, kolor i język", en: "dark, light or system mode, color and language" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Filtr, który uczy się Twojego szumu i wycina go, nie psując dźwięku gry.", en: "A filter that learns your noise and removes it without ruining the game sound." },
+        items: [
+          { icon: "filter", t: { pl: "Redukcja szumu", en: "Noise reduction" }, d: { pl: "Filtr Wienera usuwa syk bez „metalicznego”, migoczącego pogłosu.", en: "A Wiener filter removes hiss without “metallic”, twinkling artifacts." } },
+          { icon: "cursor", t: { pl: "Zakłócenia od myszki", en: "Mouse interference" }, d: { pl: "Nauka zapamiętuje też chwilowe skoki szumu od myszki i USB. W testach są ściszane o ok. 47 dB.", en: "Learning also captures short noise bursts from the mouse and USB. In tests they drop by about 47 dB." } },
+          { icon: "pause", t: { pl: "Bramka ciszy", en: "Silence gate" }, d: { pl: "Gdy z konsoli nic nie gra, wycisza resztki. Otwiera się natychmiast, więc nie ucina dźwięku.", en: "Mutes leftovers when nothing is playing. It opens instantly, so no sound gets cut." } },
+          { icon: "ban", t: { pl: "Piski i dudnienie", en: "Whine and rumble" }, d: { pl: "Sam znajduje piski i wycina je na stałe, a filtr poniżej 40 Hz zabiera buczenie.", en: "Finds tonal whine and notches it out for good, and a filter below 40 Hz removes hum." } },
+          { icon: "speed", t: { pl: "Głośność w %", en: "Volume in %" }, d: { pl: "0-400% z szybkimi przyciskami i ogranicznikiem przed przesterowaniem. Filtr sam nadąża za zmianą głośności.", en: "0-400% with quick buttons and a limiter against clipping. The filter follows volume changes on its own." } },
+          { icon: "save", t: { pl: "Nagrywanie", en: "Recording" }, d: { pl: "Zapis czystego dźwięku do WAV jednym kliknięciem.", en: "Record the clean sound to WAV in one click." } },
+          { icon: "bar", t: { pl: "Podgląd na żywo", en: "Live preview" }, d: { pl: "Wskaźniki poziomu i widmo: wejście, szacowany szum i dźwięk po filtrze.", en: "Level meters and a spectrum: input, estimated noise and filtered sound." } },
+          { icon: "palette", t: { pl: "Wygląd i język", en: "Look and language" }, d: { pl: "Tryb ciemny, jasny lub systemowy, 10 kolorów tęczy albo własny. Polski i angielski bez restartu.", en: "Dark, light or system mode, 10 rainbow colors or your own. Polish and English with no restart." } },
+          { icon: "refresh", t: { pl: "Sam się podłącza", en: "Reconnects itself" }, d: { pl: "Pamięta urządzenia i startuje od razu. Gdy coś się rozłączy, sam podłącza je z powrotem.", en: "Remembers your devices and starts right away. If one disconnects, it reconnects by itself." } },
+          { icon: "lock", t: { pl: "Lokalnie i prywatnie", en: "Local and private" }, d: { pl: "Bez kont, internetu i telemetrii. Darmowy i open source.", en: "No accounts, no internet, no telemetry. Free and open source." } }
+        ]
+      },
+      spotlight: {
+        title: { pl: "Raz uczysz, zawsze czysto", en: "Learn once, clean forever" },
+        sub: { pl: "PureAux zapamiętuje „odcisk” Twojego szumu i używa go przy każdym uruchomieniu.", en: "PureAux remembers your noise “fingerprint” and uses it every time you start." },
+        img: { src: { pl: "img/pureaux/main-pl.png", en: "img/pureaux/main-en.png" }, alt: { pl: "Panel Filtr szumów z przyciskiem Naucz się szumu", en: "The Noise filter panel with the Learn noise button" } },
+        points: [
+          { pl: "**Wycisz konsolę**, np. pauza w menu bez muzyki", en: "**Mute the console**, e.g. pause in a menu without music" },
+          { pl: "**Naucz się szumu**: 10-30 s, a w tym czasie ruszaj myszką, klikaj i przewijaj", en: "**Learn noise**: 10-30 s, and move the mouse, click and scroll meanwhile" },
+          { pl: "**Siła filtra** i **maks. wyciszenie** pozwalają dobrać brzmienie", en: "**Filter strength** and **max reduction** let you tune the sound" },
+          { pl: "**Filtr włączony** odznaczasz, żeby porównać przed i po", en: "Untick **Filter on** to compare before and after" }
+        ]
+      },
+      install: {
+        title: { pl: "Instalacja", en: "Installation" },
+        sub: { pl: "Najprościej jedną komendą. Uprawnienia administratora nie są potrzebne.", en: "The easiest way is one command. No admin rights needed." },
+        code: "powershell -ExecutionPolicy Bypass -c \"irm https://raw.githubusercontent.com/Grayekk/pureaux/main/install.ps1 | iex\"",
+        steps: [
+          { pl: "Skopiuj komendę i wklej ją w **cmd** albo **PowerShell**. Instalator wrzuca aplikację do `%LOCALAPPDATA%\\Programs\\PureAux`, dodaje skróty i ją uruchamia.", en: "Copy the command and paste it into **cmd** or **PowerShell**. The installer puts the app in `%LOCALAPPDATA%\\Programs\\PureAux`, adds shortcuts and runs it." },
+          { pl: "Jako **Wejście** wybierz urządzenie, pod którym jest konsola (np. **Line In** albo **Mikrofon**), a jako **Odsłuch** to, gdzie ma grać. Kliknij **Start**.", en: "Pick the **Input** your console is on (e.g. **Line In** or **Microphone**) and the **Monitoring** output. Click **Start**." },
+          { pl: "Wycisz konsolę i kliknij **Naucz się szumu**. Gotowe: profil zapisuje się na stałe.", en: "Mute the console and click **Learn noise**. Done: the profile is saved for good." },
+          { pl: "Ta sama komenda później aktualizuje aplikację, a ustawienia i profil szumu zostają.", en: "Run the same command later to update; your settings and noise profile are kept." }
+        ],
+        note: { pl: "**Szum dalej przebija?** Najpewniej usunie go izolator pętli masy na jack 3,5 mm (ok. 20-40 zł) wpięty między kabel a komputer. Za darmo: przepnij myszkę do innego portu USB albo podłącz konsolę i komputer do tej samej listwy.", en: "**Still hearing the buzz?** A 3.5 mm ground loop isolator between the cable and the PC fixes it best. For free: move the mouse to another USB port or plug the console and PC into the same power strip." }
+      },
+      final: {
+        title: { pl: "Czysty dźwięk w minutę", en: "Clean sound in a minute" },
+        sub: { pl: "Pobierz, rozpakuj, uruchom. Bez konta, bez reklam, bez internetu.", en: "Download, unzip, run. No account, no ads, no internet." },
+        links: [{ href: "https://github.com/Grayekk/pureaux/releases", t: { pl: "Wszystkie wersje", en: "All releases" } }]
+      },
+      note: { pl: "PureAux nie jest powiązany z Sony, Microsoft ani Nintendo. Nazwy produktów należą do ich właścicieli.", en: "PureAux is not affiliated with Sony, Microsoft or Nintendo. Product names belong to their respective owners." }
+    }
   }
 ];
