@@ -884,7 +884,7 @@ window.PROJECTS = [
     tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
     shot: {
       pl: "img/pixtrim/hero-pl.png", en: "img/pixtrim/hero-en.png", fit: "cover",
-      alt: { pl: "PixTrim: lista zdjęć z wagą przed i po, porównanie przed/po i ustawienia formatu", en: "PixTrim: a list of photos with sizes before and after, a before/after comparison and format settings" }
+      alt: { pl: "PixTrim w ciemnym motywie: lista zdjęć z wagą przed i po, porównanie przed/po i ustawienia formatu", en: "PixTrim in dark mode: a list of photos with sizes before and after, a before/after comparison and format settings" }
     },
     open: "https://grayekk.github.io/pixtrim/",
     repo: "https://github.com/Grayekk/pixtrim",
@@ -936,6 +936,7 @@ window.PROJECTS = [
       spotlight: {
         title: { pl: "Co zdradza Twoje zdjęcie?", en: "What does your photo give away?" },
         sub: { pl: "Zdjęcie z telefonu często zawiera więcej niż obraz. PixTrim pokazuje te dane przed zapisem i domyślnie je usuwa.", en: "A phone photo often carries more than the picture. PixTrim shows that data before saving and removes it by default." },
+        img: { src: "img/pixtrim/phone.png", alt: { pl: "PixTrim na telefonie: lista zdjęć ze znaczkami GPS i HEIC oraz wagą przed i po", en: "PixTrim on a phone: a photo list with GPS and HEIC badges and sizes before and after" } },
         points: [
           { pl: "**Lokalizacja GPS:** współrzędne i link do mapy, otwierany dopiero po kliknięciu", en: "**GPS location:** coordinates and a map link that opens only when clicked" },
           { pl: "**Aparat i obiektyw:** model telefonu lub aparatu", en: "**Camera and lens:** the phone or camera model" },
