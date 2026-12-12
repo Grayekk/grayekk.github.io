@@ -25,6 +25,7 @@
   PODSTRONA PROJEKTU (opcjonalnie) – adres: grayekk.github.io/projekt/<slug>/, w stylu strony WattWatch.
   Projekt z własną stroną (site) i bez slug prowadzi z karty prosto do niej.
   slug      – końcówka adresu, małe litery bez spacji (np. "tubecontrol")
+  formerly  – dawna nazwa projektu po zmianie nazwy (np. "OwnPDF"), pokazywana na podstronie jako „Wcześniej: …”
   theme     – kolory z logo aplikacji: zmienne CSS ("--accent", "--bg"…), opcjonalnie "--display" – czcionka dużych tytułów.
               Pasek u góry, przyciski, karty i stopka wyglądają na każdej stronie tak samo.
   page      – treść podstrony (wszystko opcjonalne):
@@ -556,9 +557,9 @@ window.PROJECTS = [
     }
   },
   {
-    name: "OwnPDF",
+    name: "PageDesk",
     kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
-    icon: "https://grayekk.github.io/ownpdf/icons/icon-192.png",
+    icon: "https://grayekk.github.io/pagedesk/icons/icon-192.png",
     summary: {
       pl: "Darmowe narzędzia PDF i zamiana Worda, Excela czy zdjęć na PDF. Wszystko dzieje się w przeglądarce, więc pliki nie opuszczają Twojego urządzenia.",
       en: "Free PDF tools plus Word, Excel and image to PDF conversion. Everything happens in your browser, so your files never leave your device."
@@ -571,12 +572,13 @@ window.PROJECTS = [
     ],
     tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
     shot: {
-      pl: "img/ownpdf/hero-pl.png", en: "img/ownpdf/hero-en.png", fit: "cover",
-      alt: { pl: "OwnPDF: stół roboczy z miniaturami stron z trzech plików i panelem pobierania", en: "OwnPDF: the workbench with page thumbnails from three files and the download panel" }
+      pl: "img/pagedesk/hero-pl.png", en: "img/pagedesk/hero-en.png", fit: "cover",
+      alt: { pl: "PageDesk: stół roboczy z miniaturami stron z trzech plików i panelem pobierania", en: "PageDesk: the workbench with page thumbnails from three files and the download panel" }
     },
-    open: "https://grayekk.github.io/ownpdf/",
-    repo: "https://github.com/Grayekk/ownpdf",
-    slug: "ownpdf",
+    open: "https://grayekk.github.io/pagedesk/",
+    repo: "https://github.com/Grayekk/pagedesk",
+    slug: "pagedesk",
+    formerly: "OwnPDF",
     // Kolory z logo: pomarańczowy gradient (#ffa04d → #ff7a1a → #ea5a06), ciemny brąz #1d1208 na przyciskach
     theme: {
       "--bg": "#110e0b", "--bg2": "#17130f", "--card": "#1e1914", "--line": "#322a22",
@@ -587,15 +589,15 @@ window.PROJECTS = [
     page: {
       eyebrow: { pl: "Darmowy · bez wysyłania plików · działa offline", en: "Free · no uploads · works offline" },
       headline: { pl: "Narzędzia PDF, w których *Twój PDF zostaje u Ciebie*", en: "PDF tools where *your PDF stays with you*" },
-      lead: { pl: "Popularne serwisy „PDF online” wysyłają umowy, skany dowodów i faktury na swoje serwery. OwnPDF robi wszystko w Twojej przeglądarce, więc pliki nie mają dokąd wyjść.", en: "Popular “PDF online” sites upload your contracts, ID scans and invoices to their servers. OwnPDF does everything in your browser, so your files have nowhere to go." },
+      lead: { pl: "Popularne serwisy „PDF online” wysyłają umowy, skany dowodów i faktury na swoje serwery. PageDesk robi wszystko w Twojej przeglądarce, więc pliki nie mają dokąd wyjść.", en: "Popular “PDF online” sites upload your contracts, ID scans and invoices to their servers. PageDesk does everything in your browser, so your files have nowhere to go." },
       meta: { pl: "Łączenie, podział, Office → PDF, znak wodny · bez konta i limitów", en: "Merge, split, Office → PDF, watermark · no account or limits" },
       look: {
         title: { pl: "Tak to wygląda", en: "How it looks" },
         sub: { pl: "Pliki wrzucasz na stół roboczy, układasz strony jak karty, a po prawej wybierasz, co z nimi zrobić.", en: "Drop files on the workbench, arrange pages like cards, and pick what to do with them on the right." },
         items: [
-          { src: { pl: "img/ownpdf/bench-pl.png", en: "img/ownpdf/bench-en.png" }, alt: { pl: "Stół roboczy z kolorowymi miniaturami stron", en: "The workbench with colour-coded page thumbnails" }, t: { pl: "Stół roboczy", en: "Workbench" }, d: { pl: "każdy plik ma swój kolor, strony przestawiasz przeciąganiem", en: "each file has its colour, drag pages to reorder" } },
-          { src: { pl: "img/ownpdf/split-pl.png", en: "img/ownpdf/split-en.png" }, alt: { pl: "Podział PDF według zakresów 1-3, 4-6", en: "Splitting a PDF by ranges 1-3, 4-6" }, t: { pl: "Podział", en: "Split" }, d: { pl: "zakresy, co N stron albo każda strona osobno", en: "ranges, every N pages or one file per page" } },
-          { src: { pl: "img/ownpdf/watermark-pl.png", en: "img/ownpdf/watermark-en.png" }, alt: { pl: "Podgląd strony ze znakiem wodnym KOPIA i numerem strony", en: "A page preview with a COPY watermark and a page number" }, t: { pl: "Znak wodny", en: "Watermark" }, d: { pl: "podgląd na żywo, razem z numerami stron", en: "live preview, together with page numbers" } }
+          { src: { pl: "img/pagedesk/bench-pl.png", en: "img/pagedesk/bench-en.png" }, alt: { pl: "Stół roboczy z kolorowymi miniaturami stron", en: "The workbench with colour-coded page thumbnails" }, t: { pl: "Stół roboczy", en: "Workbench" }, d: { pl: "każdy plik ma swój kolor, strony przestawiasz przeciąganiem", en: "each file has its colour, drag pages to reorder" } },
+          { src: { pl: "img/pagedesk/split-pl.png", en: "img/pagedesk/split-en.png" }, alt: { pl: "Podział PDF według zakresów 1-3, 4-6", en: "Splitting a PDF by ranges 1-3, 4-6" }, t: { pl: "Podział", en: "Split" }, d: { pl: "zakresy, co N stron albo każda strona osobno", en: "ranges, every N pages or one file per page" } },
+          { src: { pl: "img/pagedesk/watermark-pl.png", en: "img/pagedesk/watermark-en.png" }, alt: { pl: "Podgląd strony ze znakiem wodnym KOPIA i numerem strony", en: "A page preview with a COPY watermark and a page number" }, t: { pl: "Znak wodny", en: "Watermark" }, d: { pl: "podgląd na żywo, razem z numerami stron", en: "live preview, together with page numbers" } }
         ]
       },
       features: {
@@ -630,12 +632,12 @@ window.PROJECTS = [
           { t: "OpenDocument", d: { pl: "`.odt` `.odp` tylko w dokładnym silniku.", en: "`.odt` `.odp` in the exact engine only." } },
           { t: { pl: "Starszy Office i RTF", en: "Older Office and RTF" }, d: { pl: "`.doc` `.ppt` `.rtf` tylko w dokładnym silniku.", en: "`.doc` `.ppt` `.rtf` in the exact engine only." } }
         ],
-        note: { pl: "**Uczciwie:** OwnPDF nie otwiera PDF-ów z hasłem, nie kompresuje PDF-ów, nie edytuje w nich tekstu i nie zamienia PDF na Worda.", en: "**Honestly:** OwnPDF doesn’t open password-protected PDFs, compress PDFs, edit text in them or convert PDF to Word." }
+        note: { pl: "**Uczciwie:** PageDesk nie otwiera PDF-ów z hasłem, nie kompresuje PDF-ów, nie edytuje w nich tekstu i nie zamienia PDF na Worda.", en: "**Honestly:** PageDesk doesn’t open password-protected PDFs, compress PDFs, edit text in them or convert PDF to Word." }
       },
       spotlight: {
         title: { pl: "Dodatki przy każdym pobraniu", en: "Extras on every download" },
         sub: { pl: "Ustawiasz raz w zakładce „Dodatki”, a działają przy pobieraniu całości, zaznaczonych stron, podziale i wyodrębnianiu.", en: "Set them once in the “Extras” tab and they apply when you download everything, the selection, a split or an extract." },
-        img: { src: { pl: "img/ownpdf/numbers-pl.png", en: "img/ownpdf/numbers-en.png" }, alt: { pl: "Zakładka Dodatki: ustawienia numerów stron", en: "The Extras tab: page number settings" } },
+        img: { src: { pl: "img/pagedesk/numbers-pl.png", en: "img/pagedesk/numbers-en.png" }, alt: { pl: "Zakładka Dodatki: ustawienia numerów stron", en: "The Extras tab: page number settings" } },
         points: [
           { pl: "**Numery stron:** „1”, „1 / 10” albo „Strona 1 z 10”, w jednym z 6 miejsc", en: "**Page numbers:** “1”, “1 / 10” or “Page 1 of 10”, in one of 6 spots" },
           { pl: "**Znak wodny** na wszystkich stronach albo tylko na zaznaczonych", en: "**Watermark** on every page or only on the selected ones" },
@@ -645,28 +647,28 @@ window.PROJECTS = [
       },
       install: {
         title: { pl: "Jak zacząć", en: "Getting started" },
-        sub: { pl: "Nic nie instalujesz. OwnPDF działa od razu w przeglądarce.", en: "Nothing to install. OwnPDF runs right in your browser." },
+        sub: { pl: "Nic nie instalujesz. PageDesk działa od razu w przeglądarce.", en: "Nothing to install. PageDesk runs right in your browser." },
         steps: [
-          { pl: "Kliknij **Otwórz OwnPDF**.", en: "Click **Open OwnPDF**." },
+          { pl: "Kliknij **Otwórz PageDesk**.", en: "Click **Open PageDesk**." },
           { pl: "Przeciągnij pliki na stół albo kliknij **Wybierz pliki**.", en: "Drag files onto the workbench or click **Choose files**." },
           { pl: "Ułóż, obróć albo usuń strony. Ctrl+Z cofa każdą zmianę.", en: "Arrange, rotate or delete pages. Ctrl+Z undoes any change." },
           { pl: "Wybierz zakładkę po prawej: **Pobierz**, **Podziel**, **Zdjęcia**, **PDF → obrazy** albo **Dodatki**.", en: "Pick a tab on the right: **Download**, **Split**, **Images**, **PDF → images** or **Extras**." },
           { pl: "Na telefonie wybierz **Dodaj do ekranu głównego** (Safari: Udostępnij, Chrome: menu ⋮).", en: "On your phone, choose **Add to Home Screen** (Safari: Share, Chrome: the ⋮ menu)." }
         ],
-        note: { pl: "**Sprawdź to sam:** otwórz OwnPDF, włącz tryb samolotowy i dalej łącz, dziel i obracaj. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open OwnPDF, turn on airplane mode and keep merging, splitting and rotating. It works because nothing has to go over the internet." }
+        note: { pl: "**Sprawdź to sam:** otwórz PageDesk, włącz tryb samolotowy i dalej łącz, dziel i obracaj. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open PageDesk, turn on airplane mode and keep merging, splitting and rotating. It works because nothing has to go over the internet." }
       },
       final: {
         title: { pl: "Twój PDF, Twoje urządzenie", en: "Your PDF, your device" },
         sub: { pl: "Za darmo, bez konta, limitów i reklam.", en: "Free, with no account, limits or ads." },
-        links: [{ href: "https://github.com/Grayekk/ownpdf/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+        links: [{ href: "https://github.com/Grayekk/pagedesk/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
       },
       note: { pl: "Biblioteki: pdf-lib, pdf.js (Mozilla), JSZip, SheetJS, docx-to-pdf-wasm i LibreOffice (WebAssembly), każda na własnej licencji.", en: "Libraries: pdf-lib, pdf.js (Mozilla), JSZip, SheetJS, docx-to-pdf-wasm and LibreOffice (WebAssembly), each under its own licence." }
     }
   },
   {
-    name: "OwnGIF",
+    name: "LoopKit",
     kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
-    icon: "https://grayekk.github.io/owngif/icons/icon-192.png",
+    icon: "https://grayekk.github.io/loopkit/icons/icon-192.png",
     summary: {
       pl: "Darmowy kreator animowanych GIF-ów i emotek na Discorda i Twitcha. Bez znaku wodnego i konta, a obrazek nie opuszcza Twojego urządzenia.",
       en: "A free animated GIF and emote maker for Discord and Twitch. No watermark or account, and your image never leaves your device."
@@ -679,12 +681,13 @@ window.PROJECTS = [
     ],
     tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
     shot: {
-      pl: "img/owngif/hero-pl.png", en: "img/owngif/hero-en.png", fit: "cover",
-      alt: { pl: "OwnGIF: podskakująca buźka z napisem „Kiedy kawa zadziałała” i panel gotowych zestawów", en: "OwnGIF: a bouncing smiley captioned “When coffee kicks in” and the presets panel" }
+      pl: "img/loopkit/hero-pl.png", en: "img/loopkit/hero-en.png", fit: "cover",
+      alt: { pl: "LoopKit: podskakująca buźka z napisem „Kiedy kawa zadziałała” i panel gotowych zestawów", en: "LoopKit: a bouncing smiley captioned “When coffee kicks in” and the presets panel" }
     },
-    open: "https://grayekk.github.io/owngif/",
-    repo: "https://github.com/Grayekk/owngif",
-    slug: "owngif",
+    open: "https://grayekk.github.io/loopkit/",
+    repo: "https://github.com/Grayekk/loopkit",
+    slug: "loopkit",
+    formerly: "OwnGIF",
     // Kolory z logo: różowy gradient (#ff8cc6 → #ff4fa3 → #df1f7c), ciemne wino #2a0716 na przyciskach
     theme: {
       "--bg": "#120d10", "--bg2": "#181115", "--card": "#1f171b", "--line": "#3a2d34",
@@ -701,9 +704,9 @@ window.PROJECTS = [
         title: { pl: "Tak to wygląda", en: "How it looks" },
         sub: { pl: "Po lewej podgląd na żywo, po prawej zakładki: Efekty, Tekst, Kadr i tło, Rozmiar i Zapis.", en: "A live preview on the left, and tabs on the right: Effects, Text, Frame & background, Size and Save." },
         items: [
-          { src: { pl: "img/owngif/presets-pl.png", en: "img/owngif/presets-en.png" }, alt: { pl: "Panel Efekty z gotowymi zestawami w grupach Emotki i Ruch", en: "The Effects panel with presets grouped into Emotes and Motion" }, t: { pl: "Gotowe zestawy", en: "Presets" }, d: { pl: "39 zestawów jednym kliknięciem, do tego „Losuj”", en: "39 presets in one click, plus “Random”" } },
-          { src: { pl: "img/owngif/text-pl.png", en: "img/owngif/text-en.png" }, alt: { pl: "Zakładka Tekst: napis u góry i na dole, czcionka i obrys", en: "The Text tab: top and bottom caption, font and outline" }, t: { pl: "Napisy", en: "Captions" }, d: { pl: "jak w memach, 3 czcionki i animacja napisu", en: "meme style, 3 fonts and animated text" } },
-          { src: { pl: "img/owngif/chat-pl.png", en: "img/owngif/chat-en.png" }, alt: { pl: "Szew pętli i emotka w czacie w rozmiarach 22, 48 i 128 px na ciemnym i jasnym tle", en: "The loop seam and the emote in a chat at 22, 48 and 128 px on dark and light backgrounds" }, t: { pl: "Jak w czacie", en: "As in a chat" }, d: { pl: "płynna pętla i emotka w prawdziwym rozmiarze", en: "a seamless loop and the emote at real size" } }
+          { src: { pl: "img/loopkit/presets-pl.png", en: "img/loopkit/presets-en.png" }, alt: { pl: "Panel Efekty z gotowymi zestawami w grupach Emotki i Ruch", en: "The Effects panel with presets grouped into Emotes and Motion" }, t: { pl: "Gotowe zestawy", en: "Presets" }, d: { pl: "39 zestawów jednym kliknięciem, do tego „Losuj”", en: "39 presets in one click, plus “Random”" } },
+          { src: { pl: "img/loopkit/text-pl.png", en: "img/loopkit/text-en.png" }, alt: { pl: "Zakładka Tekst: napis u góry i na dole, czcionka i obrys", en: "The Text tab: top and bottom caption, font and outline" }, t: { pl: "Napisy", en: "Captions" }, d: { pl: "jak w memach, 3 czcionki i animacja napisu", en: "meme style, 3 fonts and animated text" } },
+          { src: { pl: "img/loopkit/chat-pl.png", en: "img/loopkit/chat-en.png" }, alt: { pl: "Szew pętli i emotka w czacie w rozmiarach 22, 48 i 128 px na ciemnym i jasnym tle", en: "The loop seam and the emote in a chat at 22, 48 and 128 px on dark and light backgrounds" }, t: { pl: "Jak w czacie", en: "As in a chat" }, d: { pl: "płynna pętla i emotka w prawdziwym rozmiarze", en: "a seamless loop and the emote at real size" } }
         ]
       },
       features: {
@@ -740,8 +743,8 @@ window.PROJECTS = [
       },
       spotlight: {
         title: { pl: "Za ciężki? Dopasuj do limitu", en: "Too big? Fit to limit" },
-        sub: { pl: "Discord przyjmie emotkę do 256 KB, Twitch do 1 MB. OwnGIF pokazuje wagę pliku na bieżąco i sam ją zmniejszy.", en: "Discord takes emotes up to 256 KB, Twitch up to 1 MB. OwnGIF shows the file size as you go and shrinks it for you." },
-        img: { src: { pl: "img/owngif/fit-pl.png", en: "img/owngif/fit-en.png" }, alt: { pl: "Profile, licznik wagi 255 KB z limitu 256 KB i lista zmian po dopasowaniu", en: "Profiles, a size counter at 255 KB of 256 KB and the list of changes after fitting" } },
+        sub: { pl: "Discord przyjmie emotkę do 256 KB, Twitch do 1 MB. LoopKit pokazuje wagę pliku na bieżąco i sam ją zmniejszy.", en: "Discord takes emotes up to 256 KB, Twitch up to 1 MB. LoopKit shows the file size as you go and shrinks it for you." },
+        img: { src: { pl: "img/loopkit/fit-pl.png", en: "img/loopkit/fit-en.png" }, alt: { pl: "Profile, licznik wagi 255 KB z limitu 256 KB i lista zmian po dopasowaniu", en: "Profiles, a size counter at 255 KB of 256 KB and the list of changes after fitting" } },
         points: [
           { pl: "**Licznik wagi** z paskiem i limitem wybranego profilu", en: "**Size counter** with a bar and the chosen profile’s limit" },
           { pl: "**Dopasuj do limitu** zmniejsza kolejno kolory, FPS, długość i rozmiar", en: "**Fit to limit** lowers colours, fps, length and size in turn" },
@@ -751,20 +754,20 @@ window.PROJECTS = [
       },
       install: {
         title: { pl: "Jak zacząć", en: "Getting started" },
-        sub: { pl: "Nic nie instalujesz. OwnGIF działa od razu w przeglądarce.", en: "Nothing to install. OwnGIF runs right in your browser." },
+        sub: { pl: "Nic nie instalujesz. LoopKit działa od razu w przeglądarce.", en: "Nothing to install. LoopKit runs right in your browser." },
         steps: [
-          { pl: "Kliknij **Otwórz OwnGIF**.", en: "Click **Open OwnGIF**." },
+          { pl: "Kliknij **Otwórz LoopKit**.", en: "Click **Open LoopKit**." },
           { pl: "Przeciągnij obrazek, wklej go Ctrl+V albo kliknij jeden z przykładów.", en: "Drag in an image, paste it with Ctrl+V or click one of the examples." },
           { pl: "Wybierz zestaw albo dodaj własne efekty, a w zakładce **Tekst** dopisz napis.", en: "Pick a preset or add your own effects, and add a caption in the **Text** tab." },
           { pl: "W zakładce **Rozmiar** wybierz profil, np. **Emotka Discord**.", en: "In the **Size** tab, pick a profile such as **Discord emote**." },
           { pl: "W zakładce **Zapis** kliknij **Pobierz GIF**.", en: "In the **Save** tab, click **Download GIF**." }
         ],
-        note: { pl: "**Sprawdź to sam:** otwórz OwnGIF, włącz tryb samolotowy i dalej twórz. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open OwnGIF, turn on airplane mode and keep creating. It works because nothing has to go over the internet." }
+        note: { pl: "**Sprawdź to sam:** otwórz LoopKit, włącz tryb samolotowy i dalej twórz. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open LoopKit, turn on airplane mode and keep creating. It works because nothing has to go over the internet." }
       },
       final: {
         title: { pl: "Twoja emotka w minutę", en: "Your emote in a minute" },
         sub: { pl: "Za darmo, bez znaku wodnego, konta i reklam.", en: "Free, with no watermark, account or ads." },
-        links: [{ href: "https://github.com/Grayekk/owngif/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+        links: [{ href: "https://github.com/Grayekk/loopkit/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
       },
       note: { pl: "Biblioteki: gifenc, mp4-muxer, webm-muxer i JSZip (MIT). Czcionki Anton, Bebas Neue i Inter (SIL OFL 1.1).", en: "Libraries: gifenc, mp4-muxer, webm-muxer and JSZip (MIT). Fonts: Anton, Bebas Neue and Inter (SIL OFL 1.1)." }
     }
@@ -861,6 +864,101 @@ window.PROJECTS = [
         links: [{ href: "https://github.com/Grayekk/pureaux/releases", t: { pl: "Wszystkie wersje", en: "All releases" } }]
       },
       note: { pl: "PureAux nie jest powiązany z Sony, Microsoft ani Nintendo. Nazwy produktów należą do ich właścicieli.", en: "PureAux is not affiliated with Sony, Microsoft or Nintendo. Product names belong to their respective owners." }
+    }
+  },
+  {
+    name: "PixTrim",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/pixtrim/icons/icon-192.png",
+    summary: {
+      pl: "Kompresja, zmiana rozmiaru i konwersja zdjęć (także HEIC→JPG) oraz usuwanie metadanych i lokalizacji GPS. Wszystko w przeglądarce, pliki nie opuszczają urządzenia.",
+      en: "Compress, resize and convert photos (including HEIC→JPG) and strip metadata and GPS location. Runs entirely in your browser; files never leave your device."
+    },
+    features: [
+      { pl: "HEIC z iPhone’a na JPG, a do tego PNG, WebP i AVIF", en: "iPhone HEIC to JPG, plus PNG, WebP and AVIF" },
+      { pl: "Kompresja z podglądem przed/po i tryb „Zmieść w X MB”", en: "Compression with a before/after preview and a “Fit into X MB” mode" },
+      { pl: "Zmiana rozmiaru z gotowymi presetami i usuwanie EXIF oraz GPS", en: "Resizing with presets, and EXIF and GPS removal" },
+      { pl: "Wiele zdjęć naraz, pobieranie w ZIP. Działa offline i na telefonie", en: "Many photos at once, ZIP download. Works offline and on your phone" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
+    shot: {
+      pl: "img/pixtrim/hero-pl.png", en: "img/pixtrim/hero-en.png", fit: "cover",
+      alt: { pl: "PixTrim: lista zdjęć z wagą przed i po, porównanie przed/po i ustawienia formatu", en: "PixTrim: a list of photos with sizes before and after, a before/after comparison and format settings" }
+    },
+    open: "https://grayekk.github.io/pixtrim/",
+    repo: "https://github.com/Grayekk/pixtrim",
+    slug: "pixtrim",
+    // Kolory z logo: turkusowy gradient (#3fe0bd → #0f9f86), ciemna zieleń #06231d na przyciskach
+    theme: {
+      "--bg": "#0b100f", "--bg2": "#0f1514", "--card": "#151c1a", "--line": "#26312e",
+      "--text": "#ecf4f2", "--muted": "#9fb2ad",
+      "--accent": "#2fd6b2", "--accent-rgb": "47,214,178", "--btn": "#1ec8a5", "--btn-hover": "#3fe0bd", "--on-btn": "#06231d",
+      "--glow2": "rgba(15,159,134,.12)", "--code": "#b8f3e5", "--em": "linear-gradient(100deg,#86f0d8,#3fe0bd 50%,#0f9f86)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · bez wysyłania zdjęć · działa offline", en: "Free · no uploads · works offline" },
+      headline: { pl: "Lżejsze zdjęcia, *bez Twojej lokalizacji*", en: "Lighter photos, *without your location*" },
+      lead: { pl: "Zamieniasz HEIC z iPhone’a na JPG, zmniejszasz wagę i rozmiar, a przy okazji usuwasz metadane z modelem telefonu i współrzędnymi GPS. Wszystko liczy Twoja przeglądarka, więc zdjęcia nie opuszczają urządzenia.", en: "Turn iPhone HEIC into JPG, shrink the file size and dimensions, and strip metadata with your phone model and GPS coordinates along the way. Your browser does all the work, so your photos never leave your device." },
+      meta: { pl: "HEIC → JPG, kompresja, rozmiar, EXIF · bez konta i limitów", en: "HEIC → JPG, compression, resize, EXIF · no account or limits" },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "To, po co zwykle wrzuca się zdjęcie do „kompresora online”, tylko bez wysyłania go komukolwiek.", en: "What you’d normally upload to an “online compressor” for, without sending the photo to anyone." },
+        items: [
+          { icon: "refresh", t: { pl: "Konwersja formatów", en: "Format conversion" }, d: { pl: "Na wejściu JPG, PNG, WebP, AVIF i HEIC, na wyjściu JPG, PNG, WebP i AVIF (jeśli przeglądarka go obsługuje).", en: "JPG, PNG, WebP, AVIF and HEIC in; JPG, PNG, WebP and AVIF out (when your browser supports it)." } },
+          { icon: "phone", t: "HEIC → JPG", d: { pl: "Zdjęcia z iPhone’a otwierasz bez dodatkowych programów. Dekoder ładuje się dopiero przy pierwszym pliku HEIC.", en: "Open iPhone photos with no extra software. The decoder loads only for the first HEIC file." } },
+          { icon: "speed", t: { pl: "Kompresja", en: "Compression" }, d: { pl: "Suwak jakości, waga przed i po oraz procent oszczędności dla każdego pliku.", en: "A quality slider, size before and after and the percentage saved for every file." } },
+          { icon: "theater", t: { pl: "Podgląd przed/po", en: "Before/after preview" }, d: { pl: "Przesuwana linia porównania, obsługiwana myszą, palcem i klawiaturą.", en: "A draggable comparison line that works with a mouse, finger or keyboard." } },
+          { icon: "filter", t: { pl: "Zmieść w X MB", en: "Fit into X MB" }, d: { pl: "Podajesz limit w MB lub KB, a PixTrim sam dobiera jakość i w razie potrzeby rozdzielczość.", en: "Set a limit in MB or KB and PixTrim picks the quality, and the resolution if needed." } },
+          { icon: "grid", t: { pl: "Zmiana rozmiaru", en: "Resize" }, d: { pl: "Piksele albo procent, kłódka proporcji i presety: Full HD, 1280, awatar 512×512, Instagram 1080.", en: "Pixels or percent, a proportion lock and presets: Full HD, 1280, avatar 512×512, Instagram 1080." } },
+          { icon: "map", t: { pl: "EXIF i GPS", en: "EXIF and GPS" }, d: { pl: "Przed zapisem widzisz aparat, datę i lokalizację GPS. Usuwanie metadanych jest domyślnie włączone.", en: "See the camera, date and GPS location before saving. Metadata removal is on by default." } },
+          { icon: "list", t: { pl: "Wiele plików", en: "Many files" }, d: { pl: "Ustawienia dla wszystkich zdjęć naraz, a każde może dostać własne.", en: "Settings for all photos at once, and any photo can get its own." } },
+          { icon: "save", t: { pl: "Eksport ZIP", en: "ZIP export" }, d: { pl: "Pojedynczy plik albo wszystkie naraz w `PixTrim.zip`, z oryginalnymi nazwami.", en: "A single file or all of them in `PixTrim.zip`, with the original names." } },
+          { icon: "lock", t: { pl: "Zdjęcia zostają u Ciebie", en: "Photos stay with you" }, d: { pl: "Strona łączy się tylko z własnymi plikami. Bez konta, ciasteczek, analityki i reklam.", en: "The page connects only to its own files. No account, cookies, analytics or ads." } },
+          { icon: "moon", t: { pl: "Offline i jak aplikacja", en: "Offline, like an app" }, d: { pl: "Po pierwszym wczytaniu działa bez internetu. Dodaj do ekranu głównego, żeby mieć własną ikonę.", en: "Works without internet after the first visit. Add it to your home screen for its own icon." } },
+          { icon: "globe", t: { pl: "Polski i angielski", en: "Polish and English" }, d: { pl: "Przełącznik PL / EN, wygodny także na telefonie.", en: "A PL / EN switch, comfortable on a phone too." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Obsługiwane formaty", en: "Supported formats" },
+        nav: { pl: "Formaty", en: "Formats" },
+        sub: { pl: "Możesz wrzucić kilka zdjęć naraz, w różnych formatach, przeciągając je, wybierając z dysku albo wklejając Ctrl+V.", en: "Drop several photos at once, in different formats, by dragging, picking from disk or pasting with Ctrl+V." },
+        items: [
+          { t: "JPG", d: { pl: "`.jpg` `.jpeg` na wejściu i wyjściu. Przezroczyste miejsca wypełnia wybrany kolor tła.", en: "`.jpg` `.jpeg` in and out. Transparent areas get the background colour you pick." } },
+          { t: "PNG", d: { pl: "`.png` z przezroczystością, na wejściu i wyjściu.", en: "`.png` with transparency, in and out." } },
+          { t: "WebP", d: { pl: "`.webp` na wejściu i wyjściu, zwykle lżejszy od JPG.", en: "`.webp` in and out, usually lighter than JPG." } },
+          { t: "AVIF", d: { pl: "`.avif` na wejściu, a na wyjściu tam, gdzie przeglądarka umie go zapisać.", en: "`.avif` in, and out wherever your browser can encode it." } },
+          { t: "HEIC / HEIF", d: { pl: "`.heic` `.heif` z iPhone’a, tylko na wejściu.", en: "`.heic` `.heif` from an iPhone, input only." } },
+          { t: "GIF", d: { pl: "`.gif` na wejściu, bierze pierwszą klatkę.", en: "`.gif` input, takes the first frame." } }
+        ],
+        note: { pl: "**Uczciwie:** z animowanego GIF-a PixTrim bierze tylko pierwszą klatkę, a HEIC zapisuje do innego formatu, nie z powrotem do HEIC.", en: "**Honestly:** PixTrim takes only the first frame of an animated GIF, and it saves HEIC to another format, not back to HEIC." }
+      },
+      spotlight: {
+        title: { pl: "Co zdradza Twoje zdjęcie?", en: "What does your photo give away?" },
+        sub: { pl: "Zdjęcie z telefonu często zawiera więcej niż obraz. PixTrim pokazuje te dane przed zapisem i domyślnie je usuwa.", en: "A phone photo often carries more than the picture. PixTrim shows that data before saving and removes it by default." },
+        points: [
+          { pl: "**Lokalizacja GPS:** współrzędne i link do mapy, otwierany dopiero po kliknięciu", en: "**GPS location:** coordinates and a map link that opens only when clicked" },
+          { pl: "**Aparat i obiektyw:** model telefonu lub aparatu", en: "**Camera and lens:** the phone or camera model" },
+          { pl: "**Data i oprogramowanie**, którym zrobiono lub edytowano zdjęcie", en: "**Date and software** used to take or edit the photo" },
+          { pl: "**Orientacja zostaje:** zdjęcie po usunięciu metadanych nie obraca się na bok", en: "**Orientation is kept:** the photo doesn’t turn sideways once the metadata is gone" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Nic nie instalujesz. PixTrim działa od razu w przeglądarce.", en: "Nothing to install. PixTrim runs right in your browser." },
+        steps: [
+          { pl: "Kliknij **Otwórz PixTrim**.", en: "Click **Open PixTrim**." },
+          { pl: "Przeciągnij zdjęcia, wklej je Ctrl+V albo kliknij **Wybierz zdjęcia**.", en: "Drag photos in, paste them with Ctrl+V or click **Choose photos**." },
+          { pl: "Wybierz format, jakość albo limit wagi i w razie potrzeby nowy rozmiar.", en: "Pick the format, quality or a size limit, and a new size if needed." },
+          { pl: "Sprawdź metadane i podgląd przed/po, a potem pobierz plik albo **wszystko w ZIP**.", en: "Check the metadata and the before/after preview, then download a file or **everything as a ZIP**." },
+          { pl: "Na telefonie wybierz **Dodaj do ekranu głównego** (Safari: Udostępnij, Chrome: menu ⋮).", en: "On your phone, choose **Add to Home Screen** (Safari: Share, Chrome: the ⋮ menu)." }
+        ],
+        note: { pl: "**Sprawdź to sam:** otwórz PixTrim, włącz tryb samolotowy i dalej kompresuj. Działa, bo nic nie musi iść przez internet.", en: "**Try it yourself:** open PixTrim, turn on airplane mode and keep compressing. It works because nothing has to go over the internet." }
+      },
+      final: {
+        title: { pl: "Twoje zdjęcia, Twoje urządzenie", en: "Your photos, your device" },
+        sub: { pl: "Za darmo, bez konta, limitów i reklam. Licencja MIT.", en: "Free, with no account, limits or ads. MIT licence." }
+      },
+      note: { pl: "Biblioteki: exifr i fflate (MIT) oraz libheif-js (LGPL-3.0).", en: "Libraries: exifr and fflate (MIT), and libheif-js (LGPL-3.0)." }
     }
   }
 ];

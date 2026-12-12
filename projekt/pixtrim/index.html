@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pl" data-title-pl="PixTrim · aplikacja w przeglądarce · Grayekk" data-title-en="PixTrim · web app · Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>PixTrim · aplikacja w przeglądarce · Grayekk</title>
+<meta name="description" content="Kompresja, zmiana rozmiaru i konwersja zdjęć (także HEIC→JPG) oraz usuwanie metadanych i lokalizacji GPS. Wszystko w przeglądarce, pliki nie opuszczają urządzenia.">
+<meta name="theme-color" content="#0b100f">
+<link rel="canonical" href="https://grayekk.github.io/projekt/pixtrim/">
+<link rel="icon" href="https://grayekk.github.io/pixtrim/icons/icon-192.png">
+<link rel="apple-touch-icon" href="https://grayekk.github.io/pixtrim/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/pixtrim/">
+<meta property="og:title" content="PixTrim · aplikacja w przeglądarce · Grayekk">
+<meta property="og:description" content="Kompresja, zmiana rozmiaru i konwersja zdjęć (także HEIC→JPG) oraz usuwanie metadanych i lokalizacji GPS. Wszystko w przeglądarce, pliki nie opuszczają urządzenia.">
+<meta property="og:image" content="https://grayekk.github.io/img/pixtrim/hero-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#0b100f;--bg2:#0f1514;--card:#151c1a;--line:#26312e;--text:#ecf4f2;--muted:#9fb2ad;--accent:#2fd6b2;--accent-rgb:47,214,178;--btn:#1ec8a5;--btn-hover:#3fe0bd;--on-btn:#06231d;--glow2:rgba(15,159,134,.12);--code:#b8f3e5;--em:linear-gradient(100deg,#86f0d8,#3fe0bd 50%,#0f9f86)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://grayekk.github.io/pixtrim/icons/icon-192.png" alt="" width="28" height="28">PixTrim</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#devices"><span data-l="pl">Formaty</span><span data-l="en">Formats</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/pixtrim">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://grayekk.github.io/pixtrim/icons/icon-192.png" alt="PixTrim" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowy · bez wysyłania zdjęć · działa offline</span><span data-l="en">Free · no uploads · works offline</span></span>
+        <h1><span data-l="pl">Lżejsze zdjęcia, <em>bez Twojej lokalizacji</em></span><span data-l="en">Lighter photos, <em>without your location</em></span></h1>
+        <p class="lead"><span data-l="pl">Zamieniasz HEIC z iPhone’a na JPG, zmniejszasz wagę i rozmiar, a przy okazji usuwasz metadane z modelem telefonu i współrzędnymi GPS. Wszystko liczy Twoja przeglądarka, więc zdjęcia nie opuszczają urządzenia.</span><span data-l="en">Turn iPhone HEIC into JPG, shrink the file size and dimensions, and strip metadata with your phone model and GPS coordinates along the way. Your browser does all the work, so your photos never leave your device.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://grayekk.github.io/pixtrim/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz PixTrim</span><span data-l="en">Open PixTrim</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/pixtrim"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/pixtrim"><span data-l="pl">Aktualizacja</span><span data-l="en">Updated</span><span class="dot" aria-hidden="true">·</span><time datetime=""></time><span><span aria-hidden="true">· </span><span data-l="pl">HEIC → JPG, kompresja, rozmiar, EXIF · bez konta i limitów</span><span data-l="en">HEIC → JPG, compression, resize, EXIF · no account or limits</span></span></div>
+      </div>
+      <div class="shot wide"><img data-l="pl" src="../../img/pixtrim/hero-pl.png" alt="PixTrim: lista zdjęć z wagą przed i po, porównanie przed/po i ustawienia formatu" width="1360" height="980" decoding="async"><img data-l="en" src="../../img/pixtrim/hero-en.png" alt="PixTrim: a list of photos with sizes before and after, a before/after comparison and format settings" width="1360" height="980" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">To, po co zwykle wrzuca się zdjęcie do „kompresora online”, tylko bez wysyłania go komukolwiek.</span><span data-l="en">What you’d normally upload to an “online compressor” for, without sending the photo to anyone.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
+          <h3><span data-l="pl">Konwersja formatów</span><span data-l="en">Format conversion</span></h3>
+          <p><span data-l="pl">Na wejściu JPG, PNG, WebP, AVIF i HEIC, na wyjściu JPG, PNG, WebP i AVIF (jeśli przeglądarka go obsługuje).</span><span data-l="en">JPG, PNG, WebP, AVIF and HEIC in; JPG, PNG, WebP and AVIF out (when your browser supports it).</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3>HEIC → JPG</h3>
+          <p><span data-l="pl">Zdjęcia z iPhone’a otwierasz bez dodatkowych programów. Dekoder ładuje się dopiero przy pierwszym pliku HEIC.</span><span data-l="en">Open iPhone photos with no extra software. The decoder loads only for the first HEIC file.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+          <h3><span data-l="pl">Kompresja</span><span data-l="en">Compression</span></h3>
+          <p><span data-l="pl">Suwak jakości, waga przed i po oraz procent oszczędności dla każdego pliku.</span><span data-l="en">A quality slider, size before and after and the percentage saved for every file.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20"/></svg></div>
+          <h3><span data-l="pl">Podgląd przed/po</span><span data-l="en">Before/after preview</span></h3>
+          <p><span data-l="pl">Przesuwana linia porównania, obsługiwana myszą, palcem i klawiaturą.</span><span data-l="en">A draggable comparison line that works with a mouse, finger or keyboard.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></div>
+          <h3><span data-l="pl">Zmieść w X MB</span><span data-l="en">Fit into X MB</span></h3>
+          <p><span data-l="pl">Podajesz limit w MB lub KB, a PixTrim sam dobiera jakość i w razie potrzeby rozdzielczość.</span><span data-l="en">Set a limit in MB or KB and PixTrim picks the quality, and the resolution if needed.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3><span data-l="pl">Zmiana rozmiaru</span><span data-l="en">Resize</span></h3>
+          <p><span data-l="pl">Piksele albo procent, kłódka proporcji i presety: Full HD, 1280, awatar 512×512, Instagram 1080.</span><span data-l="en">Pixels or percent, a proportion lock and presets: Full HD, 1280, avatar 512×512, Instagram 1080.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4-6 3v13l6-3 6 3 6-3V4l-6 3z"/><path d="M9 4v13M15 7v13"/></svg></div>
+          <h3><span data-l="pl">EXIF i GPS</span><span data-l="en">EXIF and GPS</span></h3>
+          <p><span data-l="pl">Przed zapisem widzisz aparat, datę i lokalizację GPS. Usuwanie metadanych jest domyślnie włączone.</span><span data-l="en">See the camera, date and GPS location before saving. Metadata removal is on by default.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/><circle cx="5" cy="18" r="1"/></svg></div>
+          <h3><span data-l="pl">Wiele plików</span><span data-l="en">Many files</span></h3>
+          <p><span data-l="pl">Ustawienia dla wszystkich zdjęć naraz, a każde może dostać własne.</span><span data-l="en">Settings for all photos at once, and any photo can get its own.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></div>
+          <h3><span data-l="pl">Eksport ZIP</span><span data-l="en">ZIP export</span></h3>
+          <p><span data-l="pl">Pojedynczy plik albo wszystkie naraz w <code>PixTrim.zip</code>, z oryginalnymi nazwami.</span><span data-l="en">A single file or all of them in <code>PixTrim.zip</code>, with the original names.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Zdjęcia zostają u Ciebie</span><span data-l="en">Photos stay with you</span></h3>
+          <p><span data-l="pl">Strona łączy się tylko z własnymi plikami. Bez konta, ciasteczek, analityki i reklam.</span><span data-l="en">The page connects only to its own files. No account, cookies, analytics or ads.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/></svg></div>
+          <h3><span data-l="pl">Offline i jak aplikacja</span><span data-l="en">Offline, like an app</span></h3>
+          <p><span data-l="pl">Po pierwszym wczytaniu działa bez internetu. Dodaj do ekranu głównego, żeby mieć własną ikonę.</span><span data-l="en">Works without internet after the first visit. Add it to your home screen for its own icon.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="pl">Polski i angielski</span><span data-l="en">Polish and English</span></h3>
+          <p><span data-l="pl">Przełącznik PL / EN, wygodny także na telefonie.</span><span data-l="en">A PL / EN switch, comfortable on a phone too.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="wrap">
+      <h2><span data-l="pl">Obsługiwane formaty</span><span data-l="en">Supported formats</span></h2>
+      <p class="sub"><span data-l="pl">Możesz wrzucić kilka zdjęć naraz, w różnych formatach, przeciągając je, wybierając z dysku albo wklejając Ctrl+V.</span><span data-l="en">Drop several photos at once, in different formats, by dragging, picking from disk or pasting with Ctrl+V.</span></p>
+      <div class="brands">
+        <div class="brand-card"><h3>JPG</h3>
+          <p><span data-l="pl"><code>.jpg</code> <code>.jpeg</code> na wejściu i wyjściu. Przezroczyste miejsca wypełnia wybrany kolor tła.</span><span data-l="en"><code>.jpg</code> <code>.jpeg</code> in and out. Transparent areas get the background colour you pick.</span></p></div>
+        <div class="brand-card"><h3>PNG</h3>
+          <p><span data-l="pl"><code>.png</code> z przezroczystością, na wejściu i wyjściu.</span><span data-l="en"><code>.png</code> with transparency, in and out.</span></p></div>
+        <div class="brand-card"><h3>WebP</h3>
+          <p><span data-l="pl"><code>.webp</code> na wejściu i wyjściu, zwykle lżejszy od JPG.</span><span data-l="en"><code>.webp</code> in and out, usually lighter than JPG.</span></p></div>
+        <div class="brand-card"><h3>AVIF</h3>
+          <p><span data-l="pl"><code>.avif</code> na wejściu, a na wyjściu tam, gdzie przeglądarka umie go zapisać.</span><span data-l="en"><code>.avif</code> in, and out wherever your browser can encode it.</span></p></div>
+        <div class="brand-card"><h3>HEIC / HEIF</h3>
+          <p><span data-l="pl"><code>.heic</code> <code>.heif</code> z iPhone’a, tylko na wejściu.</span><span data-l="en"><code>.heic</code> <code>.heif</code> from an iPhone, input only.</span></p></div>
+        <div class="brand-card"><h3>GIF</h3>
+          <p><span data-l="pl"><code>.gif</code> na wejściu, bierze pierwszą klatkę.</span><span data-l="en"><code>.gif</code> input, takes the first frame.</span></p></div>
+      </div>
+      <p class="note"><span data-l="pl"><strong>Uczciwie:</strong> z animowanego GIF-a PixTrim bierze tylko pierwszą klatkę, a HEIC zapisuje do innego formatu, nie z powrotem do HEIC.</span><span data-l="en"><strong>Honestly:</strong> PixTrim takes only the first frame of an animated GIF, and it saves HEIC to another format, not back to HEIC.</span></p>
+    </div>
+  </section>
+
+  <section id="more" class="alt">
+    <div class="wrap">
+      <div class="spot no-img">
+        
+        <div>
+          <h2><span data-l="pl">Co zdradza Twoje zdjęcie?</span><span data-l="en">What does your photo give away?</span></h2>
+      <p class="sub"><span data-l="pl">Zdjęcie z telefonu często zawiera więcej niż obraz. PixTrim pokazuje te dane przed zapisem i domyślnie je usuwa.</span><span data-l="en">A phone photo often carries more than the picture. PixTrim shows that data before saving and removes it by default.</span></p>
+          <ul><li><span><span data-l="pl"><strong>Lokalizacja GPS:</strong> współrzędne i link do mapy, otwierany dopiero po kliknięciu</span><span data-l="en"><strong>GPS location:</strong> coordinates and a map link that opens only when clicked</span></span></li><li><span><span data-l="pl"><strong>Aparat i obiektyw:</strong> model telefonu lub aparatu</span><span data-l="en"><strong>Camera and lens:</strong> the phone or camera model</span></span></li><li><span><span data-l="pl"><strong>Data i oprogramowanie</strong>, którym zrobiono lub edytowano zdjęcie</span><span data-l="en"><strong>Date and software</strong> used to take or edit the photo</span></span></li><li><span><span data-l="pl"><strong>Orientacja zostaje:</strong> zdjęcie po usunięciu metadanych nie obraca się na bok</span><span data-l="en"><strong>Orientation is kept:</strong> the photo doesn’t turn sideways once the metadata is gone</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></h2>
+      <p class="sub"><span data-l="pl">Nic nie instalujesz. PixTrim działa od razu w przeglądarce.</span><span data-l="en">Nothing to install. PixTrim runs right in your browser.</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Kliknij <strong>Otwórz PixTrim</strong>.</span><span data-l="en">Click <strong>Open PixTrim</strong>.</span></span></li><li><span><span data-l="pl">Przeciągnij zdjęcia, wklej je Ctrl+V albo kliknij <strong>Wybierz zdjęcia</strong>.</span><span data-l="en">Drag photos in, paste them with Ctrl+V or click <strong>Choose photos</strong>.</span></span></li><li><span><span data-l="pl">Wybierz format, jakość albo limit wagi i w razie potrzeby nowy rozmiar.</span><span data-l="en">Pick the format, quality or a size limit, and a new size if needed.</span></span></li><li><span><span data-l="pl">Sprawdź metadane i podgląd przed/po, a potem pobierz plik albo <strong>wszystko w ZIP</strong>.</span><span data-l="en">Check the metadata and the before/after preview, then download a file or <strong>everything as a ZIP</strong>.</span></span></li><li><span><span data-l="pl">Na telefonie wybierz <strong>Dodaj do ekranu głównego</strong> (Safari: Udostępnij, Chrome: menu ⋮).</span><span data-l="en">On your phone, choose <strong>Add to Home Screen</strong> (Safari: Share, Chrome: the ⋮ menu).</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Sprawdź to sam:</strong> otwórz PixTrim, włącz tryb samolotowy i dalej kompresuj. Działa, bo nic nie musi iść przez internet.</span><span data-l="en"><strong>Try it yourself:</strong> open PixTrim, turn on airplane mode and keep compressing. It works because nothing has to go over the internet.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt final">
+    <div class="wrap">
+      <h2><span data-l="pl">Twoje zdjęcia, Twoje urządzenie</span><span data-l="en">Your photos, your device</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez konta, limitów i reklam. Licencja MIT.</span><span data-l="en">Free, with no account, limits or ads. MIT licence.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://grayekk.github.io/pixtrim/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz PixTrim</span><span data-l="en">Open PixTrim</span></a>
+        
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/pixtrim/issues/new/choose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/permaqr/"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PermaQR</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pagedesk/"><img src="https://grayekk.github.io/pagedesk/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PageDesk</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/loopkit/"><img src="https://grayekk.github.io/loopkit/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>LoopKit</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pureaux/"><img src="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>PureAux</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">Biblioteki: exifr i fflate (MIT) oraz libheif-js (LGPL-3.0).</span><span data-l="en">Libraries: exifr and fflate (MIT), and libheif-js (LGPL-3.0).</span></span>
+  </div>
+</footer>
+</body>
+</html>

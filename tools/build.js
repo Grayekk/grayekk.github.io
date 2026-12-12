@@ -200,7 +200,7 @@ function page(p, i, all, ghSymbol) {
 
   // Wersja i data (odświeża je page.js), potem stały dopisek
   const when = i.date ? both(esc(month(i.date, 'pl')), esc(month(i.date, 'en'))) : '';
-  const metaLine = `<div class="meta"${slug ? ` data-repo="${esc(slug)}"` : ''}>${i.version ? `<span class="ver">${esc(i.version)}</span>` : both('Aktualizacja', 'Updated')}<span class="dot" aria-hidden="true">·</span><time datetime="${esc((i.date || '').slice(0, 10))}">${when}</time>${P.meta ? `<span><span aria-hidden="true">· </span>${tm(P.meta)}</span>` : ''}</div>`;
+  const metaLine = `<div class="meta"${slug ? ` data-repo="${esc(slug)}"` : ''}>${i.version ? `<span class="ver">${esc(i.version)}</span>` : both('Aktualizacja', 'Updated')}<span class="dot" aria-hidden="true">·</span><time datetime="${esc((i.date || '').slice(0, 10))}">${when}</time>${P.meta ? `<span><span aria-hidden="true">· </span>${tm(P.meta)}</span>` : ''}${p.formerly ? `<span><span aria-hidden="true">· </span>${both('Wcześniej: ' + esc(p.formerly), 'Formerly: ' + esc(p.formerly))}</span>` : ''}</div>`;
 
   let out = '';
   let alt = true; // sekcje na zmianę: ciemniejsze / jaśniejsze tło
@@ -252,7 +252,7 @@ function page(p, i, all, ghSymbol) {
       <div class="cta">
         ${primary}
         ${(P.final.links || []).map(l => `<a class="btn btn-ghost" href="${esc(l.href)}">${tm(l.t)}</a>`).join('\n        ')}
-        ${slug ? `<a class="btn btn-ghost" href="https://github.com/${esc(slug)}/issues/new">${icons.bulb}<span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>` : ''}
+        ${slug ? `<a class="btn btn-ghost" href="https://github.com/${esc(slug)}/issues/new/choose">${icons.bulb}<span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>` : ''}
       </div>`, 'final');
 
   // Inne aplikacje: podstrona, własna strona albo link do aplikacji
@@ -381,7 +381,7 @@ function replaceBlock(html, name, content) {
   html = replaceBlock(html, 'PROJECTS', list.map((p, k) => card(p, infos[k])).join(''));
   html = replaceBlock(html, 'COUNT', both(plCount(list.length), list.length + (list.length === 1 ? ' project' : ' projects')));
   html = replaceBlock(html, 'IDEAS', list.filter(p => repoSlug(p.repo)).map(p =>
-    `\n      <a class="btn btn-ghost" href="https://github.com/${esc(repoSlug(p.repo))}/issues/new">${icons.bulb}${esc(p.name)}</a>`).join(''));
+    `\n      <a class="btn btn-ghost" href="https://github.com/${esc(repoSlug(p.repo))}/issues/new/choose">${icons.bulb}${esc(p.name)}</a>`).join(''));
   const names = list.map(p => p.name);
   const joined = (and) => names.length > 1 ? names.slice(0, -1).join(', ') + ' ' + and + ' ' + names.at(-1) : names[0];
   html = html.replace(/(<meta name="description" content=")[^"]*(")/, `$1Darmowe i otwarte projekty Grayekk: ${esc(joined('i'))}.$2`)
