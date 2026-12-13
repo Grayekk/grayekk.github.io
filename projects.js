@@ -962,5 +962,100 @@ window.PROJECTS = [
       },
       note: { pl: "Biblioteki: exifr i fflate (MIT) oraz libheif-js (LGPL-3.0).", en: "Libraries: exifr and fflate (MIT), and libheif-js (LGPL-3.0)." }
     }
+  },
+  {
+    name: "WaveCut",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/wavecut/icons/icon-192.png",
+    summary: {
+      pl: "Edytor dźwięku: przycinanie, wyciszenia, wyrównanie głośności do -14 LUFS i dzwonki na Androida oraz iPhone’a. Wszystko w przeglądarce, nagrania nie opuszczają urządzenia.",
+      en: "An audio editor: trim, fade, match loudness to -14 LUFS and make ringtones for Android and iPhone. Runs entirely in your browser; recordings never leave your device."
+    },
+    features: [
+      { pl: "Otwiera MP3, WAV, M4A, OGG, FLAC i dźwięk z filmów MP4, WebM, MOV", en: "Opens MP3, WAV, M4A, OGG, FLAC and the sound from MP4, WebM, MOV videos" },
+      { pl: "Precyzyjne cięcie na wykresie fali, fade in i fade out", en: "Precise trimming on the waveform, fade in and fade out" },
+      { pl: "Normalizacja do -14 / -16 LUFS lub -1 dBFS z pomiarem przed i po", en: "Normalize to -14 / -16 LUFS or -1 dBFS with before/after measurements" },
+      { pl: "Dzwonek MP3 na Androida i M4R na iPhone’a, eksport MP3, WAV, M4A", en: "MP3 ringtone for Android and M4R for iPhone, export to MP3, WAV, M4A" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
+    shot: {
+      pl: "img/wavecut/hero.png", en: "img/wavecut/hero.png", fit: "cover",
+      alt: { pl: "WaveCut w ciemnym motywie: wykres fali z zaznaczeniem i wyciszeniami, pomiar LUFS przed i po", en: "WaveCut in dark mode: a waveform with a selection and fades, and LUFS measured before and after" }
+    },
+    open: "https://grayekk.github.io/wavecut/",
+    repo: "https://github.com/Grayekk/wavecut",
+    slug: "wavecut",
+    // Kolory z logo: niebieski gradient (#6fb0ff → #2463e6), granat #04142e na przyciskach
+    theme: {
+      "--bg": "#0a0d12", "--bg2": "#0e121a", "--card": "#141a24", "--line": "#252e3d",
+      "--text": "#eef2f8", "--muted": "#a3aebf",
+      "--accent": "#6fb0ff", "--accent-rgb": "111,176,255", "--btn": "#3d8bff", "--btn-hover": "#6fb0ff", "--on-btn": "#04142e",
+      "--glow2": "rgba(36,99,230,.14)", "--code": "#c8e0ff", "--em": "linear-gradient(100deg,#b5d6ff,#6fb0ff 50%,#2463e6)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · bez wysyłania plików · działa offline", en: "Free · no uploads · works offline" },
+      headline: { pl: "Przytnij dźwięk, *nie wysyłając go nikomu*", en: "Trim audio *without sending it anywhere*" },
+      lead: { pl: "Przytniesz piosenkę albo nagranie z dyktafonu, dodasz wyciszenie, wyrównasz głośność do standardu Spotify czy podcastu i zrobisz dzwonek na Androida albo iPhone’a. Wszystko liczy Twoja przeglądarka, więc plik nie opuszcza urządzenia.", en: "Trim a song or a voice memo, add fades, match the loudness of Spotify or podcasts and make a ringtone for Android or iPhone. Your browser does all the work, so your file never leaves your device." },
+      meta: { pl: "Cięcie, fade, LUFS, dzwonki · bez konta i reklam", en: "Trim, fade, LUFS, ringtones · no account or ads" },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "To, po co zwykle wrzuca się plik do „edytora online”, tylko bez wysyłania go komukolwiek.", en: "What you’d normally upload to an “online editor” for, without sending the file to anyone." },
+        items: [
+          { icon: "note", t: { pl: "Otwiera prawie wszystko", en: "Opens almost anything" }, d: { pl: "MP3, WAV, M4A/AAC, OGG, FLAC i dźwięk z filmów MP4, WebM i MOV, w oryginalnej częstotliwości. Godzinny plik otwiera się w kilka sekund.", en: "MP3, WAV, M4A/AAC, OGG, FLAC and the sound from MP4, WebM and MOV videos, at the original sample rate. A one-hour file opens in seconds." } },
+          { icon: "bar", t: { pl: "Wyraźny wykres fali", en: "A crisp waveform" }, d: { pl: "Przybliżanie kółkiem, dwoma palcami albo przyciskami aż do pojedynczych próbek, przewijanie i podziałka czasu.", en: "Zoom with the wheel, two fingers or buttons down to single samples, with scrolling and a time ruler." } },
+          { icon: "cursor", t: { pl: "Precyzyjne cięcie", en: "Precise trimming" }, d: { pl: "Uchwyty pod mysz, palec i rysik albo czas wpisany ręcznie, np. `1:05.250`. Wynik ma dokładnie zaznaczoną długość.", en: "Handles for mouse, finger and pen, or a typed time like `1:05.250`. The output has exactly the length you selected." } },
+          { icon: "refresh", t: { pl: "Odsłuch i pętla", en: "Preview and loop" }, d: { pl: "Odsłuchasz samo zaznaczenie, także w pętli. Zmiany wyciszeń i głośności słychać od razu.", en: "Play just the selection, also in a loop. Fade and gain changes are heard right away." } },
+          { icon: "speed", t: { pl: "Fade in i fade out", en: "Fade in and fade out" }, d: { pl: "Osobne suwaki od 0 do 10 s. Wyciszenia widać na wykresie fali.", en: "Separate 0–10 s sliders. Fades are drawn on the waveform." } },
+          { icon: "filter", t: { pl: "Głośność jak w Spotify", en: "Loudness like Spotify" }, d: { pl: "Normalizacja do -14 LUFS (Spotify, YouTube), -16 LUFS (podcast) albo szczytu -1 dBFS, z pomiarem przed i po.", en: "Normalize to -14 LUFS (Spotify, YouTube), -16 LUFS (podcast) or a -1 dBFS peak, with before/after measurements." } },
+          { icon: "bolt", t: { pl: "Wzmocnienie z limiterem", en: "Gain with a limiter" }, d: { pl: "Ręczne podgłośnienie lub ściszenie w dB. Limiter nie dopuści do przesterowania.", en: "Manual gain in dB. The limiter keeps it from clipping." } },
+          { icon: "bell", t: { pl: "Kreator dzwonka", en: "Ringtone maker" }, d: { pl: "MP3 na Androida i M4R na iPhone’a, z pilnowaniem limitu 40 s i krótką instrukcją wgrania.", en: "MP3 for Android and M4R for iPhone, with the 40 s limit enforced and short install steps." } },
+          { icon: "save", t: { pl: "Eksport", en: "Export" }, d: { pl: "MP3 (128 / 192 / 320 kbps), WAV (16-bit) albo M4A (AAC), z nazwą typu `piosenka_cut.mp3`.", en: "MP3 (128 / 192 / 320 kbps), WAV (16-bit) or M4A (AAC), named like `song_cut.mp3`." } },
+          { icon: "lock", t: { pl: "Nagrania zostają u Ciebie", en: "Recordings stay with you" }, d: { pl: "Strona nie łączy się z żadnym innym adresem, pilnuje tego CSP. Bez CDN, analityki, ciasteczek i reklam.", en: "The page connects to no other address, enforced by CSP. No CDN, analytics, cookies or ads." } },
+          { icon: "moon", t: { pl: "Offline i jak aplikacja", en: "Offline, like an app" }, d: { pl: "Po dodaniu do ekranu głównego działa w trybie samolotowym. Jasny i ciemny motyw.", en: "Add it to your home screen and it works in airplane mode. Light and dark theme." } },
+          { icon: "globe", t: { pl: "Polski i angielski", en: "Polish and English" }, d: { pl: "Przełącznik PL / EN i skróty klawiszowe do wszystkiego, co ważne.", en: "A PL / EN switch and keyboard shortcuts for everything that matters." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Skróty klawiszowe", en: "Keyboard shortcuts" },
+        nav: { pl: "Skróty", en: "Shortcuts" },
+        sub: { pl: "Na komputerze całą edycję zrobisz z klawiatury.", en: "On a computer you can do all the editing from the keyboard." },
+        items: [
+          { t: { pl: "Spacja", en: "Space" }, d: { pl: "Odtwórz albo pauza.", en: "Play or pause." } },
+          { t: "I / O", d: { pl: "Początek albo koniec zaznaczenia w miejscu kursora.", en: "Set the start or end of the selection at the cursor." } },
+          { t: "Enter", d: { pl: "Odsłuch samego zaznaczenia.", en: "Play just the selection." } },
+          { t: "L", d: { pl: "Włącz lub wyłącz pętlę.", en: "Toggle the loop." } },
+          { t: "← →", d: { pl: "Przesuń kursor, z Shift o 0,1 s.", en: "Move the cursor, by 0.1 s with Shift." } },
+          { t: "+ / − / 0", d: { pl: "Przybliż, oddal albo pokaż cały plik.", en: "Zoom in, zoom out or show the whole file." } }
+        ]
+      },
+      spotlight: {
+        title: { pl: "Dzwonek z ulubionego fragmentu", en: "A ringtone from your favourite part" },
+        sub: { pl: "Na telefonie uchwyty są większe, a falę przybliżasz dwoma palcami. Zaznaczasz refren i masz gotowy dzwonek.", en: "On a phone the handles are bigger and you zoom the waveform with two fingers. Select the chorus and your ringtone is ready." },
+        img: { src: "img/wavecut/phone.png", alt: { pl: "WaveCut na telefonie w ciemnym motywie: fala z uchwytami pod palec", en: "WaveCut on a phone in dark mode: a waveform with touch-friendly handles" } },
+        points: [
+          { pl: "**Android:** plik MP3, bez limitu długości", en: "**Android:** an MP3 file with no length limit" },
+          { pl: "**iPhone:** plik M4R (AAC). WaveCut pilnuje limitu 40 sekund i proponuje skrócenie zaznaczenia", en: "**iPhone:** an M4R (AAC) file. WaveCut enforces the 40-second limit and offers to shorten the selection" },
+          { pl: "**Krótkie wyciszenie na końcu** dodaje się samo", en: "**A short fade-out at the end** is added automatically" },
+          { pl: "**Instrukcja wgrania:** na Androidzie, a na iPhonie przez GarageBand albo Finder lub iTunes", en: "**Install steps:** for Android, and for iPhone via GarageBand or Finder/iTunes" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Nic nie instalujesz. WaveCut działa od razu w przeglądarce.", en: "Nothing to install. WaveCut runs right in your browser." },
+        steps: [
+          { pl: "Kliknij **Otwórz WaveCut**.", en: "Click **Open WaveCut**." },
+          { pl: "Przeciągnij plik audio albo film, albo wybierz go z dysku.", en: "Drag in an audio file or a video, or pick one from disk." },
+          { pl: "Ustaw uchwyty, dodaj wyciszenia i w razie potrzeby wyrównaj głośność.", en: "Set the handles, add fades and match the loudness if needed." },
+          { pl: "Zapisz MP3, WAV lub M4A albo przejdź do zakładki **Dzwonek**.", en: "Save as MP3, WAV or M4A, or switch to the **Ringtone** tab." },
+          { pl: "Na telefonie wybierz **Dodaj do ekranu głównego** (Safari: Udostępnij, Chrome: menu ⋮).", en: "On your phone, choose **Add to Home Screen** (Safari: Share, Chrome: the ⋮ menu)." }
+        ],
+        note: { pl: "**Uczciwie:** cały plik jest dekodowany do pamięci (godzina stereo to ok. 1,3 GB RAM-u). W Firefoksie, bez wbudowanego kodera AAC, WaveCut przy pierwszym zapisie M4A jednorazowo pobiera z tej samej strony FFmpeg (ok. 32 MB).", en: "**Honestly:** the whole file is decoded into memory (about 1.3 GB RAM for one hour of stereo). In Firefox, which lacks a built-in AAC encoder, WaveCut loads FFmpeg (~32 MB) once from the same site on the first M4A save." }
+      },
+      final: {
+        title: { pl: "Twój dźwięk, Twoje urządzenie", en: "Your audio, your device" },
+        sub: { pl: "Za darmo, bez konta i reklam. Licencja MIT.", en: "Free, with no account or ads. MIT licence." }
+      },
+      note: { pl: "Biblioteki: lamejs (LGPL-3.0), mp4-muxer (MIT) oraz ffmpeg.wasm (MIT / GPL-2.0-or-later).", en: "Libraries: lamejs (LGPL-3.0), mp4-muxer (MIT) and ffmpeg.wasm (MIT / GPL-2.0-or-later)." }
+    }
   }
 ];

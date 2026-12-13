@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pl" data-title-pl="WaveCut · aplikacja w przeglądarce · Grayekk" data-title-en="WaveCut · web app · Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>WaveCut · aplikacja w przeglądarce · Grayekk</title>
+<meta name="description" content="Edytor dźwięku: przycinanie, wyciszenia, wyrównanie głośności do -14 LUFS i dzwonki na Androida oraz iPhone’a. Wszystko w przeglądarce, nagrania nie opuszczają urządzenia.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="canonical" href="https://grayekk.github.io/projekt/wavecut/">
+<link rel="icon" href="https://grayekk.github.io/wavecut/icons/icon-192.png">
+<link rel="apple-touch-icon" href="https://grayekk.github.io/wavecut/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/wavecut/">
+<meta property="og:title" content="WaveCut · aplikacja w przeglądarce · Grayekk">
+<meta property="og:description" content="Edytor dźwięku: przycinanie, wyciszenia, wyrównanie głośności do -14 LUFS i dzwonki na Androida oraz iPhone’a. Wszystko w przeglądarce, nagrania nie opuszczają urządzenia.">
+<meta property="og:image" content="https://grayekk.github.io/img/wavecut/hero.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#0a0d12;--bg2:#0e121a;--card:#141a24;--line:#252e3d;--text:#eef2f8;--muted:#a3aebf;--accent:#6fb0ff;--accent-rgb:111,176,255;--btn:#3d8bff;--btn-hover:#6fb0ff;--on-btn:#04142e;--glow2:rgba(36,99,230,.14);--code:#c8e0ff;--em:linear-gradient(100deg,#b5d6ff,#6fb0ff 50%,#2463e6)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://grayekk.github.io/wavecut/icons/icon-192.png" alt="" width="28" height="28">WaveCut</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#devices"><span data-l="pl">Skróty</span><span data-l="en">Shortcuts</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/wavecut">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://grayekk.github.io/wavecut/icons/icon-192.png" alt="WaveCut" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowy · bez wysyłania plików · działa offline</span><span data-l="en">Free · no uploads · works offline</span></span>
+        <h1><span data-l="pl">Przytnij dźwięk, <em>nie wysyłając go nikomu</em></span><span data-l="en">Trim audio <em>without sending it anywhere</em></span></h1>
+        <p class="lead"><span data-l="pl">Przytniesz piosenkę albo nagranie z dyktafonu, dodasz wyciszenie, wyrównasz głośność do standardu Spotify czy podcastu i zrobisz dzwonek na Androida albo iPhone’a. Wszystko liczy Twoja przeglądarka, więc plik nie opuszcza urządzenia.</span><span data-l="en">Trim a song or a voice memo, add fades, match the loudness of Spotify or podcasts and make a ringtone for Android or iPhone. Your browser does all the work, so your file never leaves your device.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://grayekk.github.io/wavecut/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz WaveCut</span><span data-l="en">Open WaveCut</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/wavecut"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/wavecut"><span data-l="pl">Aktualizacja</span><span data-l="en">Updated</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-13"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">Cięcie, fade, LUFS, dzwonki · bez konta i reklam</span><span data-l="en">Trim, fade, LUFS, ringtones · no account or ads</span></span></div>
+      </div>
+      <div class="shot wide"><img src="../../img/wavecut/hero.png" alt="WaveCut w ciemnym motywie: wykres fali z zaznaczeniem i wyciszeniami, pomiar LUFS przed i po" width="1280" height="860" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">To, po co zwykle wrzuca się plik do „edytora online”, tylko bez wysyłania go komukolwiek.</span><span data-l="en">What you’d normally upload to an “online editor” for, without sending the file to anyone.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+          <h3><span data-l="pl">Otwiera prawie wszystko</span><span data-l="en">Opens almost anything</span></h3>
+          <p><span data-l="pl">MP3, WAV, M4A/AAC, OGG, FLAC i dźwięk z filmów MP4, WebM i MOV, w oryginalnej częstotliwości. Godzinny plik otwiera się w kilka sekund.</span><span data-l="en">MP3, WAV, M4A/AAC, OGG, FLAC and the sound from MP4, WebM and MOV videos, at the original sample rate. A one-hour file opens in seconds.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></div>
+          <h3><span data-l="pl">Wyraźny wykres fali</span><span data-l="en">A crisp waveform</span></h3>
+          <p><span data-l="pl">Przybliżanie kółkiem, dwoma palcami albo przyciskami aż do pojedynczych próbek, przewijanie i podziałka czasu.</span><span data-l="en">Zoom with the wheel, two fingers or buttons down to single samples, with scrolling and a time ruler.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 7 17 2.5-7.5L21 11z"/></svg></div>
+          <h3><span data-l="pl">Precyzyjne cięcie</span><span data-l="en">Precise trimming</span></h3>
+          <p><span data-l="pl">Uchwyty pod mysz, palec i rysik albo czas wpisany ręcznie, np. <code>1:05.250</code>. Wynik ma dokładnie zaznaczoną długość.</span><span data-l="en">Handles for mouse, finger and pen, or a typed time like <code>1:05.250</code>. The output has exactly the length you selected.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></div>
+          <h3><span data-l="pl">Odsłuch i pętla</span><span data-l="en">Preview and loop</span></h3>
+          <p><span data-l="pl">Odsłuchasz samo zaznaczenie, także w pętli. Zmiany wyciszeń i głośności słychać od razu.</span><span data-l="en">Play just the selection, also in a loop. Fade and gain changes are heard right away.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+          <h3><span data-l="pl">Fade in i fade out</span><span data-l="en">Fade in and fade out</span></h3>
+          <p><span data-l="pl">Osobne suwaki od 0 do 10 s. Wyciszenia widać na wykresie fali.</span><span data-l="en">Separate 0–10 s sliders. Fades are drawn on the waveform.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></div>
+          <h3><span data-l="pl">Głośność jak w Spotify</span><span data-l="en">Loudness like Spotify</span></h3>
+          <p><span data-l="pl">Normalizacja do -14 LUFS (Spotify, YouTube), -16 LUFS (podcast) albo szczytu -1 dBFS, z pomiarem przed i po.</span><span data-l="en">Normalize to -14 LUFS (Spotify, YouTube), -16 LUFS (podcast) or a -1 dBFS peak, with before/after measurements.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3><span data-l="pl">Wzmocnienie z limiterem</span><span data-l="en">Gain with a limiter</span></h3>
+          <p><span data-l="pl">Ręczne podgłośnienie lub ściszenie w dB. Limiter nie dopuści do przesterowania.</span><span data-l="en">Manual gain in dB. The limiter keeps it from clipping.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></div>
+          <h3><span data-l="pl">Kreator dzwonka</span><span data-l="en">Ringtone maker</span></h3>
+          <p><span data-l="pl">MP3 na Androida i M4R na iPhone’a, z pilnowaniem limitu 40 s i krótką instrukcją wgrania.</span><span data-l="en">MP3 for Android and M4R for iPhone, with the 40 s limit enforced and short install steps.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></div>
+          <h3><span data-l="pl">Eksport</span><span data-l="en">Export</span></h3>
+          <p><span data-l="pl">MP3 (128 / 192 / 320 kbps), WAV (16-bit) albo M4A (AAC), z nazwą typu <code>piosenka_cut.mp3</code>.</span><span data-l="en">MP3 (128 / 192 / 320 kbps), WAV (16-bit) or M4A (AAC), named like <code>song_cut.mp3</code>.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Nagrania zostają u Ciebie</span><span data-l="en">Recordings stay with you</span></h3>
+          <p><span data-l="pl">Strona nie łączy się z żadnym innym adresem, pilnuje tego CSP. Bez CDN, analityki, ciasteczek i reklam.</span><span data-l="en">The page connects to no other address, enforced by CSP. No CDN, analytics, cookies or ads.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/></svg></div>
+          <h3><span data-l="pl">Offline i jak aplikacja</span><span data-l="en">Offline, like an app</span></h3>
+          <p><span data-l="pl">Po dodaniu do ekranu głównego działa w trybie samolotowym. Jasny i ciemny motyw.</span><span data-l="en">Add it to your home screen and it works in airplane mode. Light and dark theme.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="pl">Polski i angielski</span><span data-l="en">Polish and English</span></h3>
+          <p><span data-l="pl">Przełącznik PL / EN i skróty klawiszowe do wszystkiego, co ważne.</span><span data-l="en">A PL / EN switch and keyboard shortcuts for everything that matters.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="wrap">
+      <h2><span data-l="pl">Skróty klawiszowe</span><span data-l="en">Keyboard shortcuts</span></h2>
+      <p class="sub"><span data-l="pl">Na komputerze całą edycję zrobisz z klawiatury.</span><span data-l="en">On a computer you can do all the editing from the keyboard.</span></p>
+      <div class="brands">
+        <div class="brand-card"><h3><span data-l="pl">Spacja</span><span data-l="en">Space</span></h3>
+          <p><span data-l="pl">Odtwórz albo pauza.</span><span data-l="en">Play or pause.</span></p></div>
+        <div class="brand-card"><h3>I / O</h3>
+          <p><span data-l="pl">Początek albo koniec zaznaczenia w miejscu kursora.</span><span data-l="en">Set the start or end of the selection at the cursor.</span></p></div>
+        <div class="brand-card"><h3>Enter</h3>
+          <p><span data-l="pl">Odsłuch samego zaznaczenia.</span><span data-l="en">Play just the selection.</span></p></div>
+        <div class="brand-card"><h3>L</h3>
+          <p><span data-l="pl">Włącz lub wyłącz pętlę.</span><span data-l="en">Toggle the loop.</span></p></div>
+        <div class="brand-card"><h3>← →</h3>
+          <p><span data-l="pl">Przesuń kursor, z Shift o 0,1 s.</span><span data-l="en">Move the cursor, by 0.1 s with Shift.</span></p></div>
+        <div class="brand-card"><h3>+ / − / 0</h3>
+          <p><span data-l="pl">Przybliż, oddal albo pokaż cały plik.</span><span data-l="en">Zoom in, zoom out or show the whole file.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more" class="alt">
+    <div class="wrap">
+      <div class="spot">
+        <div class="pic"><img src="../../img/wavecut/phone.png" alt="WaveCut na telefonie w ciemnym motywie: fala z uchwytami pod palec" width="780" height="1688" loading="lazy" decoding="async"></div>
+        <div>
+          <h2><span data-l="pl">Dzwonek z ulubionego fragmentu</span><span data-l="en">A ringtone from your favourite part</span></h2>
+      <p class="sub"><span data-l="pl">Na telefonie uchwyty są większe, a falę przybliżasz dwoma palcami. Zaznaczasz refren i masz gotowy dzwonek.</span><span data-l="en">On a phone the handles are bigger and you zoom the waveform with two fingers. Select the chorus and your ringtone is ready.</span></p>
+          <ul><li><span><span data-l="pl"><strong>Android:</strong> plik MP3, bez limitu długości</span><span data-l="en"><strong>Android:</strong> an MP3 file with no length limit</span></span></li><li><span><span data-l="pl"><strong>iPhone:</strong> plik M4R (AAC). WaveCut pilnuje limitu 40 sekund i proponuje skrócenie zaznaczenia</span><span data-l="en"><strong>iPhone:</strong> an M4R (AAC) file. WaveCut enforces the 40-second limit and offers to shorten the selection</span></span></li><li><span><span data-l="pl"><strong>Krótkie wyciszenie na końcu</strong> dodaje się samo</span><span data-l="en"><strong>A short fade-out at the end</strong> is added automatically</span></span></li><li><span><span data-l="pl"><strong>Instrukcja wgrania:</strong> na Androidzie, a na iPhonie przez GarageBand albo Finder lub iTunes</span><span data-l="en"><strong>Install steps:</strong> for Android, and for iPhone via GarageBand or Finder/iTunes</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></h2>
+      <p class="sub"><span data-l="pl">Nic nie instalujesz. WaveCut działa od razu w przeglądarce.</span><span data-l="en">Nothing to install. WaveCut runs right in your browser.</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Kliknij <strong>Otwórz WaveCut</strong>.</span><span data-l="en">Click <strong>Open WaveCut</strong>.</span></span></li><li><span><span data-l="pl">Przeciągnij plik audio albo film, albo wybierz go z dysku.</span><span data-l="en">Drag in an audio file or a video, or pick one from disk.</span></span></li><li><span><span data-l="pl">Ustaw uchwyty, dodaj wyciszenia i w razie potrzeby wyrównaj głośność.</span><span data-l="en">Set the handles, add fades and match the loudness if needed.</span></span></li><li><span><span data-l="pl">Zapisz MP3, WAV lub M4A albo przejdź do zakładki <strong>Dzwonek</strong>.</span><span data-l="en">Save as MP3, WAV or M4A, or switch to the <strong>Ringtone</strong> tab.</span></span></li><li><span><span data-l="pl">Na telefonie wybierz <strong>Dodaj do ekranu głównego</strong> (Safari: Udostępnij, Chrome: menu ⋮).</span><span data-l="en">On your phone, choose <strong>Add to Home Screen</strong> (Safari: Share, Chrome: the ⋮ menu).</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Uczciwie:</strong> cały plik jest dekodowany do pamięci (godzina stereo to ok. 1,3 GB RAM-u). W Firefoksie, bez wbudowanego kodera AAC, WaveCut przy pierwszym zapisie M4A jednorazowo pobiera z tej samej strony FFmpeg (ok. 32 MB).</span><span data-l="en"><strong>Honestly:</strong> the whole file is decoded into memory (about 1.3 GB RAM for one hour of stereo). In Firefox, which lacks a built-in AAC encoder, WaveCut loads FFmpeg (~32 MB) once from the same site on the first M4A save.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt final">
+    <div class="wrap">
+      <h2><span data-l="pl">Twój dźwięk, Twoje urządzenie</span><span data-l="en">Your audio, your device</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez konta i reklam. Licencja MIT.</span><span data-l="en">Free, with no account or ads. MIT licence.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://grayekk.github.io/wavecut/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz WaveCut</span><span data-l="en">Open WaveCut</span></a>
+        
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/wavecut/issues/new/choose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/permaqr/"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PermaQR</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pagedesk/"><img src="https://grayekk.github.io/pagedesk/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PageDesk</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/loopkit/"><img src="https://grayekk.github.io/loopkit/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>LoopKit</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pureaux/"><img src="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>PureAux</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pixtrim/"><img src="https://grayekk.github.io/pixtrim/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PixTrim</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">Biblioteki: lamejs (LGPL-3.0), mp4-muxer (MIT) oraz ffmpeg.wasm (MIT / GPL-2.0-or-later).</span><span data-l="en">Libraries: lamejs (LGPL-3.0), mp4-muxer (MIT) and ffmpeg.wasm (MIT / GPL-2.0-or-later).</span></span>
+  </div>
+</footer>
+</body>
+</html>
