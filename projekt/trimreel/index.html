@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pl" data-title-pl="TrimReel · aplikacja w przeglądarce · Grayekk" data-title-en="TrimReel · web app · Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>TrimReel · aplikacja w przeglądarce · Grayekk</title>
+<meta name="description" content="Przycinanie i kompresja wideo, żeby klip zmieścił się w limicie Discorda (10 MB), WhatsAppa czy e-maila. Wszystko w przeglądarce, film nie opuszcza urządzenia.">
+<meta name="theme-color" content="#0c0b09">
+<link rel="canonical" href="https://grayekk.github.io/projekt/trimreel/">
+<link rel="icon" href="https://grayekk.github.io/trimreel/icons/icon-192.png">
+<link rel="apple-touch-icon" href="https://grayekk.github.io/trimreel/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/trimreel/">
+<meta property="og:title" content="TrimReel · aplikacja w przeglądarce · Grayekk">
+<meta property="og:description" content="Przycinanie i kompresja wideo, żeby klip zmieścił się w limicie Discorda (10 MB), WhatsAppa czy e-maila. Wszystko w przeglądarce, film nie opuszcza urządzenia.">
+<meta property="og:image" content="https://grayekk.github.io/img/trimreel/hero.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#0c0b09;--bg2:#12100c;--card:#1a1712;--line:#2e2a22;--text:#f6f2ea;--muted:#b3ab9c;--accent:#ffc53d;--accent-rgb:255,197,61;--btn:#ffb41f;--btn-hover:#ffd76a;--on-btn:#2a1700;--glow2:rgba(242,145,0,.14);--code:#ffe2a3;--em:linear-gradient(100deg,#ffe7a6,#ffc53d 50%,#f29100)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://grayekk.github.io/trimreel/icons/icon-192.png" alt="" width="28" height="28">TrimReel</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a class="hide-s" href="#devices"><span data-l="pl">Skróty</span><span data-l="en">Shortcuts</span></a>
+      <a class="hide-s" href="#install"><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/trimreel">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://grayekk.github.io/trimreel/icons/icon-192.png" alt="TrimReel" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowy · bez wysyłania plików · działa offline</span><span data-l="en">Free · no uploads · works offline</span></span>
+        <h1><span data-l="pl">Zmieść klip w limicie, <em>nie wysyłając go nikomu</em></span><span data-l="en">Fit your clip under the limit <em>without uploading it</em></span></h1>
+        <p class="lead"><span data-l="pl">Przytniesz nagranie z gry albo z telefonu i zmieścisz je w 10 MB na Discordzie, w WhatsAppie czy w mailu. TrimReel sam dobierze jakość, a całą pracę wykona Twoja przeglądarka, więc film nie opuszcza urządzenia.</span><span data-l="en">Trim a gameplay clip or a phone video and fit it into 10 MB for Discord, WhatsApp or email. TrimReel picks the quality itself and your browser does all the work, so the video never leaves your device.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://grayekk.github.io/trimreel/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz TrimReel</span><span data-l="en">Open TrimReel</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/trimreel"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/trimreel"><span data-l="pl">Aktualizacja</span><span data-l="en">Updated</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-13"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">Discord, WhatsApp, e-mail · bez konta i reklam</span><span data-l="en">Discord, WhatsApp, email · no account or ads</span></span></div>
+      </div>
+      <div class="shot wide"><img src="../../img/trimreel/hero.png" alt="TrimReel w ciemnym motywie: podgląd filmu, oś czasu z miniaturami i uchwytami, plan „Zmieść w limicie” dla Discorda 10 MB" width="1280" height="860" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">To, po co zwykle wrzuca się film do „kompresora online”, tylko bez wysyłania go komukolwiek.</span><span data-l="en">What you’d normally upload to an “online compressor” for, without sending the video to anyone.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+          <h3><span data-l="pl">Zmieść w limicie</span><span data-l="en">Fit the limit</span></h3>
+          <p><span data-l="pl">Discord 10 MB, Nitro Basic 50 MB, Nitro 500 MB, WhatsApp 16 MB, e-mail 25 MB albo własna wartość. Bitrate liczy się z długości zaznaczenia.</span><span data-l="en">Discord 10 MB, Nitro Basic 50 MB, Nitro 500 MB, WhatsApp 16 MB, email 25 MB or your own value. The bitrate comes from the clip length.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/><circle cx="5" cy="18" r="1"/></svg></div>
+          <h3><span data-l="pl">Mówi, co wybrał i dlaczego</span><span data-l="en">Explains its choices</span></h3>
+          <p><span data-l="pl">Gdy danych na piksel jest za mało, obniża rozdzielczość (1080p → 720p → 480p) albo klatki (60 → 30) i pokazuje powód. Jeśli to nie wystarczy, proponuje „Skróć do ~X s”.</span><span data-l="en">When there are too few bits per pixel it lowers the resolution (1080p → 720p → 480p) or frame rate (60 → 30) and tells you why. If that’s not enough, it suggests “Shorten to ~X s”.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+          <h3><span data-l="pl">Sprawdza wagę po eksporcie</span><span data-l="en">Checks the real size</span></h3>
+          <p><span data-l="pl">Gdy plik wyjdzie za duży, koduje jeszcze raz z niższym bitrate (do 4 przejść). Plik ponad limit nigdy nie trafia do pobrania.</span><span data-l="en">If the file comes out too big, it re-encodes at a lower bitrate (up to 4 passes). A file over the limit is never offered for download.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3><span data-l="pl">Tylko przytnij</span><span data-l="en">Trim only</span></h3>
+          <p><span data-l="pl">Cięcie bez ponownego kodowania: ułamek sekundy i bez straty jakości. Początek przesuwa się do klatki kluczowej, a TrimReel z góry pokazuje, do której.</span><span data-l="en">A cut without re-encoding: a fraction of a second and no quality loss. The start snaps to a keyframe, and TrimReel shows which one beforehand.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 7 17 2.5-7.5L21 11z"/></svg></div>
+          <h3><span data-l="pl">Oś czasu z miniaturami</span><span data-l="en">A timeline with thumbnails</span></h3>
+          <p><span data-l="pl">Uchwyty pod mysz, palec i klawiaturę albo czas wpisany ręcznie, np. <code>1:05.250</code>. Przesuwanie o pojedynczą klatkę.</span><span data-l="en">Handles for mouse, finger and keyboard, or a typed time like <code>1:05.250</code>. Step one frame at a time.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.6"/></svg></div>
+          <h3><span data-l="pl">Szybko, sprzętowo</span><span data-l="en">Fast, hardware-accelerated</span></h3>
+          <p><span data-l="pl">Kodowanie przez WebCodecs w tle: minuta 1080p60 do 10 MB w ok. 5 sekund. Pasek postępu, pozostały czas i „Anuluj”.</span><span data-l="en">Encoding with WebCodecs in the background: a minute of 1080p60 down to 10 MB in about 5 seconds. A progress bar, time left and Cancel.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/></svg></div>
+          <h3><span data-l="pl">Dźwięk</span><span data-l="en">Sound</span></h3>
+          <p><span data-l="pl">Wyciszenie (bez ścieżki dźwiękowej) albo głośność 0–200%. Limiter nie dopuści do przesterowania.</span><span data-l="en">Mute (no audio track) or volume 0–200%. The limiter keeps it from clipping.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3><span data-l="pl">Zaawansowane</span><span data-l="en">Advanced</span></h3>
+          <p><span data-l="pl">Ręcznie wybrana rozdzielczość, liczba klatek, jakość albo własny bitrate obrazu i dźwięku.</span><span data-l="en">Pick the resolution, frame rate, quality or a custom video and audio bitrate yourself.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg></div>
+          <h3><span data-l="pl">MP4, które wszędzie działa</span><span data-l="en">MP4 that plays everywhere</span></h3>
+          <p><span data-l="pl">H.264 + AAC odtwarza się w podglądzie Discorda, na iPhonie i Androidzie. Pionowe filmy z telefonu zostają pionowe.</span><span data-l="en">H.264 + AAC plays in Discord’s preview, on iPhone and Android. Vertical phone videos stay vertical.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Filmy zostają u Ciebie</span><span data-l="en">Videos stay with you</span></h3>
+          <p><span data-l="pl">Strona nie łączy się z żadnym innym adresem, pilnuje tego CSP. Z pliku znikają metadane, np. lokalizacja GPS z telefonu.</span><span data-l="en">The page connects to no other address, enforced by CSP. Metadata such as phone GPS location is stripped from the file.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8"/></svg></div>
+          <h3><span data-l="pl">Offline i jak aplikacja</span><span data-l="en">Offline, like an app</span></h3>
+          <p><span data-l="pl">Po dodaniu do ekranu głównego działa bez internetu. Jasny i ciemny motyw.</span><span data-l="en">Add it to your home screen and it works without internet. Light and dark theme.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="pl">Polski i angielski</span><span data-l="en">Polish and English</span></h3>
+          <p><span data-l="pl">Przełącznik PL / EN i skróty klawiszowe do wszystkiego, co ważne.</span><span data-l="en">A PL / EN switch and keyboard shortcuts for everything that matters.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="wrap">
+      <h2><span data-l="pl">Skróty klawiszowe</span><span data-l="en">Keyboard shortcuts</span></h2>
+      <p class="sub"><span data-l="pl">Na komputerze przycinanie zrobisz z klawiatury.</span><span data-l="en">On a computer you can do the trimming from the keyboard.</span></p>
+      <div class="brands">
+        <div class="brand-card"><h3><span data-l="pl">Spacja</span><span data-l="en">Space</span></h3>
+          <p><span data-l="pl">Odtwórz albo pauza (w zaznaczeniu do jego końca).</span><span data-l="en">Play or pause (within the selection, to its end).</span></p></div>
+        <div class="brand-card"><h3>I / O</h3>
+          <p><span data-l="pl">Początek albo koniec zaznaczenia w miejscu kursora.</span><span data-l="en">Set the start or end of the selection at the cursor.</span></p></div>
+        <div class="brand-card"><h3>← →</h3>
+          <p><span data-l="pl">O jedną klatkę, z Shift o 1 s.</span><span data-l="en">One frame, or 1 s with Shift.</span></p></div>
+        <div class="brand-card"><h3>A</h3>
+          <p><span data-l="pl">Zaznacz cały film.</span><span data-l="en">Select the whole video.</span></p></div>
+        <div class="brand-card"><h3>Home / End</h3>
+          <p><span data-l="pl">Kursor na początek albo koniec zaznaczenia.</span><span data-l="en">Cursor to the start or end of the selection.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more" class="alt">
+    <div class="wrap">
+      <div class="spot">
+        <div class="pic"><img src="../../img/trimreel/phone.png" alt="TrimReel na telefonie w ciemnym motywie: pionowy film i oś czasu z uchwytami pod palec" width="780" height="1688" loading="lazy" decoding="async"></div>
+        <div>
+          <h2><span data-l="pl">Klip z telefonu prosto na Discorda</span><span data-l="en">From your phone straight to Discord</span></h2>
+      <p class="sub"><span data-l="pl">Na telefonie uchwyty mają 44 px i działają pod palcem. Pionowy film zostaje pionowy.</span><span data-l="en">On a phone the handles are 44 px and work under your finger. A vertical video stays vertical.</span></p>
+          <ul><li><span><span data-l="pl"><strong>MOV z iPhone’a (HEVC)</strong> otwiera się bez konwersji, tam gdzie system to obsługuje</span><span data-l="en"><strong>iPhone MOV (HEVC)</strong> opens without conversion where the system supports it</span></span></li><li><span><span data-l="pl"><strong>Lokalizacja GPS</strong> i inne metadane źródła znikają z pliku wynikowego</span><span data-l="en"><strong>GPS location</strong> and other source metadata are stripped from the output</span></span></li><li><span><span data-l="pl"><strong>Nazwa pliku</strong> to oryginał z dopiskiem <code>_discord</code> albo <code>_cut</code></span><span data-l="en"><strong>The file name</strong> is the original plus <code>_discord</code> or <code>_cut</code></span></span></li><li><span><span data-l="pl"><strong>Działa bez internetu</strong> po dodaniu do ekranu głównego</span><span data-l="en"><strong>Works offline</strong> once added to your home screen</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2><span data-l="pl">Jak zacząć</span><span data-l="en">Getting started</span></h2>
+      <p class="sub"><span data-l="pl">Nic nie instalujesz. TrimReel działa od razu w przeglądarce.</span><span data-l="en">Nothing to install. TrimReel runs right in your browser.</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Kliknij <strong>Otwórz TrimReel</strong>.</span><span data-l="en">Click <strong>Open TrimReel</strong>.</span></span></li><li><span><span data-l="pl">Przeciągnij film albo wybierz go z dysku.</span><span data-l="en">Drag in a video or pick one from disk.</span></span></li><li><span><span data-l="pl">Ustaw uchwyty początku i końca.</span><span data-l="en">Set the start and end handles.</span></span></li><li><span><span data-l="pl">Wybierz limit, np. <strong>Discord 10 MB</strong>, i kliknij przycisk eksportu.</span><span data-l="en">Pick a limit, e.g. <strong>Discord 10 MB</strong>, and click the export button.</span></span></li><li><span><span data-l="pl">Na telefonie wybierz <strong>Dodaj do ekranu głównego</strong> (Safari: Udostępnij, Chrome: menu ⋮).</span><span data-l="en">On your phone, choose <strong>Add to Home Screen</strong> (Safari: Share, Chrome: the ⋮ menu).</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Uczciwie:</strong> pliki powyżej ok. 2 GB mogą się nie przetworzyć (pamięć przeglądarki). Bez WebCodecs albo dla rzadkich kodeków (np. Xvid w MKV) TrimReel używa wolniejszego FFmpeg (ok. 32 MB, pobierany raz z tej samej strony). HDR zapisuje się jako SDR.</span><span data-l="en"><strong>Honestly:</strong> files over about 2 GB may fail (browser memory). Without WebCodecs, or for rare codecs (e.g. Xvid in MKV), TrimReel uses the slower FFmpeg (~32 MB, loaded once from the same site). HDR is saved as SDR.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt final">
+    <div class="wrap">
+      <h2><span data-l="pl">Twój film, Twoje urządzenie</span><span data-l="en">Your video, your device</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, bez konta i reklam. Licencja MIT.</span><span data-l="en">Free, with no account or ads. MIT licence.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://grayekk.github.io/trimreel/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="pl">Otwórz TrimReel</span><span data-l="en">Open TrimReel</span></a>
+        
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/trimreel/issues/new/choose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/permaqr/"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PermaQR</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pagedesk/"><img src="https://grayekk.github.io/pagedesk/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PageDesk</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/loopkit/"><img src="https://grayekk.github.io/loopkit/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>LoopKit</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pureaux/"><img src="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>PureAux</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pixtrim/"><img src="https://grayekk.github.io/pixtrim/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PixTrim</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wavecut/"><img src="https://grayekk.github.io/wavecut/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>WaveCut</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">Biblioteki: Mediabunny (MPL-2.0), @mediabunny/aac-encoder (MPL-2.0 / LGPL-2.1) oraz ffmpeg.wasm (MIT / GPL-2.0-or-later).</span><span data-l="en">Libraries: Mediabunny (MPL-2.0), @mediabunny/aac-encoder (MPL-2.0 / LGPL-2.1) and ffmpeg.wasm (MIT / GPL-2.0-or-later).</span></span>
+  </div>
+</footer>
+</body>
+</html>

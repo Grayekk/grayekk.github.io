@@ -1057,5 +1057,99 @@ window.PROJECTS = [
       },
       note: { pl: "Biblioteki: lamejs (LGPL-3.0), mp4-muxer (MIT) oraz ffmpeg.wasm (MIT / GPL-2.0-or-later).", en: "Libraries: lamejs (LGPL-3.0), mp4-muxer (MIT) and ffmpeg.wasm (MIT / GPL-2.0-or-later)." }
     }
+  },
+  {
+    name: "TrimReel",
+    kind: { pl: "Aplikacja w przeglądarce", en: "Web app" },
+    icon: "https://grayekk.github.io/trimreel/icons/icon-192.png",
+    summary: {
+      pl: "Przycinanie i kompresja wideo, żeby klip zmieścił się w limicie Discorda (10 MB), WhatsAppa czy e-maila. Wszystko w przeglądarce, film nie opuszcza urządzenia.",
+      en: "Trim and compress videos so a clip fits under the Discord (10 MB), WhatsApp or email limit. Runs entirely in your browser; your video never leaves your device."
+    },
+    features: [
+      { pl: "Presety Discord 10 / 50 / 500 MB, WhatsApp 16 MB, e-mail 25 MB albo własny limit", en: "Presets for Discord 10 / 50 / 500 MB, WhatsApp 16 MB, email 25 MB or a custom limit" },
+      { pl: "Sam dobiera rozdzielczość i klatki, sprawdza wagę po eksporcie", en: "Picks the resolution and frame rate itself, checks the size after export" },
+      { pl: "„Tylko przytnij” bez ponownego kodowania, w ułamek sekundy", en: "“Trim only” without re-encoding, in a fraction of a second" },
+      { pl: "Otwiera MP4, MOV, WebM i MKV, eksport MP4 (H.264 + AAC)", en: "Opens MP4, MOV, WebM and MKV, exports MP4 (H.264 + AAC)" }
+    ],
+    tags: [{ pl: "Przeglądarka", en: "Browser" }, { pl: "Telefon", en: "Mobile" }, "PL / EN", "MIT"],
+    shot: {
+      pl: "img/trimreel/hero.png", en: "img/trimreel/hero.png", fit: "cover",
+      alt: { pl: "TrimReel w ciemnym motywie: podgląd filmu, oś czasu z miniaturami i uchwytami, plan „Zmieść w limicie” dla Discorda 10 MB", en: "TrimReel in dark mode: a video preview, a timeline with thumbnails and handles, and a “Fit the limit” plan for Discord 10 MB" }
+    },
+    open: "https://grayekk.github.io/trimreel/",
+    repo: "https://github.com/Grayekk/trimreel",
+    slug: "trimreel",
+    // Kolory z logo: złoty gradient (#ffd76a → #f29100), brąz #2a1700 na przyciskach
+    theme: {
+      "--bg": "#0c0b09", "--bg2": "#12100c", "--card": "#1a1712", "--line": "#2e2a22",
+      "--text": "#f6f2ea", "--muted": "#b3ab9c",
+      "--accent": "#ffc53d", "--accent-rgb": "255,197,61", "--btn": "#ffb41f", "--btn-hover": "#ffd76a", "--on-btn": "#2a1700",
+      "--glow2": "rgba(242,145,0,.14)", "--code": "#ffe2a3", "--em": "linear-gradient(100deg,#ffe7a6,#ffc53d 50%,#f29100)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · bez wysyłania plików · działa offline", en: "Free · no uploads · works offline" },
+      headline: { pl: "Zmieść klip w limicie, *nie wysyłając go nikomu*", en: "Fit your clip under the limit *without uploading it*" },
+      lead: { pl: "Przytniesz nagranie z gry albo z telefonu i zmieścisz je w 10 MB na Discordzie, w WhatsAppie czy w mailu. TrimReel sam dobierze jakość, a całą pracę wykona Twoja przeglądarka, więc film nie opuszcza urządzenia.", en: "Trim a gameplay clip or a phone video and fit it into 10 MB for Discord, WhatsApp or email. TrimReel picks the quality itself and your browser does all the work, so the video never leaves your device." },
+      meta: { pl: "Discord, WhatsApp, e-mail · bez konta i reklam", en: "Discord, WhatsApp, email · no account or ads" },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "To, po co zwykle wrzuca się film do „kompresora online”, tylko bez wysyłania go komukolwiek.", en: "What you’d normally upload to an “online compressor” for, without sending the video to anyone." },
+        items: [
+          { icon: "trophy", t: { pl: "Zmieść w limicie", en: "Fit the limit" }, d: { pl: "Discord 10 MB, Nitro Basic 50 MB, Nitro 500 MB, WhatsApp 16 MB, e-mail 25 MB albo własna wartość. Bitrate liczy się z długości zaznaczenia.", en: "Discord 10 MB, Nitro Basic 50 MB, Nitro 500 MB, WhatsApp 16 MB, email 25 MB or your own value. The bitrate comes from the clip length." } },
+          { icon: "list", t: { pl: "Mówi, co wybrał i dlaczego", en: "Explains its choices" }, d: { pl: "Gdy danych na piksel jest za mało, obniża rozdzielczość (1080p → 720p → 480p) albo klatki (60 → 30) i pokazuje powód. Jeśli to nie wystarczy, proponuje „Skróć do ~X s”.", en: "When there are too few bits per pixel it lowers the resolution (1080p → 720p → 480p) or frame rate (60 → 30) and tells you why. If that’s not enough, it suggests “Shorten to ~X s”." } },
+          { icon: "check", t: { pl: "Sprawdza wagę po eksporcie", en: "Checks the real size" }, d: { pl: "Gdy plik wyjdzie za duży, koduje jeszcze raz z niższym bitrate (do 4 przejść). Plik ponad limit nigdy nie trafia do pobrania.", en: "If the file comes out too big, it re-encodes at a lower bitrate (up to 4 passes). A file over the limit is never offered for download." } },
+          { icon: "bolt", t: { pl: "Tylko przytnij", en: "Trim only" }, d: { pl: "Cięcie bez ponownego kodowania: ułamek sekundy i bez straty jakości. Początek przesuwa się do klatki kluczowej, a TrimReel z góry pokazuje, do której.", en: "A cut without re-encoding: a fraction of a second and no quality loss. The start snaps to a keyframe, and TrimReel shows which one beforehand." } },
+          { icon: "cursor", t: { pl: "Oś czasu z miniaturami", en: "A timeline with thumbnails" }, d: { pl: "Uchwyty pod mysz, palec i klawiaturę albo czas wpisany ręcznie, np. `1:05.250`. Przesuwanie o pojedynczą klatkę.", en: "Handles for mouse, finger and keyboard, or a typed time like `1:05.250`. Step one frame at a time." } },
+          { icon: "speed", t: { pl: "Szybko, sprzętowo", en: "Fast, hardware-accelerated" }, d: { pl: "Kodowanie przez WebCodecs w tle: minuta 1080p60 do 10 MB w ok. 5 sekund. Pasek postępu, pozostały czas i „Anuluj”.", en: "Encoding with WebCodecs in the background: a minute of 1080p60 down to 10 MB in about 5 seconds. A progress bar, time left and Cancel." } },
+          { icon: "bar", t: { pl: "Dźwięk", en: "Sound" }, d: { pl: "Wyciszenie (bez ścieżki dźwiękowej) albo głośność 0–200%. Limiter nie dopuści do przesterowania.", en: "Mute (no audio track) or volume 0–200%. The limiter keeps it from clipping." } },
+          { icon: "grid", t: { pl: "Zaawansowane", en: "Advanced" }, d: { pl: "Ręcznie wybrana rozdzielczość, liczba klatek, jakość albo własny bitrate obrazu i dźwięku.", en: "Pick the resolution, frame rate, quality or a custom video and audio bitrate yourself." } },
+          { icon: "save", t: { pl: "MP4, które wszędzie działa", en: "MP4 that plays everywhere" }, d: { pl: "H.264 + AAC odtwarza się w podglądzie Discorda, na iPhonie i Androidzie. Pionowe filmy z telefonu zostają pionowe.", en: "H.264 + AAC plays in Discord’s preview, on iPhone and Android. Vertical phone videos stay vertical." } },
+          { icon: "lock", t: { pl: "Filmy zostają u Ciebie", en: "Videos stay with you" }, d: { pl: "Strona nie łączy się z żadnym innym adresem, pilnuje tego CSP. Z pliku znikają metadane, np. lokalizacja GPS z telefonu.", en: "The page connects to no other address, enforced by CSP. Metadata such as phone GPS location is stripped from the file." } },
+          { icon: "moon", t: { pl: "Offline i jak aplikacja", en: "Offline, like an app" }, d: { pl: "Po dodaniu do ekranu głównego działa bez internetu. Jasny i ciemny motyw.", en: "Add it to your home screen and it works without internet. Light and dark theme." } },
+          { icon: "globe", t: { pl: "Polski i angielski", en: "Polish and English" }, d: { pl: "Przełącznik PL / EN i skróty klawiszowe do wszystkiego, co ważne.", en: "A PL / EN switch and keyboard shortcuts for everything that matters." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Skróty klawiszowe", en: "Keyboard shortcuts" },
+        nav: { pl: "Skróty", en: "Shortcuts" },
+        sub: { pl: "Na komputerze przycinanie zrobisz z klawiatury.", en: "On a computer you can do the trimming from the keyboard." },
+        items: [
+          { t: { pl: "Spacja", en: "Space" }, d: { pl: "Odtwórz albo pauza (w zaznaczeniu do jego końca).", en: "Play or pause (within the selection, to its end)." } },
+          { t: "I / O", d: { pl: "Początek albo koniec zaznaczenia w miejscu kursora.", en: "Set the start or end of the selection at the cursor." } },
+          { t: "← →", d: { pl: "O jedną klatkę, z Shift o 1 s.", en: "One frame, or 1 s with Shift." } },
+          { t: "A", d: { pl: "Zaznacz cały film.", en: "Select the whole video." } },
+          { t: "Home / End", d: { pl: "Kursor na początek albo koniec zaznaczenia.", en: "Cursor to the start or end of the selection." } }
+        ]
+      },
+      spotlight: {
+        title: { pl: "Klip z telefonu prosto na Discorda", en: "From your phone straight to Discord" },
+        sub: { pl: "Na telefonie uchwyty mają 44 px i działają pod palcem. Pionowy film zostaje pionowy.", en: "On a phone the handles are 44 px and work under your finger. A vertical video stays vertical." },
+        img: { src: "img/trimreel/phone.png", alt: { pl: "TrimReel na telefonie w ciemnym motywie: pionowy film i oś czasu z uchwytami pod palec", en: "TrimReel on a phone in dark mode: a vertical video and a timeline with touch-friendly handles" } },
+        points: [
+          { pl: "**MOV z iPhone’a (HEVC)** otwiera się bez konwersji, tam gdzie system to obsługuje", en: "**iPhone MOV (HEVC)** opens without conversion where the system supports it" },
+          { pl: "**Lokalizacja GPS** i inne metadane źródła znikają z pliku wynikowego", en: "**GPS location** and other source metadata are stripped from the output" },
+          { pl: "**Nazwa pliku** to oryginał z dopiskiem `_discord` albo `_cut`", en: "**The file name** is the original plus `_discord` or `_cut`" },
+          { pl: "**Działa bez internetu** po dodaniu do ekranu głównego", en: "**Works offline** once added to your home screen" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Nic nie instalujesz. TrimReel działa od razu w przeglądarce.", en: "Nothing to install. TrimReel runs right in your browser." },
+        steps: [
+          { pl: "Kliknij **Otwórz TrimReel**.", en: "Click **Open TrimReel**." },
+          { pl: "Przeciągnij film albo wybierz go z dysku.", en: "Drag in a video or pick one from disk." },
+          { pl: "Ustaw uchwyty początku i końca.", en: "Set the start and end handles." },
+          { pl: "Wybierz limit, np. **Discord 10 MB**, i kliknij przycisk eksportu.", en: "Pick a limit, e.g. **Discord 10 MB**, and click the export button." },
+          { pl: "Na telefonie wybierz **Dodaj do ekranu głównego** (Safari: Udostępnij, Chrome: menu ⋮).", en: "On your phone, choose **Add to Home Screen** (Safari: Share, Chrome: the ⋮ menu)." }
+        ],
+        note: { pl: "**Uczciwie:** pliki powyżej ok. 2 GB mogą się nie przetworzyć (pamięć przeglądarki). Bez WebCodecs albo dla rzadkich kodeków (np. Xvid w MKV) TrimReel używa wolniejszego FFmpeg (ok. 32 MB, pobierany raz z tej samej strony). HDR zapisuje się jako SDR.", en: "**Honestly:** files over about 2 GB may fail (browser memory). Without WebCodecs, or for rare codecs (e.g. Xvid in MKV), TrimReel uses the slower FFmpeg (~32 MB, loaded once from the same site). HDR is saved as SDR." }
+      },
+      final: {
+        title: { pl: "Twój film, Twoje urządzenie", en: "Your video, your device" },
+        sub: { pl: "Za darmo, bez konta i reklam. Licencja MIT.", en: "Free, with no account or ads. MIT licence." }
+      },
+      note: { pl: "Biblioteki: Mediabunny (MPL-2.0), @mediabunny/aac-encoder (MPL-2.0 / LGPL-2.1) oraz ffmpeg.wasm (MIT / GPL-2.0-or-later).", en: "Libraries: Mediabunny (MPL-2.0), @mediabunny/aac-encoder (MPL-2.0 / LGPL-2.1) and ffmpeg.wasm (MIT / GPL-2.0-or-later)." }
+    }
   }
 ];
