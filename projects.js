@@ -1151,5 +1151,81 @@ window.PROJECTS = [
       },
       note: { pl: "Biblioteki: Mediabunny (MPL-2.0), @mediabunny/aac-encoder (MPL-2.0 / LGPL-2.1) oraz ffmpeg.wasm (MIT / GPL-2.0-or-later).", en: "Libraries: Mediabunny (MPL-2.0), @mediabunny/aac-encoder (MPL-2.0 / LGPL-2.1) and ffmpeg.wasm (MIT / GPL-2.0-or-later)." }
     }
+  },
+  {
+    name: "Taskbar location per monitor",
+    kind: { pl: "Mod do Windhawka (Windows 11)", en: "Windhawk mod (Windows 11)" },
+    icon: "https://raw.githubusercontent.com/Grayekk/taskbar-location-per-monitor/main/docs/logo.svg",
+    summary: {
+      pl: "Pasek zadań z innej strony na każdym monitorze. Windows 11 ma jedno położenie dla wszystkich ekranów, a ten mod pozwala ustawić je osobno.",
+      en: "A different taskbar edge on each monitor. Windows 11 has one position for every display; this mod lets you set each one separately."
+    },
+    features: [
+      { pl: "Góra, dół, lewo albo prawo, osobno dla każdego monitora", en: "Top, bottom, left or right, separately for each monitor" },
+      { pl: "Monitor i położenie wybierasz z rozwijanych list", en: "Pick the monitor and the location from dropdown lists" },
+      { pl: "Identyfikacja monitorów: nazwa i położenie paska na każdym ekranie", en: "Identify monitors: shows the name and taskbar location on each screen" },
+      { pl: "Lekki: w nowym Windows 11 korzysta z wbudowanego położenia paska", en: "Lightweight: uses the built-in taskbar position on recent Windows 11 builds" }
+    ],
+    tags: ["Windows 11", "Windhawk", "PL / EN", "GPL-3.0"],
+    // Repo nie ma zrzutów ekranu, więc to ilustracja przykładu z README
+    shot: {
+      pl: "img/taskbar-location-per-monitor/monitors-pl.png", en: "img/taskbar-location-per-monitor/monitors-en.png", fit: "cover",
+      alt: { pl: "Ilustracja: cztery monitory, każdy z paskiem zadań z innej strony", en: "Illustration: four monitors, each with the taskbar on a different edge" }
+    },
+    repo: "https://github.com/Grayekk/taskbar-location-per-monitor",
+    download: "https://github.com/Grayekk/taskbar-location-per-monitor/releases/latest/download/taskbar-location-per-monitor.wh.cpp",
+    slug: "taskbar-location-per-monitor",
+    // Kolory z logo: błękitne ekrany (#35c3ff → #1a5fe0) na granatowym tle (#12305f → #081428)
+    theme: {
+      "--bg": "#081120", "--bg2": "#0b1729", "--card": "#101f37", "--line": "#1f3556",
+      "--text": "#eaf2ff", "--muted": "#9db0cc",
+      "--accent": "#35c3ff", "--accent-rgb": "53,195,255", "--btn": "#1a5fe0", "--btn-hover": "#2b70f0", "--on-btn": "#fff",
+      "--glow2": "rgba(26,95,224,.16)", "--code": "#c5e9ff", "--em": "linear-gradient(100deg,#5fd2ff,#35c3ff 45%,#4b86ff)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowy · open source · Windows 11", en: "Free · open source · Windows 11" },
+      headline: { pl: "Każdy monitor, *inny pasek zadań*", en: "Every monitor, *its own taskbar edge*" },
+      lead: { pl: "Windows 11 pozwala ustawić pasek zadań tylko w jednym miejscu, wspólnym dla wszystkich ekranów. Z tym modem każdy monitor może mieć pasek u góry, na dole, z lewej albo z prawej, niezależnie od pozostałych.", en: "Windows 11 lets you choose only one taskbar position, shared by every display. With this mod, each monitor can have its taskbar at the top, bottom, left or right, independently of the others." },
+      meta: { pl: "mod do programu Windhawk · x64", en: "a mod for Windhawk · x64" },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Jedna rzecz, której brakuje w ustawieniach Windowsa.", en: "The one thing missing from Windows settings." },
+        items: [
+          { icon: "grid", t: { pl: "Osobno dla każdego monitora", en: "Separate for each monitor" }, d: { pl: "Góra, dół, lewo albo prawo. Monitory spoza listy dostają położenie domyślne.", en: "Top, bottom, left or right. Monitors that aren’t listed use the default location." } },
+          { icon: "cursor", t: { pl: "Wszystko się wyklikuje", en: "Fully clickable setup" }, d: { pl: "Monitor i położenie wybierasz z rozwijanych list, bez wpisywania czegokolwiek.", en: "Pick the monitor and the location from dropdown lists, with nothing to type." } },
+          { icon: "widget", t: { pl: "Identyfikacja monitorów", en: "Identify monitors" }, d: { pl: "Na kilka sekund pokazuje na każdym ekranie jego nazwę i położenie paska.", en: "Briefly shows each screen’s name and taskbar location on it." } },
+          { icon: "bolt", t: { pl: "Lekki", en: "Lightweight" }, d: { pl: "W nowym Windows 11 korzysta z wbudowanego położenia paska i nie zmienia działania samego paska.", en: "On recent Windows 11 builds it uses the built-in taskbar position and leaves the taskbar’s own behavior alone." } },
+          { icon: "globe", t: { pl: "Polski i angielski", en: "Polish and English" }, d: { pl: "Opisy ustawień w obu językach, a napisy identyfikacji w wybranym.", en: "Bilingual setting descriptions, and identify labels in the language you choose." } },
+          { icon: "lock", t: { pl: "Otwarty kod", en: "Open source" }, d: { pl: "Cały mod to jeden plik, który sam wklejasz i kompilujesz w Windhawku. Licencja GPL-3.0.", en: "The whole mod is one file that you paste and compile in Windhawk yourself. GPL-3.0 license." } }
+        ]
+      },
+      spotlight: {
+        title: { pl: "Ustawienie w minutę", en: "Set up in a minute" },
+        sub: { pl: "Po instalacji otwórz zakładkę **Settings** moda w Windhawku.", en: "After installing, open the mod’s **Settings** tab in Windhawk." },
+        points: [
+          { pl: "**W Windowsie** włącz **Show my taskbar on all displays** (Settings → Personalization → Taskbar → Taskbar behaviors)", en: "**In Windows**, turn on **Show my taskbar on all displays** (Settings → Personalization → Taskbar → Taskbar behaviors)" },
+          { pl: "**Default location** to położenie paska na monitorach spoza listy", en: "**Default location** is used by every monitor that isn’t listed" },
+          { pl: "**Monitors → Add new item**: dodaj każdy monitor, który ma mieć pasek gdzie indziej", en: "**Monitors → Add new item**: add each monitor that should be different" },
+          { pl: "**Identify monitors** podpowie, który monitor to który. Numery `DISPLAYn` mogą się różnić od tych w ustawieniach ekranu", en: "**Identify monitors** tells you which is which. The `DISPLAYn` numbers may differ from those in Display settings" }
+        ]
+      },
+      install: {
+        title: { pl: "Instalacja", en: "Installation" },
+        sub: { pl: "Potrzebujesz Windows 11 (x64) i darmowego programu Windhawk.", en: "You need Windows 11 (x64) and the free Windhawk app." },
+        steps: [
+          { pl: "Zainstaluj **Windhawk** ze strony `windhawk.net`.", en: "Install **Windhawk** from `windhawk.net`." },
+          { pl: "Pobierz plik moda, otwórz go w Notatniku i skopiuj całą zawartość.", en: "Download the mod file, open it in Notepad and copy everything." },
+          { pl: "W Windhawku kliknij **Create a new mod**, usuń przykładowy kod, wklej skopiowany i kliknij **Compile Mod**.", en: "In Windhawk, click **Create a new mod**, replace the sample code with what you copied and click **Compile Mod**." },
+          { pl: "Jeśli używasz moda „Taskbar on top for Windows 11” albo jego przeróbki, wyłącz go, żeby się nie gryzły.", en: "If you use “Taskbar on top for Windows 11” or a fork of it, disable it so the two don’t conflict." }
+        ],
+        note: { pl: "**Warto wiedzieć:** lewa i prawa strona działają tylko w wersjach Windows 11 z wbudowaną opcją **Taskbar position**, w starszych taki pasek zostaje na dole. Po zmianie ustawień paski na pozostałych monitorach tworzą się od nowa, co trwa chwilę. Jeśli animacje, np. podgląd okien, idą w złą stronę, wyłącz **Animation effects** (Settings → Accessibility → Visual effects).", en: "**Good to know:** left and right only work on Windows 11 builds with the built-in **Taskbar position** setting; on older builds such a taskbar stays on the bottom. When settings change, the taskbars on the other monitors are recreated, which takes a moment. If animations such as thumbnail previews go the wrong way, turn off **Animation effects** (Settings → Accessibility → Visual effects)." }
+      },
+      final: {
+        title: { pl: "Ustaw paski po swojemu", en: "Put your taskbars where you want them" },
+        sub: { pl: "Za darmo, z otwartym kodem.", en: "Free and open source." },
+        links: [{ href: "https://windhawk.net/", t: { pl: "Pobierz Windhawk", en: "Get Windhawk" } }]
+      },
+      note: { pl: "Na podstawie moda „Taskbar on top for Windows 11” autorstwa m417z, twórcy Windhawka. Obrazek na górze to ilustracja. Projekt nie jest powiązany z Microsoftem.", en: "Based on “Taskbar on top for Windows 11” by m417z, the author of Windhawk. The picture at the top is an illustration. Not affiliated with Microsoft." }
+    }
   }
 ];

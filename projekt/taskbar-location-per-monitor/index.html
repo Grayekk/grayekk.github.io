@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl" data-title-pl="Taskbar location per monitor · mod do windhawka (windows 11) · Grayekk" data-title-en="Taskbar location per monitor · windhawk mod (windows 11) · Grayekk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Ten plik generuje: node tools/build.js (z projects.js). Nie edytuj go ręcznie. -->
+<title>Taskbar location per monitor · mod do windhawka (windows 11) · Grayekk</title>
+<meta name="description" content="Pasek zadań z innej strony na każdym monitorze. Windows 11 ma jedno położenie dla wszystkich ekranów, a ten mod pozwala ustawić je osobno.">
+<meta name="theme-color" content="#081120">
+<link rel="canonical" href="https://grayekk.github.io/projekt/taskbar-location-per-monitor/">
+<link rel="icon" href="https://raw.githubusercontent.com/Grayekk/taskbar-location-per-monitor/main/docs/logo.svg">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Grayekk/taskbar-location-per-monitor/main/docs/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grayekk">
+<meta property="og:url" content="https://grayekk.github.io/projekt/taskbar-location-per-monitor/">
+<meta property="og:title" content="Taskbar location per monitor · mod do windhawka (windows 11) · Grayekk">
+<meta property="og:description" content="Pasek zadań z innej strony na każdym monitorze. Windows 11 ma jedno położenie dla wszystkich ekranów, a ten mod pozwala ustawić je osobno.">
+<meta property="og:image" content="https://grayekk.github.io/img/taskbar-location-per-monitor/monitors-pl.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s !== 'pl' && s !== 'en') s = (navigator.languages || [navigator.language || '']).some(function (l) { return /^pl\b/i.test(l); }) ? 'pl' : 'en';
+    document.documentElement.lang = s;
+  })();
+</script>
+<link rel="stylesheet" href="../style.css?v=c76d0e51">
+<style>:root{--bg:#081120;--bg2:#0b1729;--card:#101f37;--line:#1f3556;--text:#eaf2ff;--muted:#9db0cc;--accent:#35c3ff;--accent-rgb:53,195,255;--btn:#1a5fe0;--btn-hover:#2b70f0;--on-btn:#fff;--glow2:rgba(26,95,224,.16);--code:#c5e9ff;--em:linear-gradient(100deg,#5fd2ff,#35c3ff 45%,#4b86ff)}</style>
+<script src="../page.js?v=5bce4500" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="https://raw.githubusercontent.com/Grayekk/taskbar-location-per-monitor/main/docs/logo.svg" alt="" width="28" height="28">Taskbar location per monitor</a>
+    <nav aria-label="Menu">
+      <a class="hide-s" href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      
+      <a class="hide-s" href="#install"><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></a>
+      <a class="hide-s" href="https://github.com/Grayekk/taskbar-location-per-monitor">GitHub</a>
+      <a class="apps" href="../../#projekty"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span><span data-l="pl">Inne aplikacje</span><span data-l="en">Other apps</span></span></a>
+      <span class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" lang="pl" aria-label="Polski">PL</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="https://raw.githubusercontent.com/Grayekk/taskbar-location-per-monitor/main/docs/logo.svg" alt="Taskbar location per monitor" width="84" height="84">
+        <span class="eyebrow"><b>●</b> <span data-l="pl">Darmowy · open source · Windows 11</span><span data-l="en">Free · open source · Windows 11</span></span>
+        <h1><span data-l="pl">Każdy monitor, <em>inny pasek zadań</em></span><span data-l="en">Every monitor, <em>its own taskbar edge</em></span></h1>
+        <p class="lead"><span data-l="pl">Windows 11 pozwala ustawić pasek zadań tylko w jednym miejscu, wspólnym dla wszystkich ekranów. Z tym modem każdy monitor może mieć pasek u góry, na dole, z lewej albo z prawej, niezależnie od pozostałych.</span><span data-l="en">Windows 11 lets you choose only one taskbar position, shared by every display. With this mod, each monitor can have its taskbar at the top, bottom, left or right, independently of the others.</span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/Grayekk/taskbar-location-per-monitor/releases/latest/download/taskbar-location-per-monitor.wh.cpp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz Taskbar location per monitor</span><span data-l="en">Download Taskbar location per monitor</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Grayekk/taskbar-location-per-monitor"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg><span data-l="pl">Kod źródłowy</span><span data-l="en">Source code</span></a>
+        </div>
+        <div class="meta" data-repo="Grayekk/taskbar-location-per-monitor"><span class="ver">v2.3</span><span class="dot" aria-hidden="true">·</span><time datetime="2026-12-15"><span data-l="pl">grudzień 2026</span><span data-l="en">December 2026</span></time><span><span aria-hidden="true">· </span><span data-l="pl">mod do programu Windhawk · x64</span><span data-l="en">a mod for Windhawk · x64</span></span></div>
+      </div>
+      <div class="shot wide"><img data-l="pl" src="../../img/taskbar-location-per-monitor/monitors-pl.png" alt="Ilustracja: cztery monitory, każdy z paskiem zadań z innej strony" width="1280" height="712" decoding="async"><img data-l="en" src="../../img/taskbar-location-per-monitor/monitors-en.png" alt="Illustration: four monitors, each with the taskbar on a different edge" width="1280" height="712" decoding="async"></div>
+    </div>
+  </div>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Co potrafi</span><span data-l="en">What it does</span></h2>
+      <p class="sub"><span data-l="pl">Jedna rzecz, której brakuje w ustawieniach Windowsa.</span><span data-l="en">The one thing missing from Windows settings.</span></p>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3><span data-l="pl">Osobno dla każdego monitora</span><span data-l="en">Separate for each monitor</span></h3>
+          <p><span data-l="pl">Góra, dół, lewo albo prawo. Monitory spoza listy dostają położenie domyślne.</span><span data-l="en">Top, bottom, left or right. Monitors that aren’t listed use the default location.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 7 17 2.5-7.5L21 11z"/></svg></div>
+          <h3><span data-l="pl">Wszystko się wyklikuje</span><span data-l="en">Fully clickable setup</span></h3>
+          <p><span data-l="pl">Monitor i położenie wybierasz z rozwijanych list, bez wpisywania czegokolwiek.</span><span data-l="en">Pick the monitor and the location from dropdown lists, with nothing to type.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 16h4"/></svg></div>
+          <h3><span data-l="pl">Identyfikacja monitorów</span><span data-l="en">Identify monitors</span></h3>
+          <p><span data-l="pl">Na kilka sekund pokazuje na każdym ekranie jego nazwę i położenie paska.</span><span data-l="en">Briefly shows each screen’s name and taskbar location on it.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3><span data-l="pl">Lekki</span><span data-l="en">Lightweight</span></h3>
+          <p><span data-l="pl">W nowym Windows 11 korzysta z wbudowanego położenia paska i nie zmienia działania samego paska.</span><span data-l="en">On recent Windows 11 builds it uses the built-in taskbar position and leaves the taskbar’s own behavior alone.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="pl">Polski i angielski</span><span data-l="en">Polish and English</span></h3>
+          <p><span data-l="pl">Opisy ustawień w obu językach, a napisy identyfikacji w wybranym.</span><span data-l="en">Bilingual setting descriptions, and identify labels in the language you choose.</span></p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3><span data-l="pl">Otwarty kod</span><span data-l="en">Open source</span></h3>
+          <p><span data-l="pl">Cały mod to jeden plik, który sam wklejasz i kompilujesz w Windhawku. Licencja GPL-3.0.</span><span data-l="en">The whole mod is one file that you paste and compile in Windhawk yourself. GPL-3.0 license.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap">
+      <div class="spot no-img">
+        
+        <div>
+          <h2><span data-l="pl">Ustawienie w minutę</span><span data-l="en">Set up in a minute</span></h2>
+      <p class="sub"><span data-l="pl">Po instalacji otwórz zakładkę <strong>Settings</strong> moda w Windhawku.</span><span data-l="en">After installing, open the mod’s <strong>Settings</strong> tab in Windhawk.</span></p>
+          <ul><li><span><span data-l="pl"><strong>W Windowsie</strong> włącz <strong>Show my taskbar on all displays</strong> (Settings → Personalization → Taskbar → Taskbar behaviors)</span><span data-l="en"><strong>In Windows</strong>, turn on <strong>Show my taskbar on all displays</strong> (Settings → Personalization → Taskbar → Taskbar behaviors)</span></span></li><li><span><span data-l="pl"><strong>Default location</strong> to położenie paska na monitorach spoza listy</span><span data-l="en"><strong>Default location</strong> is used by every monitor that isn’t listed</span></span></li><li><span><span data-l="pl"><strong>Monitors → Add new item</strong>: dodaj każdy monitor, który ma mieć pasek gdzie indziej</span><span data-l="en"><strong>Monitors → Add new item</strong>: add each monitor that should be different</span></span></li><li><span><span data-l="pl"><strong>Identify monitors</strong> podpowie, który monitor to który. Numery <code>DISPLAYn</code> mogą się różnić od tych w ustawieniach ekranu</span><span data-l="en"><strong>Identify monitors</strong> tells you which is which. The <code>DISPLAYn</code> numbers may differ from those in Display settings</span></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="alt">
+    <div class="wrap">
+      <h2><span data-l="pl">Instalacja</span><span data-l="en">Installation</span></h2>
+      <p class="sub"><span data-l="pl">Potrzebujesz Windows 11 (x64) i darmowego programu Windhawk.</span><span data-l="en">You need Windows 11 (x64) and the free Windhawk app.</span></p>
+      <div class="install">
+        
+        <ol class="steps"><li><span><span data-l="pl">Zainstaluj <strong>Windhawk</strong> ze strony <code>windhawk.net</code>.</span><span data-l="en">Install <strong>Windhawk</strong> from <code>windhawk.net</code>.</span></span></li><li><span><span data-l="pl">Pobierz plik moda, otwórz go w Notatniku i skopiuj całą zawartość.</span><span data-l="en">Download the mod file, open it in Notepad and copy everything.</span></span></li><li><span><span data-l="pl">W Windhawku kliknij <strong>Create a new mod</strong>, usuń przykładowy kod, wklej skopiowany i kliknij <strong>Compile Mod</strong>.</span><span data-l="en">In Windhawk, click <strong>Create a new mod</strong>, replace the sample code with what you copied and click <strong>Compile Mod</strong>.</span></span></li><li><span><span data-l="pl">Jeśli używasz moda „Taskbar on top for Windows 11” albo jego przeróbki, wyłącz go, żeby się nie gryzły.</span><span data-l="en">If you use “Taskbar on top for Windows 11” or a fork of it, disable it so the two don’t conflict.</span></span></li></ol>
+        <p class="callout"><span data-l="pl"><strong>Warto wiedzieć:</strong> lewa i prawa strona działają tylko w wersjach Windows 11 z wbudowaną opcją <strong>Taskbar position</strong>, w starszych taki pasek zostaje na dole. Po zmianie ustawień paski na pozostałych monitorach tworzą się od nowa, co trwa chwilę. Jeśli animacje, np. podgląd okien, idą w złą stronę, wyłącz <strong>Animation effects</strong> (Settings → Accessibility → Visual effects).</span><span data-l="en"><strong>Good to know:</strong> left and right only work on Windows 11 builds with the built-in <strong>Taskbar position</strong> setting; on older builds such a taskbar stays on the bottom. When settings change, the taskbars on the other monitors are recreated, which takes a moment. If animations such as thumbnail previews go the wrong way, turn off <strong>Animation effects</strong> (Settings → Accessibility → Visual effects).</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2><span data-l="pl">Ustaw paski po swojemu</span><span data-l="en">Put your taskbars where you want them</span></h2>
+      <p class="sub"><span data-l="pl">Za darmo, z otwartym kodem.</span><span data-l="en">Free and open source.</span></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Grayekk/taskbar-location-per-monitor/releases/latest/download/taskbar-location-per-monitor.wh.cpp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span data-l="pl">Pobierz Taskbar location per monitor</span><span data-l="en">Download Taskbar location per monitor</span></a>
+        <a class="btn btn-ghost" href="https://windhawk.net/"><span data-l="pl">Pobierz Windhawk</span><span data-l="en">Get Windhawk</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Grayekk/taskbar-location-per-monitor/issues/new/choose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3"/></svg><span data-l="pl">Zgłoś pomysł lub błąd</span><span data-l="en">Suggest an idea or report a bug</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps" class="alt">
+    <div class="wrap">
+      <div class="apps-head">
+        <h2><span data-l="pl">Inne moje aplikacje</span><span data-l="en">More of my apps</span></h2>
+        <a href="../../#projekty"><span data-l="pl">Wszystkie projekty →</span><span data-l="en">All projects →</span></a>
+      </div>
+      <p class="sub"><span data-l="pl">Też za darmo i z otwartym kodem.</span><span data-l="en">Also free and open source.</span></p>
+      <ul class="others">
+        <li><a href="../../projekt/tubecontrol/"><img src="https://raw.githubusercontent.com/Grayekk/tubecontrol/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>TubeControl</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wattwatch/"><img src="https://raw.githubusercontent.com/Grayekk/wattwatch/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>WattWatch</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/gta6-tracker/"><img src="https://grayekk.github.io/gta6-tracker/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>GTA VI Tracker</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/clearlink/"><img src="https://raw.githubusercontent.com/Grayekk/clearlink/main/icons/icon128.png" alt="" width="52" height="52" loading="lazy"><span><b>ClearLink</b><small><span data-l="pl">Wtyczka do przeglądarki</span><span data-l="en">Browser extension</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/permaqr/"><img src="https://grayekk.github.io/permaqr/logo-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PermaQR</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pagedesk/"><img src="https://grayekk.github.io/pagedesk/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PageDesk</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/loopkit/"><img src="https://grayekk.github.io/loopkit/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>LoopKit</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pureaux/"><img src="https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png" alt="" width="52" height="52" loading="lazy"><span><b>PureAux</b><small><span data-l="pl">Aplikacja na Windows</span><span data-l="en">Windows app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/pixtrim/"><img src="https://grayekk.github.io/pixtrim/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>PixTrim</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/wavecut/"><img src="https://grayekk.github.io/wavecut/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>WaveCut</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+        <li><a href="../../projekt/trimreel/"><img src="https://grayekk.github.io/trimreel/icons/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>TrimReel</b><small><span data-l="pl">Aplikacja w przeglądarce</span><span data-l="en">Web app</span></small></span><svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" aria-label="Zrzut ekranu / Screenshot"><form method="dialog"><button aria-label="Zamknij / Close">×</button></form><img alt=""></dialog>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <a href="https://github.com/Grayekk">Grayekk</a> · <a href="../../"><span data-l="pl">Wszystkie aplikacje</span><span data-l="en">All apps</span></a></span>
+    <span><span data-l="pl">Na podstawie moda „Taskbar on top for Windows 11” autorstwa m417z, twórcy Windhawka. Obrazek na górze to ilustracja. Projekt nie jest powiązany z Microsoftem.</span><span data-l="en">Based on “Taskbar on top for Windows 11” by m417z, the author of Windhawk. The picture at the top is an illustration. Not affiliated with Microsoft.</span></span>
+  </div>
+</footer>
+</body>
+</html>
