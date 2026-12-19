@@ -1227,5 +1227,99 @@ window.PROJECTS = [
       },
       note: { pl: "Na podstawie moda „Taskbar on top for Windows 11” autorstwa m417z, twórcy Windhawka. Obrazek na górze to ilustracja. Projekt nie jest powiązany z Microsoftem.", en: "Based on “Taskbar on top for Windows 11” by m417z, the author of Windhawk. The picture at the top is an illustration. Not affiliated with Microsoft." }
     }
+  },
+  {
+    name: "SiteTrim",
+    kind: { pl: "Wtyczka do przeglądarki", en: "Browser extension" },
+    icon: "https://raw.githubusercontent.com/Grayekk/sitetrim/main/icons/icon128.png",
+    summary: {
+      pl: "Odchudza Kicka i Twitcha: wyłącza zbędne animacje i efekty, które obciążają komputer. Animowane emotki zostają.",
+      en: "Slims down Kick and Twitch by turning off needless animations and effects that load your computer. Animated emotes stay."
+    },
+    features: [
+      { pl: "Wyłącza poświatę, rozmycia, animacje i przewijane rankingi", en: "Turns off the ambient glow, blur, animations and scrolling leaderboards" },
+      { pl: "Polecany stream na stronie głównej nie rusza sam", en: "The featured stream on the home page doesn’t autoplay" },
+      { pl: "Krótszy czat na Twitchu i ukrywanie zbędnych elementów", en: "A shorter Twitch chat and hiding the clutter" },
+      { pl: "Osobne ustawienia dla każdej strony, zmiany działają od razu", en: "Separate settings for each site, with changes applied instantly" }
+    ],
+    tags: ["Brave", "Chrome", "Edge", "PL / EN"],
+    shot: {
+      pl: "img/sitetrim/kick-pl.png", en: "img/sitetrim/kick-en.png", fit: "top",
+      alt: { pl: "Okienko SiteTrim z opcjami Kicka: 8 z 18 włączonych", en: "The SiteTrim popup with Kick options: 8 of 18 on" }
+    },
+    repo: "https://github.com/Grayekk/sitetrim",
+    download: "https://github.com/Grayekk/sitetrim/releases/latest",
+    slug: "sitetrim",
+    formerly: "Kick Optimizer",
+    // Kolory z logo (żółto-pomarańczowy gradient #ffd84d → #ffab1a) i okienka wtyczki (grafitowe tło)
+    theme: {
+      "--bg": "#0f0f11", "--bg2": "#151518", "--card": "#1b1b1f", "--line": "#2c2c33",
+      "--text": "#ececf1", "--muted": "#a1a1ad",
+      "--accent": "#ffc233", "--accent-rgb": "255,194,51", "--btn": "#ffab1a", "--btn-hover": "#ffbd47", "--on-btn": "#1b1b1f",
+      "--glow2": "rgba(255,171,26,.10)", "--code": "#ffe6ad", "--em": "linear-gradient(100deg,#ffd84d,#ffc233 50%,#ffab1a)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge", en: "Free · open source · Brave / Chrome / Edge" },
+      headline: { pl: "Kick i Twitch, *tylko lżejsze*", en: "Kick and Twitch, *only lighter*" },
+      lead: { pl: "SiteTrim wyłącza zbędne animacje i efekty, które obciążają komputer. Każda strona ma własne ustawienia na kliknięcie, a animowane emotki zostają.", en: "SiteTrim turns off needless animations and effects that load your computer. Each site has its own one-click settings, and animated emotes stay." },
+      meta: { pl: "Polski i angielski · Manifest V3 · nie zbiera danych", en: "Polish and English · Manifest V3 · collects no data" },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Okienko rozpoznaje stronę z bieżącej karty i pokazuje jej opcje. Zmiany działają od razu, bez odświeżania.", en: "The popup detects the site in the current tab and shows its options. Changes apply instantly, without reloading." },
+        items: [
+          { src: { pl: "img/sitetrim/kick-pl.png", en: "img/sitetrim/kick-en.png" }, alt: { pl: "Okienko z opcjami Kicka", en: "The popup with Kick options" }, t: "Kick", d: { pl: "18 opcji, 8 włączonych od razu", en: "18 options, 8 on from the start" } },
+          { src: { pl: "img/sitetrim/twitch-pl.png", en: "img/sitetrim/twitch-en.png" }, alt: { pl: "Okienko z opcjami Twitcha", en: "The popup with Twitch options" }, t: "Twitch", d: { pl: "14 opcji, 6 włączonych od razu", en: "14 options, 6 on from the start" } },
+          { src: { pl: "img/sitetrim/check-pl.png", en: "img/sitetrim/check-en.png" }, alt: { pl: "Przykład ostrzeżenia samokontroli o zmianie na stronie", en: "An example self-check warning about a site change" }, t: { pl: "Samokontrola", en: "Self-check" }, d: { pl: "przykład: strona się zmieniła i opcja może nie działać", en: "example: the site changed and an option may not work" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Najcięższe efekty wyłącza od razu po instalacji. Resztę włączasz, jeśli chcesz.", en: "The heaviest effects are off right after install. The rest is up to you." },
+        items: [
+          { icon: "bolt", t: { pl: "Bez poświaty i rozmyć", en: "No glow or blur" }, d: { pl: "Na Kicku znika poświata za odtwarzaczem i rozmyte „szkło” na panelach.", en: "On Kick, the glow behind the player and the blurred glass on panels are gone." } },
+          { icon: "pause", t: { pl: "Bez animacji", en: "No animations" }, d: { pl: "Menu reagują od razu, a hype train, konfetti i przewijane rankingi stoją.", en: "Menus react instantly, while the hype train, confetti and scrolling leaderboards stay still." } },
+          { icon: "live", t: { pl: "Cisza na głównej", en: "A quiet home page" }, d: { pl: "Polecany stream nie rusza sam. Możesz też usunąć całą karuzelę.", en: "The featured stream doesn’t autoplay. You can also remove the whole carousel." } },
+          { icon: "list", t: { pl: "Krótszy czat", en: "Shorter chat" }, d: { pl: "Na Twitchu zostaje 60 ostatnich wiadomości zamiast około 150.", en: "Twitch keeps the last 60 messages instead of about 150." } },
+          { icon: "theater", t: { pl: "Czysty film", en: "A clean video" }, d: { pl: "Bez nakładek streamera na Twitchu i z prostymi rogami odtwarzacza na Kicku.", en: "No streamer overlays on Twitch, and square player corners on Kick." } },
+          { icon: "eyeoff", t: { pl: "Ukrywanie elementów", en: "Hide elements" }, d: { pl: "Pasek boczny, licznik widzów, KICKs, Bits, Prime, prezenty i ranking.", en: "The sidebar, viewer count, KICKs, Bits, Prime, gifts and leaderboard." } },
+          { icon: "palette", t: { pl: "Zwykłe kolory nicków", en: "Plain name colors" }, d: { pl: "Wyłącza animowane „paints” z 7TV na Twitchu.", en: "Turns off animated 7TV paints on Twitch." } },
+          { icon: "ban", t: { pl: "Blokada analityki", en: "Analytics blocking" }, d: { pl: "Do włączenia: datazoom na Kicku, comScore i Amazon Ads na Twitchu.", en: "Optional: datazoom on Kick, comScore and Amazon Ads on Twitch." } },
+          { icon: "check", t: { pl: "Emotki zostają", en: "Emotes stay" }, d: { pl: "Animowane emotki dalej się ruszają. Film i suby działają jak zawsze.", en: "Animated emotes keep moving. Video and subs work as always." } },
+          { icon: "bell", t: { pl: "Samokontrola", en: "Self-check" }, d: { pl: "Gdy strona się zmieni i opcja może nie działać, na ikonie pojawia się „!”.", en: "When a site changes and an option may stop working, the icon shows “!”." } },
+          { icon: "refresh", t: { pl: "Sama się przeładuje", en: "Reloads itself" }, d: { pl: "NEW na ikonie, gdy wyjdzie nowa wersja, i przeładowanie po podmianie plików.", en: "NEW on the icon when a version is out, and a reload after you replace the files." } },
+          { icon: "lock", t: { pl: "Prywatna", en: "Private" }, d: { pl: "Działa tylko na Kicku i Twitchu. Sama łączy się tylko z GitHubem, by sprawdzić wersję.", en: "Runs only on Kick and Twitch. Its only own request is a version check on GitHub." } }
+        ]
+      },
+      cards: {
+        title: { pl: "Ile to daje", en: "How much it helps" },
+        nav: { pl: "Pomiary", en: "Measurements" },
+        sub: { pl: "Zużycie procesora bez zmian i z wyłączonymi efektami. 100% to jeden cały rdzeń.", en: "CPU use unchanged versus with effects turned off. 100% is one full core." },
+        items: [
+          { t: { pl: "Kick z poświatą", en: "Kick with ambient mode" }, d: { pl: "Proces GPU przeglądarki: ok. 55% → **ok. 11%**. Karta ze stroną: ok. 16% → **ok. 7%**.", en: "Browser GPU process: about 55% → **about 11%**. The page’s tab: about 16% → **about 7%**." } },
+          { t: { pl: "Kick bez poświaty", en: "Kick without ambient mode" }, d: { pl: "Proces GPU przeglądarki: ok. 36% → **ok. 13%**. Karta ze stroną: bez wyraźnej różnicy.", en: "Browser GPU process: about 36% → **about 13%**. The page’s tab: no clear difference." } },
+          { t: { pl: "Twitch, szybki czat i hype train", en: "Twitch, busy chat and hype train" }, d: { pl: "Proces GPU przeglądarki: ok. 46% → **10–33%**. Karta ze stroną: ok. 85% → **ok. 45%**.", en: "Browser GPU process: about 46% → **10–33%**. The page’s tab: about 85% → **about 45%**." } },
+          { t: { pl: "Twitch, spokojny czat", en: "Twitch, calm chat" }, d: { pl: "Bez wyraźnej różnicy.", en: "No clear difference." } }
+        ],
+        note: { pl: "**Uczciwie:** to pomiary z jednego komputera (Windows 11, okno 1600×900), więc u Ciebie liczby będą inne. Na samo dekodowanie filmu wtyczka nie ma wpływu.", en: "**Honestly:** these were measured on one computer (Windows 11, 1600×900 window), so your numbers will differ. The extension doesn’t affect video decoding itself." }
+      },
+      install: {
+        title: { pl: "Instalacja w minutę", en: "Installed in a minute" },
+        sub: { pl: "Wtyczkę wgrywasz z pliku. To pięć kroków:", en: "You load the extension from a file. Five steps:" },
+        steps: [
+          { pl: "Pobierz **sitetrim-vX.Y.zip** i rozpakuj go do folderu.", en: "Download **sitetrim-vX.Y.zip** and unzip it to a folder." },
+          { pl: "Otwórz `brave://extensions`, `chrome://extensions` albo `edge://extensions`.", en: "Open `brave://extensions`, `chrome://extensions` or `edge://extensions`." },
+          { pl: "Włącz **Tryb programisty**.", en: "Turn on **Developer mode**." },
+          { pl: "Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder.", en: "Click **Load unpacked** and pick the unzipped folder." },
+          { pl: "Przypnij ikonę SiteTrim i odśwież otwarte karty Kicka i Twitcha (F5).", en: "Pin the SiteTrim icon and refresh open Kick and Twitch tabs (F5)." }
+        ],
+        note: { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną. Potem odśwież otwarte karty (F5).", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings. Then refresh open tabs (F5)." }
+      },
+      final: {
+        title: { pl: "Odchudź swoje streamy", en: "Slim down your streams" },
+        sub: { pl: "Za darmo, bez konta i bez reklam.", en: "Free, no account, no ads." },
+        links: [{ href: "https://github.com/Grayekk/sitetrim/blob/main/CHANGELOG.md", t: { pl: "Lista zmian", en: "Changelog" } }]
+      },
+      note: { pl: "SiteTrim nie jest powiązany z serwisami Kick i Twitch.", en: "SiteTrim is not affiliated with Kick or Twitch." }
+    }
   }
 ];
