@@ -1321,5 +1321,93 @@ window.PROJECTS = [
       },
       note: { pl: "SiteTrim nie jest powiązany z serwisami Kick i Twitch.", en: "SiteTrim is not affiliated with Kick or Twitch." }
     }
+  },
+  {
+    name: "FullStretch",
+    kind: { pl: "Aplikacja na Windows", en: "Windows app" },
+    icon: "https://raw.githubusercontent.com/Grayekk/fullstretch/main/docs/icon.png",
+    summary: {
+      pl: "Rozciąga grę działającą w oknie na cały ekran: 4:3, 5:4, 16:10 albo z czarnymi pasami. Po wyjściu z gry pulpit wraca do normy.",
+      en: "Stretches a windowed game to the full screen: 4:3, 5:4, 16:10, or with black bars. When you quit the game, your desktop goes back to normal."
+    },
+    features: [
+      { pl: "Obraz rozciągnięty na cały ekran albo czarne pasy po bokach", en: "Picture stretched to the full screen, or black bars on the sides" },
+      { pl: "Osobne ustawienia dla każdej gry, wczytują się same", en: "Separate settings for each game that load by themselves" },
+      { pl: "Wybór monitora na mapce i kursor, który nie ucieka z gry", en: "Pick the monitor on a map and keep the cursor inside the game" },
+      { pl: "Skrót Ctrl + Alt + F włącza i wyłącza tryb prosto z gry", en: "Ctrl + Alt + F turns it on and off right from the game" }
+    ],
+    tags: ["Windows 10", "Windows 11", { pl: "Po polsku", en: "Polish interface" }, "MIT"],
+    shot: {
+      pl: "img/fullstretch/main.png", en: "img/fullstretch/main.png", fit: "cover",
+      alt: { pl: "Okno FullStretch: lista gier, obraz rozciągnięty albo z czarnymi pasami, proporcje i mapka monitorów", en: "The FullStretch window: game list, stretched or black bars picture, aspect ratio and monitor map" }
+    },
+    repo: "https://github.com/Grayekk/fullstretch",
+    download: "https://github.com/Grayekk/fullstretch/releases/latest/download/FullStretch.zip",
+    slug: "fullstretch",
+    // Kolory z logo (pomarańczowo-czerwony gradient #ff8a4c → #e5304a) i z motywu aplikacji (#ff7f4a na #151316)
+    theme: {
+      "--bg": "#151316", "--bg2": "#1a171c", "--card": "#1f1b21", "--line": "#352f39",
+      "--text": "#f5f2f6", "--muted": "#b3aab8",
+      "--accent": "#ff7f4a", "--accent-rgb": "255,127,74", "--btn": "#ff7f4a", "--btn-hover": "#ff986c", "--on-btn": "#1f0e0a",
+      "--glow2": "rgba(229,48,74,.12)", "--code": "#ffd5c4", "--em": "linear-gradient(100deg,#ff9a5c,#ff7f4a 45%,#f0455a)"
+    },
+    page: {
+      eyebrow: { pl: "Darmowa · open source · Windows 10 / 11", en: "Free · open source · Windows 10 / 11" },
+      headline: { pl: "Gra w oknie, *obraz na cały ekran*", en: "Windowed game, *full-screen picture*" },
+      lead: { pl: "Chcesz grać na rozciągniętym 4:3, ale gra działa w oknie? FullStretch zdejmuje z okna ramkę, rozciąga je na cały ekran i pilnuje, żeby tak zostało. Po wyjściu z gry pulpit wraca do normy.", en: "Want stretched 4:3, but your game runs in a window? FullStretch removes the window frame, stretches the game to the full screen and keeps it there. When you quit the game, your desktop goes back to normal." },
+      meta: { pl: "4:3, 5:4, 16:10, 16:9 · bez konta i internetu", en: "4:3, 5:4, 16:10, 16:9 · interface in Polish only for now" },
+      look: {
+        title: { pl: "Tak to wygląda", en: "How it looks" },
+        sub: { pl: "Wybierasz grę z listy, ustawiasz obraz i klikasz **Uruchom**. Gry na zrzutach są wymyślone.", en: "Pick a game from the list, set up the picture and click **Uruchom** (Start). The games in the screenshots are fictional." },
+        items: [
+          { src: "img/fullstretch/saved.png", alt: { pl: "Zakładka Zapisane: trzy gry, każda z własnymi ustawieniami obrazu", en: "The Saved tab: three games, each with its own picture settings" }, t: { pl: "Zapisane", en: "Saved games" }, d: { pl: "każda gra po swojemu", en: "each game its own way" } },
+          { src: "img/fullstretch/active.png", alt: { pl: "Ekran włączonego trybu: ikona gry, ustawienia i przycisk Wyłącz i przywróć pulpit", en: "The active mode screen: game icon, settings and a button that turns it off and restores the desktop" }, t: { pl: "Włączony tryb", en: "Mode turned on" }, d: { pl: "jeden przycisk przywraca pulpit", en: "one button restores the desktop" } }
+        ]
+      },
+      features: {
+        title: { pl: "Co potrafi", en: "What it does" },
+        sub: { pl: "Ustawiasz raz, a potem po prostu grasz.", en: "Set it up once, then just play." },
+        items: [
+          { icon: "theater", t: { pl: "Rozciągnięty albo z pasami", en: "Stretched or with bars" }, d: { pl: "Wypełnia cały ekran albo zostawia czarne pasy, bez zmiany rozdzielczości monitora.", en: "Fills the whole screen, or keeps black bars without changing the monitor’s resolution." } },
+          { icon: "grid", t: { pl: "Proporcje", en: "Aspect ratios" }, d: { pl: "4:3, 5:4, 16:10 i 16:9, w rozdzielczościach, które obsługuje Twój monitor.", en: "4:3, 5:4, 16:10 and 16:9, in the resolutions your monitor supports." } },
+          { icon: "save", t: { pl: "Osobno dla każdej gry", en: "Separate for each game" }, d: { pl: "Obraz, monitor i opcje. Zmienisz je też, gdy gra jest wyłączona.", en: "Picture, monitor and options. You can edit them even when the game isn’t running." } },
+          { icon: "map", t: { pl: "Wybór monitora", en: "Pick the monitor" }, d: { pl: "Klikasz go na mapce, a gra się tam przenosi.", en: "Click it on the map and the game moves there." } },
+          { icon: "list", t: { pl: "Lista okien", en: "Window list" }, d: { pl: "Z ikonami programów. Gry ze Steama, Epic Games, Riot i innych są na górze.", en: "With app icons. Games from Steam, Epic Games, Riot and others come first." } },
+          { icon: "bolt", t: { pl: "Autostart", en: "Auto-start" }, d: { pl: "Tryb włącza się sam po kilku sekundach w oknie gry. FullStretch musi być uruchomiony.", en: "Turns on by itself after a few seconds in the game window. FullStretch has to be running." } },
+          { icon: "cursor", t: { pl: "Kursor zostaje w grze", en: "Cursor stays in the game" }, d: { pl: "Nie ucieka na inne monitory. Klawisz Windows go uwalnia, kliknięcie w grę blokuje znowu.", en: "It stays off your other monitors. The Windows key frees it, a click in the game locks it again." } },
+          { icon: "widget", t: { pl: "Porządek na pulpicie", en: "A tidy desktop" }, d: { pl: "Okna przestawione przez zmianę rozdzielczości wracają na swoje miejsca.", en: "Windows moved around by the resolution change return to their places." } },
+          { icon: "refresh", t: { pl: "Awaryjne przywracanie", en: "Safety net" }, d: { pl: "Pulpit wraca do normy po zamknięciu gry i po awarii programu. Jest też osobny przycisk.", en: "The desktop recovers when the game closes or the app crashes. There’s also a separate button." } },
+          { icon: "lock", t: { pl: "Lokalnie i prywatnie", en: "Local and private" }, d: { pl: "Bez kont, internetu i telemetrii. Ustawienia to jeden plik na dysku.", en: "No accounts, no internet, no telemetry. Settings are one file on your disk." } }
+        ]
+      },
+      spotlight: {
+        title: { pl: "Dobrze wiedzieć", en: "Good to know" },
+        sub: { pl: "To pierwsza wersja, sprawdzona na Windows 11 na oknach testowych. Napisz, jak działa z Twoją grą.", en: "This is the first version, tested on Windows 11 with test windows. Let me know how it works with your game." },
+        points: [
+          { pl: "**Ekran mruga przy włączaniu**, bo w trybie rozciągniętym monitor zmienia rozdzielczość. Z czarnymi pasami nic nie mruga", en: "**The screen flickers when it turns on** because stretched mode changes the monitor’s resolution. With black bars nothing flickers" },
+          { pl: "**Widać pasy mimo rozciągania?** W Panelu sterowania NVIDIA lub w ustawieniach AMD wybierz skalowanie „Pełny ekran”", en: "**Bars in stretched mode?** Choose “Full-screen” scaling in the NVIDIA Control Panel or AMD settings" },
+          { pl: "**Gra działa jako administrator?** FullStretch też musi i pokaże wtedy odpowiedni przycisk", en: "**Game running as administrator?** FullStretch has to as well, and it will show a button for that" },
+          { pl: "**Anti-cheat:** program niczego nie wstrzykuje do gry, ale nie ma gwarancji, jak zareaguje konkretne zabezpieczenie", en: "**Anti-cheat:** nothing is injected into the game, but there’s no guarantee how a particular anti-cheat will react" }
+        ]
+      },
+      install: {
+        title: { pl: "Jak zacząć", en: "Getting started" },
+        sub: { pl: "Niczego nie trzeba instalować.", en: "There is nothing to install." },
+        steps: [
+          { pl: "Pobierz **FullStretch.zip**, wypakuj w stałe miejsce i uruchom `FullStretch.exe`.", en: "Download **FullStretch.zip**, unpack it somewhere permanent and run `FullStretch.exe`." },
+          { pl: "Jeśli SmartScreen pokaże „Nieznany wydawca”, kliknij **Więcej informacji → Uruchom mimo to**. Plik nie jest podpisany certyfikatem.", en: "If SmartScreen says “Unknown publisher”, click **More info → Run anyway**. The file isn’t code-signed." },
+          { pl: "W grze ustaw tryb **okienkowy**. Jeśli ma własny wybór rozdzielczości, ustaw tę samą co w programie.", en: "Set the game to **windowed** mode. If it has its own resolution setting, use the same one as in the app." },
+          { pl: "Wybierz grę z listy, a potem obraz, proporcje i rozdzielczość.", en: "Pick the game from the list, then the picture (**Rozciągnięty** = stretched, **Czarne pasy** = black bars), aspect ratio and resolution." },
+          { pl: "Kliknij **Uruchom** albo wciśnij **Ctrl + Alt + F** w grze. Ten sam skrót wyłącza tryb.", en: "Click **Uruchom** (Start) or press **Ctrl + Alt + F** in the game. The same shortcut turns it off." }
+        ],
+        note: { pl: "**Masz już .NET 10 Desktop Runtime?** Wystarczy `FullStretch-lite.exe` (ok. 300 KB) z listy wersji na GitHubie.", en: "**Already have the .NET 10 Desktop Runtime?** `FullStretch-lite.exe` (about 300 KB) from the GitHub releases is enough." }
+      },
+      final: {
+        title: { pl: "Rozciągnij swoją grę", en: "Stretch your game" },
+        sub: { pl: "Pobierz, rozpakuj, uruchom. Bez konta, bez reklam, bez internetu.", en: "Download, unzip, run. No account, no ads, no internet." },
+        links: [{ href: "https://github.com/Grayekk/fullstretch/releases", t: { pl: "Wszystkie wersje", en: "All releases" } }]
+      },
+      note: { pl: "FullStretch nie jest powiązany z Microsoft, NVIDIA, AMD ani twórcami gier.", en: "FullStretch is not affiliated with Microsoft, NVIDIA, AMD or any game developer." }
+    }
   }
 ];
