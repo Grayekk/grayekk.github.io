@@ -1174,7 +1174,7 @@ window.PROJECTS = [
     features: [
       { pl: "Góra, dół, lewo albo prawo, osobno dla każdego monitora", en: "Top, bottom, left or right, separately for each monitor" },
       { pl: "Monitor i położenie wybierasz z rozwijanych list", en: "Pick the monitor and the location from dropdown lists" },
-      { pl: "Identyfikacja monitorów: nazwa i położenie paska na każdym ekranie", en: "Identify monitors: shows the name and taskbar location on each screen" },
+      { pl: "Stałe numery monitorów, od lewej do prawej, także po uśpieniu", en: "Stable monitor numbers, left to right, even after sleep" },
       { pl: "Lekki: w nowym Windows 11 korzysta z wbudowanego położenia paska", en: "Lightweight: uses the built-in taskbar position on recent Windows 11 builds" }
     ],
     tags: ["Windows 11", "Windhawk", "PL / EN", "GPL-3.0"],
@@ -1204,7 +1204,9 @@ window.PROJECTS = [
         items: [
           { icon: "grid", t: { pl: "Osobno dla każdego monitora", en: "Separate for each monitor" }, d: { pl: "Góra, dół, lewo albo prawo. Monitory spoza listy dostają położenie domyślne.", en: "Top, bottom, left or right. Monitors that aren’t listed use the default location." } },
           { icon: "cursor", t: { pl: "Wszystko się wyklikuje", en: "Fully clickable setup" }, d: { pl: "Monitor i położenie wybierasz z rozwijanych list, bez wpisywania czegokolwiek.", en: "Pick the monitor and the location from dropdown lists, with nothing to type." } },
-          { icon: "widget", t: { pl: "Identyfikacja monitorów", en: "Identify monitors" }, d: { pl: "Na kilka sekund pokazuje na każdym ekranie jego nazwę i położenie paska.", en: "Briefly shows each screen’s name and taskbar location on it." } },
+          { icon: "widget", t: { pl: "Identyfikacja monitorów", en: "Identify monitors" }, d: { pl: "Na kilka sekund pokazuje na każdym ekranie jego numer i położenie paska.", en: "Briefly shows each screen’s number and taskbar location on it." } },
+          { icon: "list", t: { pl: "Stałe numery", en: "Stable numbers" }, d: { pl: "Monitory są liczone od lewej do prawej. Numery nie zmieniają się po uśpieniu ani przepięciu kabla.", en: "Monitors are counted from left to right. The numbers survive sleep and reconnecting a cable." } },
+          { icon: "refresh", t: { pl: "Sam pilnuje pasków", en: "Keeps taskbars in place" }, d: { pl: "Po wybudzeniu, podłączeniu albo przestawieniu monitora ustawia paski na nowo.", en: "When a monitor wakes up, is connected or is moved, it puts the taskbars back." } },
           { icon: "bolt", t: { pl: "Lekki", en: "Lightweight" }, d: { pl: "W nowym Windows 11 korzysta z wbudowanego położenia paska i nie zmienia działania samego paska.", en: "On recent Windows 11 builds it uses the built-in taskbar position and leaves the taskbar’s own behavior alone." } },
           { icon: "globe", t: { pl: "Polski i angielski", en: "Polish and English" }, d: { pl: "Opisy ustawień w obu językach, a napisy identyfikacji w wybranym.", en: "Bilingual setting descriptions, and identify labels in the language you choose." } },
           { icon: "lock", t: { pl: "Otwarty kod", en: "Open source" }, d: { pl: "Cały mod to jeden plik, który sam wklejasz i kompilujesz w Windhawku. Licencja GPL-3.0.", en: "The whole mod is one file that you paste and compile in Windhawk yourself. GPL-3.0 license." } }
@@ -1217,7 +1219,7 @@ window.PROJECTS = [
           { pl: "**W Windowsie** włącz **Show my taskbar on all displays** (Settings → Personalization → Taskbar → Taskbar behaviors)", en: "**In Windows**, turn on **Show my taskbar on all displays** (Settings → Personalization → Taskbar → Taskbar behaviors)" },
           { pl: "**Default location** to położenie paska na monitorach spoza listy", en: "**Default location** is used by every monitor that isn’t listed" },
           { pl: "**Monitors → Add new item**: dodaj każdy monitor, który ma mieć pasek gdzie indziej", en: "**Monitors → Add new item**: add each monitor that should be different" },
-          { pl: "**Identify monitors** podpowie, który monitor to który. Numery `DISPLAYn` mogą się różnić od tych w ustawieniach ekranu", en: "**Identify monitors** tells you which is which. The `DISPLAYn` numbers may differ from those in Display settings" }
+          { pl: "**Identify monitors** podpowie, który monitor to który. Numery idą od lewej do prawej, tak jak monitory stoją w ustawieniach ekranu", en: "**Identify monitors** tells you which is which. Numbers go from left to right, as the monitors are arranged in Display settings" }
         ]
       },
       install: {
@@ -1229,7 +1231,10 @@ window.PROJECTS = [
           { pl: "W Windhawku kliknij **Create a new mod**, usuń przykładowy kod, wklej skopiowany i kliknij **Compile Mod**.", en: "In Windhawk, click **Create a new mod**, replace the sample code with what you copied and click **Compile Mod**." },
           { pl: "Jeśli używasz moda „Taskbar on top for Windows 11” albo jego przeróbki, wyłącz go, żeby się nie gryzły.", en: "If you use “Taskbar on top for Windows 11” or a fork of it, disable it so the two don’t conflict." }
         ],
-        note: { pl: "**Warto wiedzieć:** lewa i prawa strona działają tylko w wersjach Windows 11 z wbudowaną opcją **Taskbar position**, w starszych taki pasek zostaje na dole. Po zmianie ustawień paski na pozostałych monitorach tworzą się od nowa, co trwa chwilę. Jeśli animacje, np. podgląd okien, idą w złą stronę, wyłącz **Animation effects** (Settings → Accessibility → Visual effects).", en: "**Good to know:** left and right only work on Windows 11 builds with the built-in **Taskbar position** setting; on older builds such a taskbar stays on the bottom. When settings change, the taskbars on the other monitors are recreated, which takes a moment. If animations such as thumbnail previews go the wrong way, turn off **Animation effects** (Settings → Accessibility → Visual effects)." }
+        note: [
+          { pl: "**Warto wiedzieć:** lewa i prawa strona działają tylko w wersjach Windows 11 z wbudowaną opcją **Taskbar position**, w starszych taki pasek zostaje na dole. Po zmianie ustawień paski na pozostałych monitorach tworzą się od nowa, co trwa chwilę. Jeśli animacje, np. podgląd okien, idą w złą stronę, wyłącz **Animation effects** (Settings → Accessibility → Visual effects).", en: "**Good to know:** left and right only work on Windows 11 builds with the built-in **Taskbar position** setting; on older builds such a taskbar stays on the bottom. When settings change, the taskbars on the other monitors are recreated, which takes a moment. If animations such as thumbnail previews go the wrong way, turn off **Animation effects** (Settings → Accessibility → Visual effects)." },
+          { pl: "**Aktualizacja z wersji 2.3:** podmień kod w istniejącym modzie. Numery oznaczają teraz kolejność od lewej, a nie `DISPLAYn`, więc włącz **Identify monitors** i sprawdź ustawienia.", en: "**Updating from 2.3:** replace the code in the existing mod. The numbers now mean the order from the left, not `DISPLAYn`, so turn on **Identify monitors** and check your settings." }
+        ]
       },
       final: {
         title: { pl: "Ustaw paski po swojemu", en: "Put your taskbars where you want them" },
