@@ -34,7 +34,7 @@
     look      – „Tak to wygląda”: { title, sub, items: [ { src, alt, t, d } ], wide: { src, alt } }
     features  – karty funkcji: { title, sub, items: [ { icon, t, d } ] }  (ikony: zobacz FEAT w tools/build.js)
     spotlight – obrazek z listą: { title, sub, img: { src, alt }, points: [ … ], wide: { src, alt } }
-    install   – { title, sub, code, steps: [ … ], note }
+    install   – { title, sub, code, steps: [ … ], note }  (note może być listą kilku uwag)
     final     – przycisk na końcu: { title, sub, links: [ { href, t } ] }
     note      – drobny dopisek na dole
   W tekstach działa **pogrubienie** i `kod`.
@@ -58,7 +58,7 @@ window.PROJECTS = [
       { pl: "Łapki w dół, czarna lista kanałów i słów w tytułach", en: "Dislike counts, plus a blocklist for channels and title keywords" },
       { pl: "Własne kolory całego YouTube’a i ukrywanie zbędnych elementów", en: "Custom colors for all of YouTube and hiding the clutter" }
     ],
-    tags: ["Brave", "Chrome", "Edge", { pl: "9 języków", en: "9 languages" }],
+    tags: ["Brave", "Chrome", "Edge", "Firefox", { pl: "9 języków", en: "9 languages" }],
     shot: {
       pl: "img/tubecontrol-pl.png", en: "img/tubecontrol-en.png", fit: "top",
       alt: { pl: "Panel ustawień TubeControl: domyślna prędkość 1,5×, blokada autostartu i tryb kinowy", en: "TubeControl settings panel: default speed 1.5×, autoplay blocking and theater mode" }
@@ -75,7 +75,7 @@ window.PROJECTS = [
       "--em": "linear-gradient(100deg,#ff6b63,#ff4e45 60%,#ff8a5c)"
     },
     page: {
-      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge", en: "Free · open source · Brave / Chrome / Edge" },
+      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge / Firefox", en: "Free · open source · Brave / Chrome / Edge / Firefox" },
       headline: { pl: "YouTube *po Twojemu*", en: "YouTube, *your way*" },
       lead: { pl: "Prędkość, jakość, tryb kinowy, miniodtwarzacz, łapki w dół i czarna lista w jednej lekkiej wtyczce. Ustawiasz raz, a każdy film zachowuje się tak, jak chcesz.", en: "Speed, quality, theater mode, a mini player, dislikes and a blocklist in one lightweight extension. Set it once and every video behaves the way you want." },
       meta: { pl: "9 języków · Manifest V3 · nie zbiera danych", en: "9 languages · Manifest V3 · collects no data" },
@@ -121,7 +121,7 @@ window.PROJECTS = [
       },
       install: {
         title: { pl: "Instalacja w minutę", en: "Installed in a minute" },
-        sub: { pl: "Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. To pięć kroków:", en: "The extension isn’t in the Chrome Web Store, so you load it from a file. Five steps:" },
+        sub: { pl: "Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. W Brave, Chrome i Edge to pięć kroków:", en: "The extension isn’t in the Chrome Web Store, so you load it from a file. In Brave, Chrome and Edge it takes five steps:" },
         steps: [
           { pl: "Pobierz **tubecontrol-vX.Y.zip** i rozpakuj go do folderu.", en: "Download **tubecontrol-vX.Y.zip** and unzip it to a folder." },
           { pl: "Otwórz `brave://extensions`, `chrome://extensions` albo `edge://extensions`.", en: "Open `brave://extensions`, `chrome://extensions` or `edge://extensions`." },
@@ -129,7 +129,10 @@ window.PROJECTS = [
           { pl: "Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder.", en: "Click **Load unpacked** and pick the unzipped folder." },
           { pl: "Przypnij ikonę TubeControl i otwórz dowolny film na YouTube.", en: "Pin the TubeControl icon and open any YouTube video." }
         ],
-        note: { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama, a ustawienia zostaną.", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself and keeps your settings." }
+        note: [
+          { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama, a ustawienia zostaną.", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself and keeps your settings." },
+          { pl: "**Firefox (128 lub nowszy):** ta sama paczka. Po rozpakowaniu otwórz `about:debugging#/runtime/this-firefox`, kliknij **Tymczasowo wczytaj dodatek…** i wskaż plik `manifest.json`. Wtyczka nie ma jeszcze podpisu Mozilli, więc Firefox usuwa ją po zamknięciu i trzeba ją wtedy wczytać ponownie. Ustawienia zostają.", en: "**Firefox (128 or newer):** the same package. Unzip it, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick `manifest.json`. The extension isn’t signed by Mozilla yet, so Firefox removes it when it closes and you have to load it again. Your settings stay." }
+        ]
       },
       final: {
         title: { pl: "Gotowe w minutę", en: "Ready in a minute" },
@@ -193,7 +196,8 @@ window.PROJECTS = [
         sub: { pl: "Mała aplikacja w zasobniku, która nie przeszkadza, a mówi to, co trzeba.", en: "A small tray app that stays out of the way and tells you what matters." },
         items: [
           { icon: "battery", t: { pl: "Pasek zadań", en: "Taskbar" }, d: { pl: "Logo, najniższy poziom albo osobna ikona dla każdego urządzenia. Po najechaniu widać listę.", en: "The logo, the lowest level or one icon per device. Hover for the list." } },
-          { icon: "widget", t: { pl: "Widget na pulpicie", en: "Desktop widget" }, d: { pl: "Pełny lub minimalny, przezroczystość, zawsze na wierzchu, pamięta położenie, chowa się pod kursorem.", en: "Full or minimal, transparency, always on top, remembers its spot, hides under the cursor." } },
+          { icon: "widget", t: { pl: "Widget na pulpicie", en: "Desktop widget" }, d: { pl: "Pełny lub minimalny, pionowo lub poziomo, rozmiar 60-200%. Zawsze na wierzchu, pamięta położenie, chowa się pod kursorem.", en: "Full or minimal, vertical or horizontal, 60-200% size. Always on top, remembers its spot, hides under the cursor." } },
+          { icon: "note", t: { pl: "Wygląd widgetu", en: "Widget look" }, d: { pl: "Własna ramka, także w kolorze najniższej baterii, rogi, linie między urządzeniami i tło: pełne, przyciemniona szyba albo żadne.", en: "A custom frame, also colored by the lowest battery, corners, divider lines and a background: solid, smoked glass or none." } },
           { icon: "bolt", t: { pl: "Od razu", en: "Instant" }, d: { pl: "Włączenie urządzenia, Bluetooth czy wybudzenie komputera: nowy odczyt w ~2 s. Wyłączone znikają same.", en: "Device switched on, Bluetooth connects, PC wakes up: new reading in ~2 s. Devices that are off disappear." } },
           { icon: "clock", t: { pl: "Czas pracy", en: "Time left" }, d: { pl: "Szacowany z tempa rozładowania, np. „Mysz · ok. 7 dni”.", en: "Estimated from the discharge rate, e.g. “Mouse · about 7 days left”." } },
           { icon: "bell", t: { pl: "Powiadomienia", en: "Notifications" }, d: { pl: "Niski poziom (10-30%, też osobno dla urządzenia) i „naładowano” na ładowarce.", en: "Low battery (10-30%, also per device) and “charged” on the charger." } },
@@ -207,7 +211,7 @@ window.PROJECTS = [
         nav: { pl: "Urządzenia", en: "Devices" },
         sub: { pl: "Bezpośrednio przez USB, odbiornik albo Bluetooth. Działa obok programów producentów albo całkiem bez nich.", en: "Directly over USB, a receiver or Bluetooth. Works alongside vendor software or entirely without it." },
         items: [
-          { t: "Logitech", ok: true, d: { pl: "Myszy i klawiatury (Superlight 2, G502 X, MX…), słuchawki G733, G PRO X, G935…", en: "Mice & keyboards (Superlight 2, G502 X, MX…), G733, G PRO X, G935 headsets…" } },
+          { t: "Logitech", ok: true, d: { pl: "Myszy i klawiatury (Superlight 2, G502 X PLUS, MX…), słuchawki G733, G PRO X, G935…", en: "Mice & keyboards (Superlight 2, G502 X PLUS, MX…), G733, G PRO X, G935 headsets…" } },
           { t: "Razer", ok: true, d: { pl: "BlackShark V2 Pro, ~45 myszy i klawiatur (Viper, DeathAdder, Basilisk…)", en: "BlackShark V2 Pro, ~45 mice & keyboards (Viper, DeathAdder, Basilisk…)" } },
           { t: "SteelSeries", d: { pl: "Arctis Nova 7 / 5 / 3, Nova Pro Wireless, Arctis 7+ / 7 / 9 / 1, GameBuds, myszy Aerox i Rival 3 Wireless", en: "Arctis Nova 7 / 5 / 3, Nova Pro Wireless, Arctis 7+ / 7 / 9 / 1, GameBuds, Aerox and Rival 3 Wireless mice" } },
           { t: "Corsair", d: { pl: "Void / HS70 Wireless, Virtuoso SE / XT, M65 Ultra, M75, Dark Core Pro SE, K65 PLUS Wireless", en: "Void / HS70 Wireless, Virtuoso SE / XT, M65 Ultra, M75, Dark Core Pro SE, K65 PLUS Wireless" } },
@@ -229,7 +233,7 @@ window.PROJECTS = [
           { pl: "**Odświeżanie** od 1 minuty do godziny, a i tak reaguje od razu na zmiany", en: "**Refresh** from 1 minute to an hour, and it still reacts to changes instantly" },
           { pl: "**Polski i angielski**, autostart z Windows", en: "**Polish and English**, start with Windows" }
         ],
-        wide: { src: { pl: "img/wattwatch/colors-pl.png", en: "img/wattwatch/colors-en.png" }, alt: { pl: "Menu w ośmiu kolorach", en: "The menu in eight colors" } }
+        wide: { src: { pl: "img/wattwatch/colors-pl.png", en: "img/wattwatch/colors-en.png" }, alt: { pl: "Menu w sześciu z ośmiu kolorów", en: "The menu in six of the eight colors" } }
       },
       install: {
         title: { pl: "Instalacja", en: "Installation" },
@@ -245,7 +249,7 @@ window.PROJECTS = [
       final: {
         title: { pl: "Gotowe w minutę", en: "Ready in a minute" },
         sub: { pl: "Pobierz, rozpakuj, uruchom. Bez instalatora, bez konta, bez reklam.", en: "Download, unzip, run. No installer, no account, no ads." },
-        links: [{ href: "https://github.com/Grayekk/wattwatch/releases/latest/download/WattWatch-lite.exe", t: { pl: "Wersja lite (~300 KB, .NET 10)", en: "Lite version (~300 KB, .NET 10)" } }]
+        links: [{ href: "https://github.com/Grayekk/wattwatch/releases/latest/download/WattWatch-lite.exe", t: { pl: "Wersja lite (~530 KB, .NET 10)", en: "Lite version (~530 KB, .NET 10)" } }]
       },
       note: { pl: "WattWatch nie jest powiązany z wymienionymi producentami. Nazwy produktów należą do ich właścicieli.", en: "WattWatch is not affiliated with the brands listed. Product names belong to their respective owners." }
     }
@@ -357,7 +361,7 @@ window.PROJECTS = [
       { pl: "Wyciąga prawdziwy adres z przekierowań Facebooka, Google i Reddita", en: "Unwraps Facebook, Google and Reddit redirects to the real address" },
       { pl: "Test linku z przekreślonymi śmieciami, wyjątki i licznik wyczyszczonych linków", en: "A link tester with junk crossed out, exceptions and a cleaned-links counter" }
     ],
-    tags: ["Brave", "Chrome", "Edge", { pl: "9 języków", en: "9 languages" }],
+    tags: ["Brave", "Chrome", "Edge", "Firefox", { pl: "9 języków", en: "9 languages" }],
     shot: {
       pl: "img/clearlink/popup-pl.png", en: "img/clearlink/popup-en.png", fit: "top",
       alt: { pl: "Okienko ClearLink: wtyczka włączona, wyczyszczono 1284 linki", en: "The ClearLink popup: extension on, 1,284 links cleaned" }
@@ -373,7 +377,7 @@ window.PROJECTS = [
       "--glow2": "rgba(23,145,75,.12)", "--code": "#bff2d4", "--em": "linear-gradient(100deg,#7ee8a8,#2ecc71 55%,#17914b)"
     },
     page: {
-      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge", en: "Free · open source · Brave / Chrome / Edge" },
+      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge / Firefox", en: "Free · open source · Brave / Chrome / Edge / Firefox" },
       headline: { pl: "Kopiujesz link, *wklejasz czysty*", en: "Copy a link, *paste it clean*" },
       lead: { pl: "Do schowka trafia link bez ?si=, utm_source, fbclid, reflinków i długich ogonów Amazona. Przy Ctrl+C, z przycisków „Udostępnij”, z prawego przycisku i w pasku adresu.", en: "Links reach your clipboard without ?si=, utm_source, fbclid, referral codes or long Amazon tails. On Ctrl+C, Share buttons, right-click and in the address bar." },
       meta: { pl: "9 języków · Manifest V3 · czyści lokalnie", en: "9 languages · Manifest V3 · cleans locally" },
@@ -430,7 +434,7 @@ window.PROJECTS = [
       },
       install: {
         title: { pl: "Instalacja w minutę", en: "Installed in a minute" },
-        sub: { pl: "Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. To pięć kroków:", en: "The extension isn’t in the Chrome Web Store, so you load it from a file. Five steps:" },
+        sub: { pl: "Wtyczki nie ma w sklepie Chrome, więc wgrywasz ją z pliku. W Brave, Chrome i Edge to pięć kroków:", en: "The extension isn’t in the Chrome Web Store, so you load it from a file. In Brave, Chrome and Edge it takes five steps:" },
         steps: [
           { pl: "Pobierz **clearlink-vX.Y.zip** i rozpakuj go do folderu.", en: "Download **clearlink-vX.Y.zip** and unzip it to a folder." },
           { pl: "Otwórz `brave://extensions`, `chrome://extensions` albo `edge://extensions`.", en: "Open `brave://extensions`, `chrome://extensions` or `edge://extensions`." },
@@ -438,7 +442,10 @@ window.PROJECTS = [
           { pl: "Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder.", en: "Click **Load unpacked** and pick the unzipped folder." },
           { pl: "Przypnij ikonę ClearLink i skopiuj dowolny link. Karty otwarte wcześniej odśwież raz (F5).", en: "Pin the ClearLink icon and copy any link. Refresh tabs that were already open (F5)." }
         ],
-        note: { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną.", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings." }
+        note: [
+          { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną.", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings." },
+          { pl: "**Firefox (128 lub nowszy):** osobna paczka `clearlink-firefox-vX.Y.xpi`. Zapisz ją na dysku (prawy przycisk → „Zapisz element docelowy jako…”), otwórz `about:debugging#/runtime/this-firefox`, kliknij **Tymczasowo wczytaj dodatek…** i wskaż plik. Paczka nie jest podpisana przez Mozillę, więc działa do zamknięcia przeglądarki.", en: "**Firefox (128 or newer):** a separate package, `clearlink-firefox-vX.Y.xpi`. Save it to disk (right-click → “Save Link As…”), open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick the file. It isn’t signed by Mozilla, so it works until you close the browser." }
+        ]
       },
       final: {
         title: { pl: "Czyste linki od dziś", en: "Clean links from today" },
@@ -778,22 +785,22 @@ window.PROJECTS = [
     kind: { pl: "Aplikacja na Windows", en: "Windows app" },
     icon: "https://raw.githubusercontent.com/Grayekk/pureaux/main/docs/icon.png",
     summary: {
-      pl: "Czysty dźwięk z konsoli podłączonej do komputera kablem AUX. Usuwa na żywo syk, piski i brzęczenie od myszki.",
-      en: "Clean sound from a console plugged into your PC with an AUX cable. Removes hiss, whine and mouse buzz in real time."
+      pl: "Czysty dźwięk z konsoli podłączonej do komputera kablem AUX. Na żywo wycisza szum w ciszy i wycina piski, a dźwięku gry nie rusza.",
+      en: "Clean sound from a console plugged into your PC with an AUX cable. Silences hiss in quiet moments and removes whine in real time, leaving game sound alone."
     },
     features: [
-      { pl: "Raz uczysz się szumu i od tej pory jest czysto przy każdym uruchomieniu", en: "Learn the noise once and it stays clean every time you start" },
-      { pl: "Wycina zakłócenia od myszki i USB, w testach o ok. 47 dB", en: "Removes mouse and USB interference, by about 47 dB in tests" },
-      { pl: "Brzmi tak samo przy każdej głośności konsoli i Windowsa", en: "Sounds the same at any console or Windows volume" },
-      { pl: "Głośność do 400%, nagrywanie do WAV i podgląd widma na żywo", en: "Volume up to 400%, WAV recording and a live spectrum view" }
+      { pl: "Bramka szumów wycina szum w ciszy, a próg może ustawić się sam", en: "A noise gate cuts hiss in silence, and the threshold can set itself" },
+      { pl: "Sam znajduje piski i wycina je wąskimi filtrami", en: "Finds whine by itself and removes it with narrow filters" },
+      { pl: "Podgląd przed i po filtrach na żywo", en: "Live before and after preview" },
+      { pl: "Korektor, głośność do 400% i wyciszanie skrótem, który działa też w grze", en: "Equalizer, volume up to 400% and a mute shortcut that works in games too" }
     ],
     tags: ["Windows 10", "Windows 11", "PL / EN", "MIT"],
     shot: {
       pl: "img/pureaux-pl.png", en: "img/pureaux-en.png", fit: "cover",
-      alt: { pl: "Główne okno PureAux: wybór urządzeń, filtr szumów i odsłuch", en: "PureAux main window: devices, noise filter and monitoring" }
+      alt: { pl: "Główne okno PureAux: wybór urządzeń i bramka szumów", en: "PureAux main window: devices and the noise gate" }
     },
     repo: "https://github.com/Grayekk/pureaux",
-    download: "https://github.com/Grayekk/pureaux/releases/latest/download/PureAux.zip",
+    download: "https://github.com/Grayekk/pureaux/releases/latest/download/PureAux-Setup.exe",
     slug: "pureaux",
     // Kolory z logo: niebiesko-fioletowy gradient (#4f86ff → #5b6cff → #7c4dff) na grafitowym tle aplikacji
     theme: {
@@ -805,63 +812,67 @@ window.PROJECTS = [
     page: {
       eyebrow: { pl: "Darmowa · open source · Windows 10 / 11", en: "Free · open source · Windows 10 / 11" },
       headline: { pl: "Dźwięk z konsoli przez AUX, *bez szumu*", en: "Console sound over AUX, *without the hiss*" },
-      lead: { pl: "Konsola podłączona kablem jack, a w słuchawkach syk, pisk i brzęczenie, które rośnie, gdy ruszasz myszką? PureAux przechwytuje dźwięk z tego wejścia, czyści go na żywo i puszcza na słuchawki albo głośniki.", en: "Console plugged in with a jack cable, and your headphones hiss, whine and buzz louder whenever you move the mouse? PureAux captures that input, cleans it in real time and plays it on your headphones or speakers." },
+      lead: { pl: "Konsola podłączona kablem jack, a w słuchawkach syk, pisk i brzęczenie? To pętla masy i zakłócenia z USB. PureAux przechwytuje dźwięk z tego wejścia, czyści go na żywo i puszcza na słuchawki albo głośniki.", en: "Console plugged in with a jack cable, and your headphones hiss, whine and buzz? That’s a ground loop plus USB interference. PureAux captures that input, cleans it in real time and plays it on your headphones or speakers." },
       meta: { pl: "PlayStation, Xbox, Switch · bez konta i internetu", en: "PlayStation, Xbox, Switch · no account, no internet" },
-      hero: { src: { pl: "img/pureaux/main-pl.png", en: "img/pureaux/main-en.png" }, alt: { pl: "Główne okno PureAux: urządzenia, filtr szumów, odsłuch i podgląd widma", en: "PureAux main window: devices, noise filter, monitoring and live spectrum" } },
+      hero: { src: { pl: "img/pureaux/main-pl.png", en: "img/pureaux/main-en.png" }, alt: { pl: "Główne okno PureAux: urządzenia, odsłuch, korektor, bramka szumów, usuwanie pisku i podgląd", en: "PureAux main window: devices, monitoring, equalizer, noise gate, whine removal and preview" } },
       cmd: {
         intro: { pl: "…albo zainstaluj jedną komendą w cmd / PowerShell (skrót w menu Start i na pulpicie, bez uprawnień administratora):", en: "…or install with one command in cmd / PowerShell (Start menu and desktop shortcuts, no admin rights):" },
         code: "powershell -ExecutionPolicy Bypass -c \"irm https://raw.githubusercontent.com/Grayekk/pureaux/main/install.ps1 | iex\""
       },
       look: {
         title: { pl: "Tak to wygląda", en: "How it looks" },
-        sub: { pl: "Jedno okno: urządzenia, filtr szumów, odsłuch i podgląd na żywo. Wygląd dopasujesz do siebie.", en: "One window: devices, noise filter, monitoring and a live preview. Make it look the way you like." },
+        sub: { pl: "Widać, co robi każde ustawienie: zmieniasz je, a podgląd od razu pokazuje efekt.", en: "See what every setting does: change one and the preview shows the effect right away." },
         items: [
-          { src: "img/pureaux/colors.gif", alt: { pl: "PureAux w różnych kolorach akcentu, w trybie ciemnym i jasnym", en: "PureAux in different accent colors, in dark and light mode" }, t: { pl: "Twoje kolory", en: "Your colors" }, d: { pl: "tryb ciemny i jasny, dowolny kolor akcentu", en: "dark and light mode, any accent color" } },
+          { src: "img/pureaux/demo.gif", alt: { pl: "Podniesienie progu zamyka bramkę, a włączenie usuwania pisku wycina szpilki w widmie", en: "Raising the threshold closes the gate, and turning on whine removal cuts the spikes in the spectrum" }, t: { pl: "Filtry na żywo", en: "Live filters" }, d: { pl: "próg zamyka bramkę, piski znikają z widma", en: "the threshold closes the gate, whine leaves the spectrum" } },
           { src: { pl: "img/pureaux/appearance-pl.png", en: "img/pureaux/appearance-en.png" }, alt: { pl: "Okno Wygląd: tryb, kolor akcentu i język", en: "Appearance window: mode, accent color and language" }, t: { pl: "Wygląd", en: "Appearance" }, d: { pl: "tryb ciemny, jasny albo systemowy, kolor i język", en: "dark, light or system mode, color and language" } }
         ]
       },
       features: {
         title: { pl: "Co potrafi", en: "What it does" },
-        sub: { pl: "Filtr, który uczy się Twojego szumu i wycina go, nie psując dźwięku gry.", en: "A filter that learns your noise and removes it without ruining the game sound." },
+        sub: { pl: "Filtry nie dodają opóźnienia i nie psują dźwięku gry.", en: "The filters add no delay and don’t ruin the game sound." },
         items: [
-          { icon: "filter", t: { pl: "Redukcja szumu", en: "Noise reduction" }, d: { pl: "Filtr Wienera usuwa syk bez „metalicznego”, migoczącego pogłosu.", en: "A Wiener filter removes hiss without “metallic”, twinkling artifacts." } },
-          { icon: "cursor", t: { pl: "Zakłócenia od myszki", en: "Mouse interference" }, d: { pl: "Nauka zapamiętuje też chwilowe skoki szumu od myszki i USB. W testach są ściszane o ok. 47 dB.", en: "Learning also captures short noise bursts from the mouse and USB. In tests they drop by about 47 dB." } },
-          { icon: "pause", t: { pl: "Bramka ciszy", en: "Silence gate" }, d: { pl: "Gdy z konsoli nic nie gra, wycisza resztki. Otwiera się natychmiast, więc nie ucina dźwięku.", en: "Mutes leftovers when nothing is playing. It opens instantly, so no sound gets cut." } },
-          { icon: "ban", t: { pl: "Piski i dudnienie", en: "Whine and rumble" }, d: { pl: "Sam znajduje piski i wycina je na stałe, a filtr poniżej 40 Hz zabiera buczenie.", en: "Finds tonal whine and notches it out for good, and a filter below 40 Hz removes hum." } },
-          { icon: "speed", t: { pl: "Głośność w %", en: "Volume in %" }, d: { pl: "0-400% z szybkimi przyciskami i ogranicznikiem przed przesterowaniem. Filtr sam nadąża za zmianą głośności.", en: "0-400% with quick buttons and a limiter against clipping. The filter follows volume changes on its own." } },
-          { icon: "save", t: { pl: "Nagrywanie", en: "Recording" }, d: { pl: "Zapis czystego dźwięku do WAV jednym kliknięciem.", en: "Record the clean sound to WAV in one click." } },
-          { icon: "bar", t: { pl: "Podgląd na żywo", en: "Live preview" }, d: { pl: "Wskaźniki poziomu i widmo: wejście, szacowany szum i dźwięk po filtrze.", en: "Level meters and a spectrum: input, estimated noise and filtered sound." } },
+          { icon: "filter", t: { pl: "Bramka szumów", en: "Noise gate" }, d: { pl: "Wycina szum w ciszy, a dźwięku gry nie zmienia. Otwiera się w 2 ms. Próg przeciągasz na wskaźniku albo ustawiasz automatycznie.", en: "Cuts hiss in silence and leaves game sound untouched. It opens in 2 ms. Drag the threshold on the meter or set it automatically." } },
+          { icon: "refresh", t: { pl: "Próg podąża za szumem", en: "Threshold follows the noise" }, d: { pl: "Do włączenia: po zmianie głośności konsoli nie trzeba ustawiać bramki od nowa.", en: "Optional: no need to set the gate again after changing the console volume." } },
+          { icon: "ban", t: { pl: "Usuwanie pisku", en: "Whine removal" }, d: { pl: "Po 3 sekundach ciszy znajduje do 6 stałych tonów i wycina je wąskimi filtrami. Reszta dźwięku zostaje.", en: "After 3 seconds of silence it finds up to 6 steady tones and notches them out. The rest of the sound stays." } },
+          { icon: "live", t: { pl: "Podgląd przed i po", en: "Before and after" }, d: { pl: "Wykres ostatnich 6 sekund albo widmo z zaznaczonymi wyciętymi piskami.", en: "The last 6 seconds as a graph, or a spectrum with removed whine marked." } },
+          { icon: "pause", t: { pl: "Wyciszanie", en: "Mute" }, d: { pl: "Przycisk, klawisz M albo Ctrl+Shift+M, który działa też w grze.", en: "A button, the M key or Ctrl+Shift+M, which works in games too." } },
+          { icon: "bar", t: { pl: "Korektor i kanały", en: "Equalizer and channels" }, d: { pl: "Bas, środek i sopran ±12 dB. Mono lub jeden kanał, gdy słychać tylko w jednym uchu.", en: "Bass, mid and treble ±12 dB. Mono or a single channel when you hear it in one ear only." } },
+          { icon: "moon", t: { pl: "Tryb nocny", en: "Night mode" }, d: { pl: "Ciche dźwięki głośniej, wybuchy ciszej. Osobny filtr usuwa dudnienie poniżej 40 Hz.", en: "Quiet sounds louder, explosions softer. A separate filter removes rumble below 40 Hz." } },
+          { icon: "speed", t: { pl: "Głośność w %", en: "Volume in %" }, d: { pl: "0-400% z szybkimi przyciskami i ogranicznikiem przed przesterowaniem.", en: "0-400% with quick buttons and a limiter against clipping." } },
+          { icon: "save", t: { pl: "Nagrywanie", en: "Recording" }, d: { pl: "Zapis dźwięku do WAV jednym kliknięciem.", en: "Record the sound to WAV in one click." } },
           { icon: "palette", t: { pl: "Wygląd i język", en: "Look and language" }, d: { pl: "Tryb ciemny, jasny lub systemowy, 10 kolorów tęczy albo własny. Polski i angielski bez restartu.", en: "Dark, light or system mode, 10 rainbow colors or your own. Polish and English with no restart." } },
-          { icon: "refresh", t: { pl: "Sam się podłącza", en: "Reconnects itself" }, d: { pl: "Pamięta urządzenia i startuje od razu. Gdy coś się rozłączy, sam podłącza je z powrotem.", en: "Remembers your devices and starts right away. If one disconnects, it reconnects by itself." } },
+          { icon: "check", t: { pl: "Pamięta wszystko", en: "Remembers everything" }, d: { pl: "Urządzenia, głośność i filtry wracają po uruchomieniu. Gdy coś się rozłączy, sam podłącza je z powrotem.", en: "Devices, volume and filters come back when you start. If a device disconnects, it reconnects by itself." } },
           { icon: "lock", t: { pl: "Lokalnie i prywatnie", en: "Local and private" }, d: { pl: "Bez kont, internetu i telemetrii. Darmowy i open source.", en: "No accounts, no internet, no telemetry. Free and open source." } }
         ]
       },
       spotlight: {
-        title: { pl: "Raz uczysz, zawsze czysto", en: "Learn once, clean forever" },
-        sub: { pl: "PureAux zapamiętuje „odcisk” Twojego szumu i używa go przy każdym uruchomieniu.", en: "PureAux remembers your noise “fingerprint” and uses it every time you start." },
-        img: { src: { pl: "img/pureaux/main-pl.png", en: "img/pureaux/main-en.png" }, alt: { pl: "Panel Filtr szumów z przyciskiem Naucz się szumu", en: "The Noise filter panel with the Learn noise button" } },
+        title: { pl: "Ustawiasz raz, potem działa samo", en: "Set it once, then it just works" },
+        sub: { pl: "Zatrzymaj grę tak, żeby było cicho, np. pauza w menu bez muzyki.", en: "Make the game silent, e.g. pause in a menu without music." },
+        img: { src: { pl: "img/pureaux/main-pl.png", en: "img/pureaux/main-en.png" }, alt: { pl: "Karty Bramka szumów i Usuwanie pisku", en: "The Noise gate and Whine removal cards" } },
         points: [
-          { pl: "**Wycisz konsolę**, np. pauza w menu bez muzyki", en: "**Mute the console**, e.g. pause in a menu without music" },
-          { pl: "**Naucz się szumu**: 10-30 s, a w tym czasie ruszaj myszką, klikaj i przewijaj", en: "**Learn noise**: 10-30 s, and move the mouse, click and scroll meanwhile" },
-          { pl: "**Siła filtra** i **maks. wyciszenie** pozwalają dobrać brzmienie", en: "**Filter strength** and **max reduction** let you tune the sound" },
-          { pl: "**Filtr włączony** odznaczasz, żeby porównać przed i po", en: "Untick **Filter on** to compare before and after" }
+          { pl: "**Wykryj pisk**: program mierzy ciszę i sam znajduje piski", en: "**Detect whine**: the app measures the silence and finds the whine by itself" },
+          { pl: "**Ustaw próg automatycznie** albo przeciągnij linię na pasku bramki tuż nad szum", en: "**Set threshold automatically**, or drag the line on the gate bar just above the noise" },
+          { pl: "**Bramka ucina ciche dźwięki?** Przesuń próg w lewo albo wydłuż przytrzymanie i zamykanie", en: "**Gate cutting quiet sounds?** Move the threshold left, or increase hold and release" },
+          { pl: "**Filtry włączone** wyłączasz, żeby porównać przed i po", en: "Turn off **Filters on** to compare before and after" }
         ]
       },
       install: {
         title: { pl: "Instalacja", en: "Installation" },
-        sub: { pl: "Najprościej jedną komendą. Uprawnienia administratora nie są potrzebne.", en: "The easiest way is one command. No admin rights needed." },
-        code: "powershell -ExecutionPolicy Bypass -c \"irm https://raw.githubusercontent.com/Grayekk/pureaux/main/install.ps1 | iex\"",
+        sub: { pl: "Zwykły instalator. Uprawnienia administratora nie są potrzebne.", en: "A regular installer. No admin rights needed." },
         steps: [
-          { pl: "Skopiuj komendę i wklej ją w **cmd** albo **PowerShell**. Instalator wrzuca aplikację do `%LOCALAPPDATA%\\Programs\\PureAux`, dodaje skróty i ją uruchamia.", en: "Copy the command and paste it into **cmd** or **PowerShell**. The installer puts the app in `%LOCALAPPDATA%\\Programs\\PureAux`, adds shortcuts and runs it." },
+          { pl: "Pobierz **PureAux-Setup.exe**, uruchom go i kliknij **Zainstaluj**. Skróty tworzą się same.", en: "Download **PureAux-Setup.exe**, run it and click **Install**. Shortcuts are created for you." },
+          { pl: "Jeśli Windows pokaże „Nieznany wydawca”, kliknij **Więcej informacji → Uruchom mimo to**. Plik nie jest podpisany certyfikatem.", en: "If Windows says “Unknown publisher”, click **More info → Run anyway**. The file isn’t code-signed." },
           { pl: "Jako **Wejście** wybierz urządzenie, pod którym jest konsola (np. **Line In** albo **Mikrofon**), a jako **Odsłuch** to, gdzie ma grać. Kliknij **Start**.", en: "Pick the **Input** your console is on (e.g. **Line In** or **Microphone**) and the **Monitoring** output. Click **Start**." },
-          { pl: "Wycisz konsolę i kliknij **Naucz się szumu**. Gotowe: profil zapisuje się na stałe.", en: "Mute the console and click **Learn noise**. Done: the profile is saved for good." },
-          { pl: "Ta sama komenda później aktualizuje aplikację, a ustawienia i profil szumu zostają.", en: "Run the same command later to update; your settings and noise profile are kept." }
+          { pl: "Zatrzymaj grę w ciszy i kliknij **Wykryj pisk**, a potem **Ustaw próg automatycznie**. Wszystko zapisuje się samo.", en: "Pause the game in silence and click **Detect whine**, then **Set threshold automatically**. Everything is saved for you." }
         ],
-        note: { pl: "**Szum dalej przebija?** Najpewniej usunie go izolator pętli masy na jack 3,5 mm (ok. 20-40 zł) wpięty między kabel a komputer. Za darmo: przepnij myszkę do innego portu USB albo podłącz konsolę i komputer do tej samej listwy.", en: "**Still hearing the buzz?** A 3.5 mm ground loop isolator between the cable and the PC fixes it best. For free: move the mouse to another USB port or plug the console and PC into the same power strip." }
+        note: [
+          { pl: "**Aktualizacja:** uruchom nowszy instalator, ustawienia zostają. Wolisz bez instalacji? Na GitHubie jest też `PureAux.zip`.", en: "**Updating:** run the newer installer; your settings are kept. Prefer no install? `PureAux.zip` is on GitHub too." },
+          { pl: "**Szum dalej przebija?** Najpewniej usunie go izolator pętli masy na jack 3,5 mm (ok. 20-40 zł) wpięty między kabel a komputer. Za darmo: przepnij myszkę do innego portu USB albo podłącz konsolę i komputer do tej samej listwy.", en: "**Still hearing the buzz?** A 3.5 mm ground loop isolator between the cable and the PC fixes it best. For free: move the mouse to another USB port or plug the console and PC into the same power strip." }
+        ]
       },
       final: {
         title: { pl: "Czysty dźwięk w minutę", en: "Clean sound in a minute" },
-        sub: { pl: "Pobierz, rozpakuj, uruchom. Bez konta, bez reklam, bez internetu.", en: "Download, unzip, run. No account, no ads, no internet." },
+        sub: { pl: "Pobierz, zainstaluj, graj. Bez konta, bez reklam, bez internetu.", en: "Download, install, play. No account, no ads, no internet." },
         links: [{ href: "https://github.com/Grayekk/pureaux/releases", t: { pl: "Wszystkie wersje", en: "All releases" } }]
       },
       note: { pl: "PureAux nie jest powiązany z Sony, Microsoft ani Nintendo. Nazwy produktów należą do ich właścicieli.", en: "PureAux is not affiliated with Sony, Microsoft or Nintendo. Product names belong to their respective owners." }
@@ -1242,7 +1253,7 @@ window.PROJECTS = [
       { pl: "Krótszy czat na Twitchu i ukrywanie zbędnych elementów", en: "A shorter Twitch chat and hiding the clutter" },
       { pl: "Osobne ustawienia dla każdej strony, zmiany działają od razu", en: "Separate settings for each site, with changes applied instantly" }
     ],
-    tags: ["Brave", "Chrome", "Edge", "PL / EN"],
+    tags: ["Brave", "Chrome", "Edge", "Firefox", "PL / EN"],
     shot: {
       pl: "img/sitetrim/kick-pl.png", en: "img/sitetrim/kick-en.png", fit: "top",
       alt: { pl: "Okienko SiteTrim z opcjami Kicka: 8 z 18 włączonych", en: "The SiteTrim popup with Kick options: 8 of 18 on" }
@@ -1259,7 +1270,7 @@ window.PROJECTS = [
       "--glow2": "rgba(255,171,26,.10)", "--code": "#ffe6ad", "--em": "linear-gradient(100deg,#ffd84d,#ffc233 50%,#ffab1a)"
     },
     page: {
-      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge", en: "Free · open source · Brave / Chrome / Edge" },
+      eyebrow: { pl: "Darmowa · open source · Brave / Chrome / Edge / Firefox", en: "Free · open source · Brave / Chrome / Edge / Firefox" },
       headline: { pl: "Kick i Twitch, *tylko lżejsze*", en: "Kick and Twitch, *only lighter*" },
       lead: { pl: "SiteTrim wyłącza zbędne animacje i efekty, które obciążają komputer. Każda strona ma własne ustawienia na kliknięcie, a animowane emotki zostają.", en: "SiteTrim turns off needless animations and effects that load your computer. Each site has its own one-click settings, and animated emotes stay." },
       meta: { pl: "Polski i angielski · Manifest V3 · nie zbiera danych", en: "Polish and English · Manifest V3 · collects no data" },
@@ -1304,7 +1315,7 @@ window.PROJECTS = [
       },
       install: {
         title: { pl: "Instalacja w minutę", en: "Installed in a minute" },
-        sub: { pl: "Wtyczkę wgrywasz z pliku. To pięć kroków:", en: "You load the extension from a file. Five steps:" },
+        sub: { pl: "Wtyczkę wgrywasz z pliku. W Brave, Chrome i Edge to pięć kroków:", en: "You load the extension from a file. In Brave, Chrome and Edge it takes five steps:" },
         steps: [
           { pl: "Pobierz **sitetrim-vX.Y.zip** i rozpakuj go do folderu.", en: "Download **sitetrim-vX.Y.zip** and unzip it to a folder." },
           { pl: "Otwórz `brave://extensions`, `chrome://extensions` albo `edge://extensions`.", en: "Open `brave://extensions`, `chrome://extensions` or `edge://extensions`." },
@@ -1312,7 +1323,10 @@ window.PROJECTS = [
           { pl: "Kliknij **Załaduj rozpakowane** i wskaż rozpakowany folder.", en: "Click **Load unpacked** and pick the unzipped folder." },
           { pl: "Przypnij ikonę SiteTrim i odśwież otwarte karty Kicka i Twitcha (F5).", en: "Pin the SiteTrim icon and refresh open Kick and Twitch tabs (F5)." }
         ],
-        note: { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną. Potem odśwież otwarte karty (F5).", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings. Then refresh open tabs (F5)." }
+        note: [
+          { pl: "**Aktualizacja:** gdy na ikonie pojawi się NEW, rozpakuj nową paczkę do tego samego folderu. Wtyczka przeładuje się sama w pół minuty, a ustawienia zostaną. Potem odśwież otwarte karty (F5).", en: "**Updating:** when the icon shows NEW, unzip the new package into the same folder. The extension reloads itself within half a minute and keeps your settings. Then refresh open tabs (F5)." },
+          { pl: "**Firefox (140 lub nowszy):** pobierz osobną paczkę `sitetrim-firefox-vX.Y-unsigned.xpi`, otwórz `about:debugging#/runtime/this-firefox`, kliknij **Tymczasowo wczytaj dodatek** i wskaż plik. Paczka nie jest podpisana przez Mozillę, więc działa do zamknięcia przeglądarki. Jeśli przy wydaniu jest też plik bez „unsigned”, wybierz go: instaluje się na stałe.", en: "**Firefox (140 or newer):** download the separate package `sitetrim-firefox-vX.Y-unsigned.xpi`, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick the file. It isn’t signed by Mozilla, so it works until you close the browser. If the release also has a file without “unsigned”, use that one: it installs permanently." }
+        ]
       },
       final: {
         title: { pl: "Odchudź swoje streamy", en: "Slim down your streams" },
@@ -1362,7 +1376,8 @@ window.PROJECTS = [
         items: [
           { src: "img/fullstretch/saved.png", alt: { pl: "Zakładka Zapisane: trzy gry, każda z własnymi ustawieniami obrazu", en: "The Saved tab: three games, each with its own picture settings" }, t: { pl: "Zapisane", en: "Saved games" }, d: { pl: "każda gra po swojemu", en: "each game its own way" } },
           { src: "img/fullstretch/active.png", alt: { pl: "Ekran włączonego trybu: ikona gry, ustawienia i przycisk Wyłącz i przywróć pulpit", en: "The active mode screen: game icon, settings and a button that turns it off and restores the desktop" }, t: { pl: "Włączony tryb", en: "Mode turned on" }, d: { pl: "jeden przycisk przywraca pulpit", en: "one button restores the desktop" } }
-        ]
+        ],
+        wide: { src: "img/fullstretch/colors.png", alt: { pl: "FullStretch w ośmiu wersjach: ciemny tryb w kolorze pomarańczowym, zielonym, niebieskim i fioletowym, jasny w czerwonym, żółtym, indygo i czarnym", en: "FullStretch in eight looks: dark mode in orange, green, blue and violet, light mode in red, yellow, indigo and black" } }
       },
       features: {
         title: { pl: "Co potrafi", en: "What it does" },
@@ -1376,13 +1391,14 @@ window.PROJECTS = [
           { icon: "bolt", t: { pl: "Autostart", en: "Auto-start" }, d: { pl: "Tryb włącza się sam po kilku sekundach w oknie gry. FullStretch musi być uruchomiony.", en: "Turns on by itself after a few seconds in the game window. FullStretch has to be running." } },
           { icon: "cursor", t: { pl: "Kursor zostaje w grze", en: "Cursor stays in the game" }, d: { pl: "Nie ucieka na inne monitory. Klawisz Windows go uwalnia, kliknięcie w grę blokuje znowu.", en: "It stays off your other monitors. The Windows key frees it, a click in the game locks it again." } },
           { icon: "widget", t: { pl: "Porządek na pulpicie", en: "A tidy desktop" }, d: { pl: "Okna przestawione przez zmianę rozdzielczości wracają na swoje miejsca.", en: "Windows moved around by the resolution change return to their places." } },
+          { icon: "palette", t: { pl: "Kolor i tryb", en: "Color and mode" }, d: { pl: "Ciemny albo jasny tryb i 8 kolorów do wyboru pod przyciskiem Wygląd.", en: "Dark or light mode and 8 colors, under the Wygląd (Look) button." } },
           { icon: "refresh", t: { pl: "Awaryjne przywracanie", en: "Safety net" }, d: { pl: "Pulpit wraca do normy po zamknięciu gry i po awarii programu. Jest też osobny przycisk.", en: "The desktop recovers when the game closes or the app crashes. There’s also a separate button." } },
           { icon: "lock", t: { pl: "Lokalnie i prywatnie", en: "Local and private" }, d: { pl: "Bez kont, internetu i telemetrii. Ustawienia to jeden plik na dysku.", en: "No accounts, no internet, no telemetry. Settings are one file on your disk." } }
         ]
       },
       spotlight: {
         title: { pl: "Dobrze wiedzieć", en: "Good to know" },
-        sub: { pl: "To pierwsza wersja, sprawdzona na Windows 11 na oknach testowych. Napisz, jak działa z Twoją grą.", en: "This is the first version, tested on Windows 11 with test windows. Let me know how it works with your game." },
+        sub: { pl: "Program jest nowy, sprawdzony na Windows 11 na oknach testowych. Napisz, jak działa z Twoją grą.", en: "The app is new and has been tested on Windows 11 with test windows. Let me know how it works with your game." },
         points: [
           { pl: "**Ekran mruga przy włączaniu**, bo w trybie rozciągniętym monitor zmienia rozdzielczość. Z czarnymi pasami nic nie mruga", en: "**The screen flickers when it turns on** because stretched mode changes the monitor’s resolution. With black bars nothing flickers" },
           { pl: "**Widać pasy mimo rozciągania?** W Panelu sterowania NVIDIA lub w ustawieniach AMD wybierz skalowanie „Pełny ekran”", en: "**Bars in stretched mode?** Choose “Full-screen” scaling in the NVIDIA Control Panel or AMD settings" },

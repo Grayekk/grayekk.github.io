@@ -246,7 +246,7 @@ function page(p, i, all, ghSymbol) {
       <div class="install">
         ${I.code ? `<div class="code"><code>${esc(I.code)}</code><button type="button"><span data-l="pl">Kopiuj</span><span data-l="en">Copy</span></button></div>` : ''}
         ${I.steps?.length ? `<ol class="steps">${I.steps.map(s => `<li><span>${tm(s)}</span></li>`).join('')}</ol>` : ''}
-        ${I.note ? `<p class="callout">${tm(I.note)}</p>` : ''}
+        ${[].concat(I.note || []).map(n => `<p class="callout">${tm(n)}</p>`).join('')}
       </div>`);
   }
   if (P.final) out += section('', `${head(P.final.title, P.final.sub)}
